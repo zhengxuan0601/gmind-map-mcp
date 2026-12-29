@@ -56,7 +56,7 @@ export const createMindmapInputShape = {
 	name: z.string().trim().min(1).max(64).optional().describe('导图名称，不传时默认取根节点标题'),
 	folderId: z.string().min(1).optional().describe('目标文件夹 ID（可选）'),
 	tree: mindMapTreeNodeSchema.optional().describe('结构化树形 JSON（与 markdown 二选一，不能同时传入）'),
-	markdown: z.string().min(1).optional().describe('Markdown 标题/列表/任务文本（与 tree 二选一，不能同时传入）'),
+	markdown: z.string().min(1).refine(value => Boolean(value.trim()), 'Markdown 不能为空').optional().describe('Markdown 标题/列表/任务文本（与 tree 二选一，不能同时传入）'),
 	structure: z.string().min(1).optional().describe('画布结构，如 mindMap-defaultSkeleton、logicChart-defaultSkeleton、fishBone-defaultSkeleton；可读取 gimimind://catalog/structures 查看全量枚举'),
 	theme: z.string().min(1).optional().describe('主题标识，如 forest-0、aurora-0、rainbow-0；可读取 gimimind://catalog/themes 查看全量枚举'),
 	createPublicShare: z.boolean().optional().describe('是否在创建后立即生成公开分享链接与 Embed 嵌入代码（需要 share:write 权限）')
@@ -80,7 +80,7 @@ export const createFlowchartInputShape = {
 		label: z.string().max(120).optional().describe('连线标签，如 是 / 否 / 支付成功'),
 		lineStyle: z.enum(['solid', 'dashed']).optional().describe('连线样式：solid 实线（默认）或 dashed 虚线')
 	})).max(240).optional().describe('声明式连线列表（最多 240 条）'),
-	mermaid: z.string().min(1).optional().describe('Mermaid flowchart 语法文本（如 flowchart LR ...；与 nodes/edges 二选一）'),
+	mermaid: z.string().min(1).max(50000).optional().describe('Mermaid flowchart 语法文本（如 flowchart LR ...；与 nodes/edges 二选一）'),
 	swimlane: z.object({
 		title: z.string().max(100).optional().describe('泳池标题'),
 		orientation: z.enum(['vertical', 'horizontal']).optional().describe('泳道方向：vertical（纵向泳道，默认）或 horizontal（横向泳道）'),
@@ -162,7 +162,7 @@ export const mindmapOperationSchema = z.discriminatedUnion('type', [
 export const editMindmapInputShape = {
 	mindId: z.string().min(1).describe('导图 ID（可先通过 gimimind_list_diagrams 或创建返回获取）'),
 	mapId: z.string().min(1).optional().describe('画布 ID（多画布时指定，不传默认主画布）'),
-	operations: z.array(mindmapOperationSchema).min(1).describe('原子批量编辑操作列表，任一失败整批回滚'),
+	operations: z.array(mindmapOperationSchema).min(1).max(1000).describe('原子批量编辑操作列表，任一失败整批回滚'),
 	dryRun: z.boolean().optional().describe('设为 true 时仅预校验操作合法性，不落库')
 }
 
@@ -245,7 +245,7 @@ export const flowchartOperationSchema = z.discriminatedUnion('type', [
 export const editFlowchartInputShape = {
 	mindId: z.string().min(1).describe('流程图对应的导图 ID'),
 	mapId: z.string().min(1).optional().describe('画布 ID（可选）'),
-	operations: z.array(flowchartOperationSchema).min(1).describe('流程图原子批量编辑操作列表'),
+	operations: z.array(flowchartOperationSchema).min(1).max(1000).describe('流程图原子批量编辑操作列表'),
 	autoRelayout: z.boolean().optional().describe('编辑完成后是否自动重排防重叠（新增/调整较多节点时推荐 true）')
 }
 
@@ -259,7 +259,7 @@ export const listDiagramsInputShape = {
 	keyword: z.string().max(100).optional().describe('按名称关键词模糊筛选'),
 	folderId: z.string().min(1).optional().describe('按目标文件夹 ID 筛选（可选）'),
 	kind: z.enum(['mindmap', 'flowchart']).optional().describe('按类型筛选：mindmap（思维导图）或 flowchart（流程图）'),
-	page: z.number().int().min(1).optional().describe('页码，默认 1'),
+	page: z.number().int().safe().min(1).optional().describe('页码，默认 1'),
 	pageSize: z.number().int().min(1).max(100).optional().describe('每页条数（1-100），默认 20')
 }
 

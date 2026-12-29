@@ -40,6 +40,61 @@ it('reports legacy share errors instead of returning undefined URLs', async () =
 	}
 })
 
+it('stops ambiguous arguments before sending them and rejects incomplete success data', async () => {
+	const fetchImpl = vi.fn(async () => jsonResponse({ code: 0, data: {} }))
+	const { client, close } = await createConnectedClient({ token: 'test', fetchImpl })
+	try {
+		for (const [name, args] of [
+			['share_diagram', { mindId: 'id', expiresAt: '2035-01-01', expiresInDays: 1 }],
+			['create_flowchart', { mermaid: 'flowchart LR\\nA --> B', edges: [] }]
+		] as const) {
+			const result = await client.callTool({ name: 'gimimind_' + name, arguments: args })
+			expect(result.isError).toBe(true)
+		}
+		expect(fetchImpl).not.toHaveBeenCalled()
+		for (const [name, args] of [
+			['create_mindmap', { tree: { text: 'Title' } }],
+			['export_diagram', { mindId: 'id', format: 'png' }],
+			['get_diagram', { mindId: 'id' }],
+			['list_diagrams', {}]
+		] as const) {
+			const result = await client.callTool({ name: 'gimimind_' + name, arguments: args })
+			expect(result.isError).toBe(true)
+			expect(getFirstText(result)).not.toContain('undefined')
+		}
+		const resource = await client.readResource({ uri: 'gimimind://catalog/themes' })
+		const item = resource.contents[0]
+		if (!('text' in item)) throw new Error('Expected a text catalog')
+		expect(JSON.parse(item.text).source).toBe('fallback')
+	} finally {
+		await close()
+	}
+})
+
+it('propagates SDK tool cancellation to the upstream request', async () => {
+	let started!: () => void
+	const ready = new Promise<void>(resolve => { started = resolve })
+	let signal: AbortSignal | null | undefined
+	const { client, close } = await createConnectedClient({
+		token: 'test',
+		fetchImpl: async (_, init) => {
+			signal = init?.signal
+			started()
+			return new Promise<Response>(() => {})
+		}
+	})
+	try {
+		const controller = new AbortController()
+		const pending = client.callTool({ name: 'gimimind_list_diagrams', arguments: {} }, undefined, { signal: controller.signal })
+		await ready
+		controller.abort()
+		await expect(pending).rejects.toThrow()
+		await vi.waitFor(() => expect(signal?.aborted).toBe(true))
+	} finally {
+		await close()
+	}
+})
+
 async function createMissingCredentialsPath(): Promise<string> {
 	const dir = await mkdtemp(path.join(os.tmpdir(), 'gimimind-mcp-test-'))
 	tempDirs.push(dir)

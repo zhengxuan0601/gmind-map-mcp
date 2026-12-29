@@ -15,7 +15,7 @@ import {
 } from './schemas.js'
 
 export interface ToolRegistryDependencies {
-	getClient: () => Promise<GimiMindApiClient | null>
+	getClient: (signal?: AbortSignal) => Promise<GimiMindApiClient | null>
 }
 
 function textResult(text: string, isError = false): CallToolResult {
@@ -36,11 +36,12 @@ function errorResult(message: string): CallToolResult {
 
 async function withAuthenticatedClient(
 	deps: ToolRegistryDependencies,
+	signal: AbortSignal,
 	toolName: string,
 	action: (client: GimiMindApiClient) => Promise<CallToolResult>
 ): Promise<CallToolResult> {
 	try {
-		const client = await deps.getClient()
+		const client = await deps.getClient(signal)
 		if (!client) {
 			return errorResult(buildLoginGuidanceText(`调用工具 ${toolName} 需要先登录 GimiMind 账号。`))
 		}
@@ -59,7 +60,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '在用户 GimiMind 云端工作台创建思维导图（支持 7 大结构族与 24 套主题）。`tree` 与 `markdown` 必须且只能传入其中之一。',
 			inputSchema: createMindmapInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_create_mindmap', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_create_mindmap', async client => {
 			const hasTree = args.tree !== undefined
 			const hasMarkdown = typeof args.markdown === 'string' && args.markdown.trim().length > 0
 			if (hasTree === hasMarkdown) {
@@ -93,10 +94,10 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '在用户 GimiMind 云端工作台创建自动排版流程图、跨职能泳道图（swimlane）或带分区框（groups）的架构流程图。支持声明式 `nodes`/`edges` 或 `mermaid` 文本（二选一）。',
 			inputSchema: createFlowchartInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_create_flowchart', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_create_flowchart', async client => {
 			const hasNodes = Array.isArray(args.nodes) && args.nodes.length > 0
 			const hasMermaid = typeof args.mermaid === 'string' && args.mermaid.trim().length > 0
-			if (hasNodes === hasMermaid) {
+			if (hasNodes === hasMermaid || (args.mermaid !== undefined && (hasNodes || args.edges !== undefined))) {
 				return errorResult(
 					'参数校验失败：创建流程图时必须且只能提供 `nodes`（声明式节点数组，可配 `edges`）或 `mermaid`（Mermaid flowchart 语法）其中之一。\n' +
 					'请补充后重试，例如：`{ "name": "审批流程", "direction": "LR", "nodes": [{ "id": "n1", "text": "提交申请", "shape": "ellipticRect" }, { "id": "n2", "text": "主管审批", "shape": "diamond" }], "edges": [{ "from": "n1", "to": "n2" }] }`，或直接传入 `mermaid: "flowchart LR\\nA[开始] --> B[结束]"`。'
@@ -159,7 +160,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '对已有思维导图执行原子批量增量编辑（支持 add / rename / move / delete / update / theme / structure / summary / outBorder / relate），编辑前建议先调用 `gimimind_get_diagram` 获取准确节点 ID。',
 			inputSchema: editMindmapInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_edit_mindmap', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_edit_mindmap', async client => {
 			const result = await client.editMindmap(args.mindId, {
 				...(args.mapId ? { mapId: args.mapId } : {}),
 				operations: args.operations,
@@ -181,7 +182,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '对已有流程图执行原子批量增量编辑（支持 addNode / updateNode / deleteNode / addEdge / updateEdge / deleteEdge / addLane / renameLane / deleteLane / addGroup / updateGroup / deleteGroup / relayout），可选 `autoRelayout: true` 自动重排。',
 			inputSchema: editFlowchartInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_edit_flowchart', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_edit_flowchart', async client => {
 			const result = await client.editFlowchart(args.mindId, {
 				...(args.mapId ? { mapId: args.mapId } : {}),
 				operations: args.operations,
@@ -202,7 +203,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '读取指定导图或流程图的最新紧凑结构大纲（优先读取 Yjs 协作实时态），用于了解当前节点 ID、结构、泳道与连线后再进行增量编辑。',
 			inputSchema: getDiagramInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_get_diagram', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_get_diagram', async client => {
 			const outline = await client.getDiagramOutline(args.mindId, {
 				mapId: args.mapId,
 				maxDepth: args.maxDepth
@@ -220,7 +221,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '分页查询当前账号工作台中的思维导图与流程图列表，支持关键词与类型筛选（自动排除回收站）。',
 			inputSchema: listDiagramsInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_list_diagrams', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_list_diagrams', async client => {
 			const result = await client.listDiagrams({
 				keyword: args.keyword,
 				folderId: args.folderId,
@@ -243,7 +244,13 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '为指定导图或流程图生成公开分享链接（shareUrl）、纯净嵌入地址（embedUrl，带 ?embed=1）与 iframe 嵌入代码（embedHtml）。需要 `share:write` 权限。',
 			inputSchema: shareDiagramInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_share_diagram', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_share_diagram', async client => {
+			if (args.expiresAt !== undefined && args.expiresInDays !== undefined) {
+				return errorResult('参数校验失败：expiresAt 和 expiresInDays 只能指定其一。')
+			}
+			if (args.expiresAt !== undefined && !(Date.parse(args.expiresAt) > Date.now())) {
+				return errorResult('参数校验失败：expiresAt 必须为将来的日期时间。')
+			}
 			let expiresAt = args.expiresAt
 			if (!expiresAt && typeof args.expiresInDays === 'number') {
 				expiresAt = new Date(Date.now() + args.expiresInDays * 24 * 60 * 60 * 1000).toISOString()
@@ -269,7 +276,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			description: '将指定导图或流程图导出为 `markdown`、`mermaid`、`json` 或高清 `png`。导出 `png` 时会同时返回图片内容块与文本说明。',
 			inputSchema: exportDiagramInputShape
 		},
-		async args => withAuthenticatedClient(deps, 'gimimind_export_diagram', async client => {
+		async (args, { signal }) => withAuthenticatedClient(deps, signal, 'gimimind_export_diagram', async client => {
 			const result = await client.exportDiagram(args.mindId, {
 				...(args.mapId ? { mapId: args.mapId } : {}),
 				format: args.format

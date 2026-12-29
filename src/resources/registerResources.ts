@@ -10,12 +10,12 @@ import type { GimiMindApiClient, OpenCatalogResponse } from '../client/apiClient
 import { logger } from '../utils/logger.js'
 
 export interface ResourceRegistryDependencies {
-	getClient: () => Promise<GimiMindApiClient | null>
+	getClient: (signal?: AbortSignal) => Promise<GimiMindApiClient | null>
 }
 
-async function fetchRemoteCatalog(deps: ResourceRegistryDependencies): Promise<OpenCatalogResponse | null> {
+async function fetchRemoteCatalog(deps: ResourceRegistryDependencies, signal: AbortSignal): Promise<OpenCatalogResponse | null> {
 	try {
-		const client = await deps.getClient()
+		const client = await deps.getClient(signal)
 		if (!client) {
 			return null
 		}
@@ -35,8 +35,8 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 			description: '返回 GimiMind 支持的 7 大思维导图结构族、合法 skeleton 枚举及适用场景建议。',
 			mimeType: 'application/json'
 		},
-		async uri => {
-			const remote = await fetchRemoteCatalog(deps)
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalog(deps, signal)
 			const remoteFamilies = remote?.structures ?? STRUCTURE_FAMILIES.map(item => item.family)
 			const familyByKey = new Map(STRUCTURE_FAMILIES.map(item => [item.family, item]))
 
@@ -82,8 +82,8 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 			description: '返回 GimiMind 支持的 24 套主题家族及全部合法主题变体标识（如 forest-0、aurora-0）。',
 			mimeType: 'application/json'
 		},
-		async uri => {
-			const remote = await fetchRemoteCatalog(deps)
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalog(deps, signal)
 			const themes = remote?.themes ?? ALL_THEMES
 			const grouped = new Map<string, string[]>()
 			for (const theme of themes) {
@@ -133,8 +133,8 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 			description: '返回 GimiMind 流程图支持的全部形状白名单、分类说明及排版方向枚举（TB/LR/BT/RL）。',
 			mimeType: 'application/json'
 		},
-		async uri => {
-			const remote = await fetchRemoteCatalog(deps)
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalog(deps, signal)
 			const shapeNames = remote?.flowchartShapes ?? FLOWCHART_SHAPES.map(item => item.shape)
 			const directions = remote?.directions ?? [...FLOWCHART_DIRECTIONS]
 			const metaByShape = new Map(FLOWCHART_SHAPES.map(item => [item.shape, item]))

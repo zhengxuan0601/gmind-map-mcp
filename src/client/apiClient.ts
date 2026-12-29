@@ -10,6 +10,7 @@ export interface ApiClientOptions {
 	baseUrl?: string
 	token?: string
 	tokenProvider?: () => Promise<string | null>
+	signal?: AbortSignal
 	timeoutMs?: number
 	fetchImpl?: typeof fetch
 }
@@ -251,9 +252,26 @@ export function extractConsumedToken(result: ConsumeAuthResponse): {
 	})
 }
 
+function requireResult(valid: boolean, action: string): void {
+	if (!valid) {
+		throw new GimiMindApiError({ status: 502, errorCode: 'INVALID_API_RESPONSE', message: `服务端返回的${action}结果不完整` })
+	}
+}
+
+function nonEmpty(value: unknown): value is string {
+	return typeof value === 'string' && value.trim().length > 0
+}
+
+function validateCreated(result: CreatedDiagramResponse): CreatedDiagramResponse {
+	requireResult([result.mindId, result.mapId, result.editUrl].every(nonEmpty) &&
+		Number.isSafeInteger(result.nodeCount) && result.nodeCount > 0, '创建')
+	return result
+}
+
 export class GimiMindApiClient {
 	readonly baseUrl: string
 	private readonly staticToken?: string
+	private readonly signal?: AbortSignal
 	private readonly tokenProvider?: () => Promise<string | null>
 	private readonly timeoutMs: number
 	private readonly fetchImpl: typeof fetch
@@ -261,6 +279,7 @@ export class GimiMindApiClient {
 	constructor(options: ApiClientOptions = {}) {
 		this.baseUrl = getApiBaseUrl(options.baseUrl)
 		this.staticToken = options.token?.trim() || undefined
+		this.signal = options.signal
 		this.tokenProvider = options.tokenProvider
 		this.timeoutMs = options.timeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS
 		this.fetchImpl = options.fetchImpl ?? globalThis.fetch
@@ -385,7 +404,7 @@ export class GimiMindApiClient {
 				method: options.method,
 				headers,
 				body: bodyPayload,
-				signal: options.signal
+				signal: options.signal ?? this.signal
 			},
 			options.timeoutMs ?? this.timeoutMs,
 			async response => ({ response, rawText: await response.text() })
@@ -512,22 +531,25 @@ export class GimiMindApiClient {
 
 	// ---- Diagram Open API endpoints ----
 
-	getCatalog(): Promise<OpenCatalogResponse> {
-		return this.request<OpenCatalogResponse>({
+	async getCatalog(): Promise<OpenCatalogResponse> {
+		const result = await this.request<OpenCatalogResponse>({
 			method: 'GET',
 			path: '/open/catalog',
 			auth: true
 		})
+		requireResult([result.structures, result.themes, result.flowchartShapes, result.directions]
+			.every(values => Array.isArray(values) && values.length > 0 && values.every(nonEmpty)), '目录')
+		return result
 	}
 
-	listDiagrams(params: {
+	async listDiagrams(params: {
 		keyword?: string
 		folderId?: string
 		kind?: 'mindmap' | 'flowchart'
 		page?: number
 		pageSize?: number
 	} = {}): Promise<ListDiagramsResponse> {
-		return this.request<ListDiagramsResponse>({
+		const result = await this.request<ListDiagramsResponse>({
 			method: 'GET',
 			path: '/open/minds',
 			query: {
@@ -539,28 +561,33 @@ export class GimiMindApiClient {
 			},
 			auth: true
 		})
+		requireResult(Array.isArray(result.list) && Number.isSafeInteger(result.total) && result.total >= 0 &&
+			[result.page, result.pageSize].every(value => Number.isSafeInteger(value) && value > 0), '列表')
+		return result
 	}
 
-	createMindmap(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
-		return this.request<CreatedDiagramResponse>({
+	async createMindmap(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
+		const result = await this.request<CreatedDiagramResponse>({
 			method: 'POST',
 			path: '/open/minds',
 			body,
 			auth: true
 		})
+		return validateCreated(result)
 	}
 
-	createFlowchart(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
-		return this.request<CreatedDiagramResponse>({
+	async createFlowchart(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
+		const result = await this.request<CreatedDiagramResponse>({
 			method: 'POST',
 			path: '/open/flowcharts',
 			body,
 			auth: true
 		})
+		return validateCreated(result)
 	}
 
-	getDiagramOutline(mindId: string, params: { mapId?: string; maxDepth?: number } = {}): Promise<Record<string, unknown>> {
-		return this.request<Record<string, unknown>>({
+	async getDiagramOutline(mindId: string, params: { mapId?: string; maxDepth?: number } = {}): Promise<Record<string, unknown>> {
+		const result = await this.request<Record<string, unknown>>({
 			method: 'GET',
 			path: `/open/minds/${encodeURIComponent(mindId)}/outline`,
 			query: {
@@ -569,30 +596,38 @@ export class GimiMindApiClient {
 			},
 			auth: true
 		})
+		requireResult((result.kind === 'mindmap' && isPlainObject(result.root)) ||
+			(result.kind === 'flowchart' && Array.isArray(result.nodes) && Array.isArray(result.edges)), '大纲')
+		return result
 	}
 
-	editMindmap(
+	async editMindmap(
 		mindId: string,
 		body: { mapId?: string; operations: unknown[]; dryRun?: boolean }
 	): Promise<EditMindmapResponse> {
-		return this.request<EditMindmapResponse>({
+		const result = await this.request<EditMindmapResponse>({
 			method: 'POST',
 			path: `/open/minds/${encodeURIComponent(mindId)}/operations`,
 			body,
 			auth: true
 		})
+		requireResult(result.dryRun === (body.dryRun ?? false) && Number.isSafeInteger(result.nodeCount) &&
+			result.nodeCount >= 0 && isPlainObject(result.idMapping), '思维导图编辑')
+		return result
 	}
 
-	editFlowchart(
+	async editFlowchart(
 		mindId: string,
 		body: { mapId?: string; operations: unknown[]; autoRelayout?: boolean }
 	): Promise<EditFlowchartResponse> {
-		return this.request<EditFlowchartResponse>({
+		const result = await this.request<EditFlowchartResponse>({
 			method: 'POST',
 			path: `/open/flowcharts/${encodeURIComponent(mindId)}/operations`,
 			body,
 			auth: true
 		})
+		requireResult(Number.isSafeInteger(result.nodeCount) && result.nodeCount >= 0 && isPlainObject(result.idMapping), '流程图编辑')
+		return result
 	}
 
 	async shareDiagram(
@@ -611,16 +646,24 @@ export class GimiMindApiClient {
 		return result
 	}
 
-	exportDiagram(
+	async exportDiagram(
 		mindId: string,
 		body: { mapId?: string; format: 'markdown' | 'mermaid' | 'json' | 'png' }
 	): Promise<ExportDiagramResponse> {
-		return this.request<ExportDiagramResponse>({
+		const result = await this.request<ExportDiagramResponse>({
 			method: 'POST',
 			path: `/open/minds/${encodeURIComponent(mindId)}/export`,
 			body,
 			auth: true,
 			timeoutMs: body.format === 'png' ? Math.max(this.timeoutMs, EXPORT_PNG_TIMEOUT_MS) : this.timeoutMs
 		})
+		if (body.format === 'png') {
+			requireResult(nonEmpty(result.data) && (!result.mimeType || result.mimeType === 'image/png'), '图片导出')
+		} else if (body.format === 'json') {
+			requireResult(isPlainObject(result.rootTopic), 'JSON 导出')
+		} else {
+			requireResult(nonEmpty(result.content), '文本导出')
+		}
+		return result
 	}
 }

@@ -183,6 +183,10 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 
 		deadline = Number.isFinite(started.expiresAt) ? Math.min(started.expiresAt, Date.now() + 300_000) : 0
 		if (deadline <= Date.now()) return expired()
+		const approval = new URL(started.authorizeUrl)
+		if (!['http:', 'https:'].includes(approval.protocol) || approval.username || approval.password) {
+			throw new Error('授权页面地址无效')
+		}
 
 		writeStderr(`正在打开浏览器完成 GimiMind 授权...\n`)
 		writeStderr(`如浏览器未自动打开，请手动复制以下链接访问：\n${started.authorizeUrl}\n\n`)

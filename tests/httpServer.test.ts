@@ -41,6 +41,53 @@ async function startTestServer(options: Parameters<typeof startHttpServer>[0] = 
 }
 
 describe('Remote Streamable HTTP MCP Server', () => {
+	const ping = async (url: string, token = VALID_PAT) => {
+		const response = await fetch(url, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', Authorization: `Bearer ${token}` },
+			body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })
+		})
+		await response.text()
+		return response
+	}
+
+	it('coalesces concurrent checks per token on the configured path and releases signal listeners', async () => {
+		const before = process.listenerCount('SIGTERM')
+		const fetchImpl = vi.fn(async () => {
+			await new Promise(resolve => setTimeout(resolve, 40))
+			return jsonResponse({ code: 0, data: { userId: 'test' } })
+		})
+		const { server, baseUrl } = await startTestServer({ fetchImpl, registerSignalHandlers: true, env: { GIMIMIND_MCP_PATH: 'custom' } })
+		expect((await ping(baseUrl + '/mcp')).status).toBe(404)
+		const replies = await Promise.all(Array.from({ length: 12 }, (_, i) => ping(baseUrl + '/custom', i % 2 ? VALID_PAT : REVOKED_PAT)))
+		expect(replies.every(response => response.status === 200)).toBe(true)
+		expect(fetchImpl).toHaveBeenCalledTimes(2)
+		await closeHttpServerGracefully(server)
+		expect(process.listenerCount('SIGTERM')).toBe(before)
+	})
+
+	it('does not cache failures, rate limits, empty identity or expired tokens', async () => {
+		const fetchImpl = vi.fn()
+			.mockResolvedValueOnce(new Response('{}', { status: 429, headers: { 'Retry-After': '19' } }))
+			.mockResolvedValueOnce(jsonResponse({ code: 0, data: {} }))
+			.mockResolvedValueOnce(jsonResponse({ code: 0, data: { userId: 'test', token: { expiresAt: '2020-01-01' } } }))
+			.mockResolvedValueOnce(jsonResponse({ code: 0, data: { userId: 'test' } }))
+		const { baseUrl } = await startTestServer({ fetchImpl })
+		const url = baseUrl + '/mcp'
+		const limited = await ping(url)
+		expect(limited.status).toBe(429)
+		expect(limited.headers.get('retry-after')).toBe('19')
+		expect((await ping(url)).status).toBe(502)
+		expect((await ping(url)).status).toBe(401)
+		expect((await ping(url)).status).toBe(200)
+		expect(fetchImpl).toHaveBeenCalledTimes(4)
+	})
+
+	it('bounds upstream verification time even when the fetch implementation ignores abort', async () => {
+		const { baseUrl } = await startTestServer({ timeoutMs: 10, fetchImpl: () => new Promise<Response>(() => {}) })
+		expect((await ping(baseUrl + '/mcp')).status).toBe(502)
+	})
+
 	it('serves /health, handles CORS preflight, and returns 404 on unknown paths', async () => {
 		const { baseUrl } = await startTestServer({ validateToken: false })
 
