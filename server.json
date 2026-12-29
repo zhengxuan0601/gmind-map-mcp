@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhengxuan0601/gimimind",
+  "title": "GimiMind",
+  "description": "Create, incrementally edit, share, and export editable cloud mind maps and auto-laid-out cross-department swimlane flowcharts in GimiMind.",
+  "websiteUrl": "https://mind.zdxblog.cn/mcp",
+  "repository": {
+    "url": "https://github.com/zhengxuan0601/gmind-map-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mind.zdxblog.cn/mcp-server"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@gimimind/mcp-server",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GIMIMIND_API_TOKEN",
+          "description": "Optional GimiMind Personal Access Token (gm_pat_...). Omit if authenticated via `npx -y @gimimind/mcp-server login`.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "GIMIMIND_API_BASE_URL",
+          "description": "Optional custom GimiMind Open API base URL (defaults to https://mind.zdxblog.cn/api/v1).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

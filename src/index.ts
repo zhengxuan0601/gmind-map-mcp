@@ -18,7 +18,7 @@ function printHelp(): void {
 		'  npx -y @gimimind/mcp-server login        通过浏览器 PKCE 一键授权登录并保存本地凭证',
 		'  npx -y @gimimind/mcp-server whoami       查看当前登录账号、凭证来源、Scopes 与过期时间',
 		'  npx -y @gimimind/mcp-server logout       远程注销当前 PAT 并清除本地凭证',
-		'  npx -y @gimimind/mcp-server --http       启动 Streamable HTTP MCP Server（预留远程模式）',
+		'  npx -y @gimimind/mcp-server --http       启动远程 Streamable HTTP MCP Server',
 		'',
 		'环境变量：',
 		'  GIMIMIND_API_TOKEN      个人访问令牌（优先级高于 ~/.gimimind/credentials.json）',
@@ -65,7 +65,7 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
 
 	if (command === '--http' || command === 'http') {
 		const { startHttpServer } = await import('./server/http.js')
-		await startHttpServer()
+		await startHttpServer({ registerSignalHandlers: true })
 		return 0
 	}
 

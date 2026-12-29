@@ -1,0 +1,28 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apiToken
+    properties:
+      apiToken:
+        type: string
+        title: GimiMind Personal Access Token
+        description: Create a PAT (gm_pat_...) at https://mind.zdxblog.cn/account/tokens
+      apiBaseUrl:
+        type: string
+        title: API Base URL
+        default: https://mind.zdxblog.cn/api/v1
+        description: Optional custom GimiMind Open API base URL
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@gimimind/mcp-server'],
+      env: {
+        GIMIMIND_API_TOKEN: config.apiToken,
+        ...(config.apiBaseUrl ? { GIMIMIND_API_BASE_URL: config.apiBaseUrl } : {})
+      }
+    })
+  exampleConfig:
+    apiToken: gm_pat_example1_0123456789abcdef0123456789abcdef
+    apiBaseUrl: https://mind.zdxblog.cn/api/v1

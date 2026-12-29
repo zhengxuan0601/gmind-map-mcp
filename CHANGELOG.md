@@ -9,9 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial release of `@gimimind/mcp-server` (Stdio MCP Server + CLI + reserved Streamable HTTP entry).
-- Browser PKCE login workflow (`login`), account inspection (`whoami`), and remote/local revocation (`logout`).
-- 8 MCP tools:
+- **Remote Streamable HTTP MCP + OAuth 2.1 (`--http`)**:
+  - Zero-install remote endpoint support (`https://mind.zdxblog.cn/mcp-server`) with RFC 9728 `WWW-Authenticate` `resource_metadata` 401 challenge for Claude, Cursor, and OAuth-capable clients.
+  - Direct `Authorization: Bearer gm_pat_...` support for Cherry Studio, Dify, Coze, and n8n with short-lived token verification caching.
+  - Production hardening: 2MB request body limit (`413`), strict JSON validation (`400`), CORS headers & `OPTIONS` preflight, structured `stderr` logs, `GET /health`, graceful `SIGINT`/`SIGTERM` shutdown, plus Nginx / PM2 / Docker deployment templates.
+- **Local Stdio MCP Server & CLI**:
+  - Browser PKCE login (`login`), account inspection (`whoami`), remote/local revocation (`logout`), and `GIMIMIND_API_TOKEN` env override.
+- **8 MCP Tools**:
   - `gimimind_create_mindmap`
   - `gimimind_create_flowchart`
   - `gimimind_edit_mindmap`
@@ -20,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `gimimind_list_diagrams`
   - `gimimind_share_diagram`
   - `gimimind_export_diagram`
-- 3 MCP resources: `gimimind://catalog/structures`, `gimimind://catalog/themes`, `gimimind://catalog/flowchart-shapes`.
-- 3 MCP prompts: `codebase-to-architecture`, `doc-to-mindmap`, `process-to-swimlane`.
-- Bundled Agent skill at `skill/gimimind-diagram/SKILL.md`.
+- **3 MCP Resources**: `gimimind://catalog/structures`, `gimimind://catalog/themes`, `gimimind://catalog/flowchart-shapes`.
+- **3 MCP Prompts**: `codebase-to-architecture`, `doc-to-mindmap`, `process-to-swimlane`.
+- **Bundled Agent Skill**: `skill/gimimind-diagram/SKILL.md`.
+- **Bilingual Documentation**: English `README.md` and Chinese `README.zh-CN.md`.

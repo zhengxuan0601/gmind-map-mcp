@@ -1,7 +1,8 @@
 {
   "name": "@gimimind/mcp-server",
   "version": "0.1.0",
-  "description": "Official GimiMind MCP Server and CLI for creating, editing, sharing, and exporting mind maps and flowcharts.",
+  "mcpName": "io.github.zhengxuan0601/gimimind",
+  "description": "Official GimiMind MCP Server (Remote Streamable HTTP + OAuth 2.1 & Local Stdio CLI) for creating, editing, sharing, and exporting mind maps and cross-department swimlane flowcharts.",
   "author": "GimiMind",
   "homepage": "https://mind.zdxblog.cn/mcp",
   "repository": {
@@ -33,6 +34,7 @@
     "!dist/**/*.map",
     "skill",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
@@ -59,11 +61,21 @@
   "keywords": [
     "gimimind",
     "mcp",
+    "mcp-server",
     "model-context-protocol",
+    "remote-mcp",
+    "streamable-http",
+    "oauth2",
     "mindmap",
     "flowchart",
     "swimlane",
-    "diagram"
+    "mermaid",
+    "diagram",
+    "claude",
+    "cursor",
+    "cherry-studio",
+    "dify",
+    "coze"
   ],
   "license": "MIT",
   "dependencies": {
