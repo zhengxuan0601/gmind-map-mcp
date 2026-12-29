@@ -1,0 +1,605 @@
+import {
+	DEFAULT_REQUEST_TIMEOUT_MS,
+	EXPORT_PNG_TIMEOUT_MS,
+	getApiBaseUrl
+} from '../config.js'
+import { logger } from '../utils/logger.js'
+import { GimiMindApiError, NotAuthenticatedError } from './errors.js'
+
+export interface ApiClientOptions {
+	baseUrl?: string
+	token?: string
+	tokenProvider?: () => Promise<string | null>
+	timeoutMs?: number
+	fetchImpl?: typeof fetch
+}
+
+export interface StartAuthResponse {
+	requestId: string
+	authorizeUrl: string
+	expiresAt: number
+}
+
+export interface AuthStatusResponse {
+	status: 'pending' | 'processing' | 'ready' | 'failed' | 'cancelled' | 'expired'
+	expiresAt?: number
+	ticket?: string
+}
+
+export type ConsumeAuthResponse =
+	| string
+	| {
+		token: string
+		item?: {
+			id?: string
+			name?: string
+			source?: string
+			scopes?: string[]
+			expiresAt?: string | null
+			tokenPrefix?: string
+		}
+	}
+
+export interface AuthMeResponse {
+	userId: string
+	nickname?: string
+	username?: string
+	email?: string
+	token?: {
+		id?: string
+		name?: string
+		source?: string
+		scopes?: string[]
+		expiresAt?: string | null
+		tokenPrefix?: string
+	}
+}
+
+export interface OpenCatalogResponse {
+	structures: string[]
+	themes: string[]
+	flowchartShapes: string[]
+	directions: string[]
+}
+
+export interface DiagramSummary {
+	id: string
+	name: string
+	kind: 'mindmap' | 'flowchart'
+	createTime?: string
+	updateTime?: string
+}
+
+export interface ListDiagramsResponse {
+	list: DiagramSummary[]
+	total: number
+	page: number
+	pageSize: number
+}
+
+export interface CreatedDiagramResponse {
+	mindId: string
+	mapId: string
+	editUrl: string
+	nodeCount: number
+	shareUrl?: string
+	embedUrl?: string
+	embedHtml?: string
+	idMapping?: Record<string, string>
+}
+
+export interface EditMindmapResponse {
+	idMapping: Record<string, string>
+	nodeCount: number
+	dryRun: boolean
+}
+
+export interface EditFlowchartResponse {
+	idMapping: Record<string, string>
+	nodeCount: number
+}
+
+export interface ShareDiagramResponse {
+	shareUrl: string
+	embedUrl: string
+	embedHtml: string
+	expiresAt?: string | null
+}
+
+export interface ExportDiagramResponse {
+	format?: string
+	content?: string
+	mimeType?: string
+	data?: string
+	[key: string]: unknown
+}
+
+interface EnvelopePayload {
+	code?: unknown
+	message?: unknown
+	data?: unknown
+	errorCode?: unknown
+	retryAfter?: unknown
+	[key: string]: unknown
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+	return Boolean(value && typeof value === 'object' && !Array.isArray(value))
+}
+
+function parseRetryAfterHeader(headerValue: string | null): number | undefined {
+	if (!headerValue) {
+		return undefined
+	}
+	const parsed = Number(headerValue)
+	if (Number.isFinite(parsed) && parsed >= 0) {
+		return Math.ceil(parsed)
+	}
+	const dateMs = Date.parse(headerValue)
+	if (!Number.isNaN(dateMs)) {
+		return Math.max(0, Math.ceil((dateMs - Date.now()) / 1000))
+	}
+	return undefined
+}
+
+function extractErrorFields(
+	payload: unknown,
+	httpStatus: number,
+	retryAfterHeader?: number
+): {
+	status: number
+	code?: number
+	errorCode?: string
+	message: string
+	retryAfter?: number
+	details?: Record<string, unknown>
+} {
+	if (!isPlainObject(payload)) {
+		const fallback = typeof payload === 'string' && payload.trim()
+			? payload.trim()
+			: `HTTP ${httpStatus} 请求失败`
+		return {
+			status: httpStatus,
+			message: fallback,
+			retryAfter: retryAfterHeader
+		}
+	}
+
+	const envelope = payload as EnvelopePayload
+	const nestedMessageObj = isPlainObject(envelope.message) ? envelope.message : undefined
+	const nestedDataObj = isPlainObject(envelope.data) ? envelope.data : undefined
+
+	const numericCode = typeof envelope.code === 'number' ? envelope.code : undefined
+	const resolvedStatus = httpStatus >= 400
+		? httpStatus
+		: numericCode && numericCode >= 400 && numericCode < 600
+			? numericCode
+			: 400
+
+	const rawErrorCode = envelope.errorCode ?? nestedMessageObj?.errorCode ?? nestedDataObj?.errorCode
+	const errorCode = typeof rawErrorCode === 'string' && rawErrorCode.trim() ? rawErrorCode.trim() : undefined
+
+	const rawRetryAfter = envelope.retryAfter ?? nestedMessageObj?.retryAfter ?? nestedDataObj?.retryAfter
+	const retryAfter = typeof rawRetryAfter === 'number' && Number.isFinite(rawRetryAfter)
+		? rawRetryAfter
+		: retryAfterHeader
+
+	let message = ''
+	if (typeof envelope.message === 'string' && envelope.message.trim()) {
+		message = envelope.message.trim()
+	} else if (Array.isArray(envelope.message) && typeof envelope.message[0] === 'string') {
+		message = envelope.message[0]
+	} else if (nestedMessageObj && typeof nestedMessageObj.message === 'string') {
+		message = nestedMessageObj.message
+	} else if (nestedDataObj && typeof nestedDataObj.message === 'string') {
+		message = nestedDataObj.message
+	} else {
+		message = `服务端返回异常（code=${numericCode ?? httpStatus}）`
+	}
+
+	const details: Record<string, unknown> = {}
+	for (const source of [nestedDataObj, nestedMessageObj, envelope]) {
+		if (!source) continue
+		for (const key of ['operationIndex', 'allowedStructures', 'allowedShapes', 'requiredScope']) {
+			if (source[key] !== undefined && details[key] === undefined) {
+				details[key] = source[key]
+			}
+		}
+	}
+
+	return {
+		status: resolvedStatus,
+		code: numericCode,
+		errorCode,
+		message,
+		retryAfter,
+		details: Object.keys(details).length > 0 ? details : undefined
+	}
+}
+
+export function extractConsumedToken(result: ConsumeAuthResponse): {
+	token: string
+	item?: {
+		id?: string
+		name?: string
+		source?: string
+		scopes?: string[]
+		expiresAt?: string | null
+		tokenPrefix?: string
+	}
+} {
+	if (typeof result === 'string' && result.trim()) {
+		return { token: result.trim() }
+	}
+	if (isPlainObject(result) && typeof result.token === 'string' && result.token.trim()) {
+		return {
+			token: result.token.trim(),
+			item: isPlainObject(result.item) ? result.item as {
+				id?: string
+				name?: string
+				source?: string
+				scopes?: string[]
+				expiresAt?: string | null
+				tokenPrefix?: string
+			} : undefined
+		}
+	}
+	throw new GimiMindApiError({
+		status: 500,
+		errorCode: 'INVALID_CONSUME_RESPONSE',
+		message: '服务端未返回有效的访问令牌'
+	})
+}
+
+export class GimiMindApiClient {
+	readonly baseUrl: string
+	private readonly staticToken?: string
+	private readonly tokenProvider?: () => Promise<string | null>
+	private readonly timeoutMs: number
+	private readonly fetchImpl: typeof fetch
+
+	constructor(options: ApiClientOptions = {}) {
+		this.baseUrl = getApiBaseUrl(options.baseUrl)
+		this.staticToken = options.token?.trim() || undefined
+		this.tokenProvider = options.tokenProvider
+		this.timeoutMs = options.timeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS
+		this.fetchImpl = options.fetchImpl ?? globalThis.fetch
+	}
+
+	private async resolveToken(): Promise<string> {
+		if (this.staticToken) {
+			return this.staticToken
+		}
+		if (this.tokenProvider) {
+			const token = await this.tokenProvider()
+			if (token?.trim()) {
+				return token.trim()
+			}
+		}
+		throw new NotAuthenticatedError()
+	}
+
+	private buildUrl(pathname: string, query?: Record<string, string | number | undefined>): string {
+		const normalizedPath = pathname.startsWith('/') ? pathname : `/${pathname}`
+		const url = new URL(`${this.baseUrl}${normalizedPath}`)
+		if (query) {
+			for (const [key, value] of Object.entries(query)) {
+				if (value !== undefined && value !== '') {
+					url.searchParams.set(key, String(value))
+				}
+			}
+		}
+		return url.toString()
+	}
+
+	private async executeFetch(
+		url: string,
+		init: RequestInit,
+		timeoutMs: number
+	): Promise<Response> {
+		const controller = new AbortController()
+		const timer = setTimeout(() => controller.abort(), timeoutMs)
+		const externalSignal = init.signal
+		const onExternalAbort = () => controller.abort()
+		if (externalSignal) {
+			if (externalSignal.aborted) {
+				controller.abort()
+			} else {
+				externalSignal.addEventListener('abort', onExternalAbort, { once: true })
+			}
+		}
+
+		try {
+			return await this.fetchImpl(url, {
+				...init,
+				signal: controller.signal
+			})
+		} catch (error) {
+			if (externalSignal?.aborted) {
+				throw new GimiMindApiError({
+					status: 0,
+					message: '请求已取消',
+					isNetworkError: true,
+					cause: error
+				})
+			}
+			if (controller.signal.aborted || (error instanceof Error && error.name === 'AbortError')) {
+				throw new GimiMindApiError({
+					status: 0,
+					errorCode: 'REQUEST_TIMEOUT',
+					message: `等待响应超过 ${Math.ceil(timeoutMs / 1000)} 秒`,
+					isTimeout: true,
+					isNetworkError: true,
+					cause: error
+				})
+			}
+			const message = error instanceof Error ? error.message : String(error)
+			throw new GimiMindApiError({
+				status: 0,
+				errorCode: 'NETWORK_ERROR',
+				message,
+				isNetworkError: true,
+				cause: error
+			})
+		} finally {
+			clearTimeout(timer)
+			if (externalSignal) {
+				externalSignal.removeEventListener('abort', onExternalAbort)
+			}
+		}
+	}
+
+	async request<T>(options: {
+		method: 'GET' | 'POST' | 'PUT' | 'DELETE'
+		path: string
+		query?: Record<string, string | number | undefined>
+		body?: unknown
+		auth?: boolean
+		timeoutMs?: number
+		signal?: AbortSignal
+	}): Promise<T> {
+		const url = this.buildUrl(options.path, options.query)
+		const headers: Record<string, string> = {
+			Accept: 'application/json'
+		}
+
+		if (options.auth !== false) {
+			const token = await this.resolveToken()
+			headers.Authorization = `Bearer ${token}`
+		}
+
+		let bodyPayload: string | undefined
+		if (options.body !== undefined) {
+			headers['Content-Type'] = 'application/json'
+			bodyPayload = JSON.stringify(options.body)
+		}
+
+		logger.debug(`HTTP ${options.method} ${options.path}`)
+		const response = await this.executeFetch(
+			url,
+			{
+				method: options.method,
+				headers,
+				body: bodyPayload,
+				signal: options.signal
+			},
+			options.timeoutMs ?? this.timeoutMs
+		)
+
+		const retryAfterHeader = parseRetryAfterHeader(response.headers.get('retry-after'))
+		const rawText = await response.text()
+		let parsed: unknown = undefined
+
+		if (rawText.trim()) {
+			try {
+				parsed = JSON.parse(rawText)
+			} catch {
+				if (!response.ok) {
+					throw new GimiMindApiError({
+						status: response.status,
+						message: rawText.slice(0, 300) || response.statusText || `HTTP ${response.status}`,
+						retryAfter: retryAfterHeader
+					})
+				}
+				throw new GimiMindApiError({
+					status: 502,
+					errorCode: 'INVALID_JSON_RESPONSE',
+					message: '服务端返回了非 JSON 格式响应'
+				})
+			}
+		}
+
+		if (!response.ok) {
+			const info = extractErrorFields(parsed, response.status, retryAfterHeader)
+			throw new GimiMindApiError(info)
+		}
+
+		if (isPlainObject(parsed) && typeof parsed.code === 'number') {
+			if (parsed.code !== 0) {
+				const info = extractErrorFields(parsed, response.status, retryAfterHeader)
+				throw new GimiMindApiError(info)
+			}
+			return parsed.data as T
+		}
+
+		return parsed as T
+	}
+
+	// ---- Auth endpoints ----
+
+	startAuth(
+		challenge: string,
+		options: { clientName?: string; scopes?: string[] } = {}
+	): Promise<StartAuthResponse> {
+		return this.request<StartAuthResponse>({
+			method: 'POST',
+			path: '/open/auth/start',
+			body: {
+				challenge,
+				...(options.clientName ? { clientName: options.clientName } : {}),
+				...(options.scopes?.length ? { scopes: options.scopes } : {})
+			},
+			auth: false
+		})
+	}
+
+	getAuthStatus(requestId: string, verifier: string): Promise<AuthStatusResponse> {
+		return this.request<AuthStatusResponse>({
+			method: 'GET',
+			path: '/open/auth/status',
+			query: { requestId, verifier },
+			auth: false
+		})
+	}
+
+	async openAuthStream(requestId: string, verifier: string, signal?: AbortSignal): Promise<Response> {
+		const url = this.buildUrl('/open/auth/stream', { requestId, verifier })
+		return this.executeFetch(
+			url,
+			{
+				method: 'GET',
+				headers: {
+					Accept: 'text/event-stream',
+					'Cache-Control': 'no-cache'
+				},
+				signal
+			},
+			5 * 60 * 1000 + 15_000
+		)
+	}
+
+	consumeAuth(requestId: string, verifier: string, ticket: string): Promise<ConsumeAuthResponse> {
+		return this.request<ConsumeAuthResponse>({
+			method: 'POST',
+			path: '/open/auth/consume',
+			body: { requestId, verifier, ticket },
+			auth: false
+		})
+	}
+
+	getMe(): Promise<AuthMeResponse> {
+		return this.request<AuthMeResponse>({
+			method: 'GET',
+			path: '/open/auth/me',
+			auth: true
+		})
+	}
+
+	revokeSelf(): Promise<unknown> {
+		return this.request<unknown>({
+			method: 'POST',
+			path: '/open/auth/revoke-self',
+			auth: true
+		})
+	}
+
+	// ---- Diagram Open API endpoints ----
+
+	getCatalog(): Promise<OpenCatalogResponse> {
+		return this.request<OpenCatalogResponse>({
+			method: 'GET',
+			path: '/open/catalog',
+			auth: true
+		})
+	}
+
+	listDiagrams(params: {
+		keyword?: string
+		folderId?: string
+		kind?: 'mindmap' | 'flowchart'
+		page?: number
+		pageSize?: number
+	} = {}): Promise<ListDiagramsResponse> {
+		return this.request<ListDiagramsResponse>({
+			method: 'GET',
+			path: '/open/minds',
+			query: {
+				keyword: params.keyword,
+				folderId: params.folderId,
+				kind: params.kind,
+				page: params.page,
+				pageSize: params.pageSize
+			},
+			auth: true
+		})
+	}
+
+	createMindmap(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
+		return this.request<CreatedDiagramResponse>({
+			method: 'POST',
+			path: '/open/minds',
+			body,
+			auth: true
+		})
+	}
+
+	createFlowchart(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
+		return this.request<CreatedDiagramResponse>({
+			method: 'POST',
+			path: '/open/flowcharts',
+			body,
+			auth: true
+		})
+	}
+
+	getDiagramOutline(mindId: string, params: { mapId?: string; maxDepth?: number } = {}): Promise<Record<string, unknown>> {
+		return this.request<Record<string, unknown>>({
+			method: 'GET',
+			path: `/open/minds/${encodeURIComponent(mindId)}/outline`,
+			query: {
+				mapId: params.mapId,
+				maxDepth: params.maxDepth
+			},
+			auth: true
+		})
+	}
+
+	editMindmap(
+		mindId: string,
+		body: { mapId?: string; operations: unknown[]; dryRun?: boolean }
+	): Promise<EditMindmapResponse> {
+		return this.request<EditMindmapResponse>({
+			method: 'POST',
+			path: `/open/minds/${encodeURIComponent(mindId)}/operations`,
+			body,
+			auth: true
+		})
+	}
+
+	editFlowchart(
+		mindId: string,
+		body: { mapId?: string; operations: unknown[]; autoRelayout?: boolean }
+	): Promise<EditFlowchartResponse> {
+		return this.request<EditFlowchartResponse>({
+			method: 'POST',
+			path: `/open/flowcharts/${encodeURIComponent(mindId)}/operations`,
+			body,
+			auth: true
+		})
+	}
+
+	shareDiagram(
+		mindId: string,
+		body: { permission?: number; expiresAt?: string; expiresInDays?: number; password?: string | null }
+	): Promise<ShareDiagramResponse> {
+		return this.request<ShareDiagramResponse>({
+			method: 'POST',
+			path: `/open/minds/${encodeURIComponent(mindId)}/share`,
+			body,
+			auth: true
+		})
+	}
+
+	exportDiagram(
+		mindId: string,
+		body: { mapId?: string; format: 'markdown' | 'mermaid' | 'json' | 'png' }
+	): Promise<ExportDiagramResponse> {
+		return this.request<ExportDiagramResponse>({
+			method: 'POST',
+			path: `/open/minds/${encodeURIComponent(mindId)}/export`,
+			body,
+			auth: true,
+			timeoutMs: body.format === 'png' ? Math.max(this.timeoutMs, EXPORT_PNG_TIMEOUT_MS) : this.timeoutMs
+		})
+	}
+}

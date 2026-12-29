@@ -1,0 +1,81 @@
+{
+  "name": "@gimimind/mcp-server",
+  "version": "0.1.0",
+  "description": "Official GimiMind MCP Server and CLI for creating, editing, sharing, and exporting mind maps and flowcharts.",
+  "author": "GimiMind",
+  "homepage": "https://mind.zdxblog.cn/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhengxuan0601/gmind-map-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhengxuan0601/gmind-map-mcp/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./http": {
+      "types": "./dist/server/http.d.ts",
+      "import": "./dist/server/http.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "gimimind-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "skill",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "volta": {
+    "node": "22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test && npm run build",
+    "pack:check": "npm run check && npm pack --dry-run",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "gimimind",
+    "mcp",
+    "model-context-protocol",
+    "mindmap",
+    "flowchart",
+    "swimlane",
+    "diagram"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "open": "^10.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

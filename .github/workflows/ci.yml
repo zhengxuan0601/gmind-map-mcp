@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck, test, and build
+        run: npm run check
+
+      - name: Tarball smoke test
+        run: |
+          TGZ=$(npm pack --silent)
+          EXPECTED_VERSION=$(node -p "require('./package.json').version")
+          ACTUAL_VERSION=$(npm exec --yes --package="./${TGZ}" -- gimimind-mcp --version)
+          echo "Expected: ${EXPECTED_VERSION}, Actual: ${ACTUAL_VERSION}"
+          test "${ACTUAL_VERSION}" = "${EXPECTED_VERSION}"
+          npm exec --yes --package="./${TGZ}" -- gimimind-mcp --help >/dev/null
+          rm -f "${TGZ}"
