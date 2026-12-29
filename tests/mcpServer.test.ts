@@ -5,9 +5,40 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PACKAGE_NAME, PACKAGE_VERSION } from '../src/config.js'
+import { saveCredentials } from '../src/auth/credentials.js'
 import { createGimiMindServer, type CreateGimiMindServerOptions } from '../src/server/createServer.js'
 
 const tempDirs: string[] = []
+
+it.each(['https://b.invalid/api/v1', 'https://a.invalid/other', 'http://a.invalid/api/v1'])('refuses file PAT at %s', async target => {
+	const credentialsPath = await createMissingCredentialsPath()
+	await saveCredentials({ token: 'file-only', apiBaseUrl: 'https://a.invalid/api/v1/' }, { filePath: credentialsPath })
+	const fetchImpl = vi.fn(async () => jsonResponse({ code: 0, data: {} }))
+	const { client, close } = await createConnectedClient({ credentialsPath, env: { GIMIMIND_API_BASE_URL: target }, fetchImpl })
+	try {
+		const result = await client.callTool({ name: 'gimimind_list_diagrams', arguments: {} })
+		expect(result.isError).toBe(true)
+		expect(getFirstText(result)).toContain('签发地址')
+		expect(fetchImpl).not.toHaveBeenCalled()
+	} finally {
+		await close()
+	}
+})
+
+it('reports legacy share errors instead of returning undefined URLs', async () => {
+	const { client, close } = await createConnectedClient({
+		token: 'explicit',
+		fetchImpl: async () => jsonResponse({ code: 'SHARE_EXPIRY_INVALID', message: '有效期无效', data: null })
+	})
+	try {
+		const result = await client.callTool({ name: 'gimimind_share_diagram', arguments: { mindId: 'id' } })
+		expect(result.isError).toBe(true)
+		expect(getFirstText(result)).toContain('SHARE_EXPIRY_INVALID')
+		expect(getFirstText(result)).not.toContain('undefined')
+	} finally {
+		await close()
+	}
+})
 
 async function createMissingCredentialsPath(): Promise<string> {
 	const dir = await mkdtemp(path.join(os.tmpdir(), 'gimimind-mcp-test-'))

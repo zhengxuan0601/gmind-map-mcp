@@ -46,6 +46,93 @@ afterEach(async () => {
 })
 
 describe('CLI login / whoami / logout (AUTH-01, AUTH-06, AUTH-08, AUTH-09)', () => {
+	it.each([-1, 40])('stops at the original deadline even if the stream never ends (%i ms)', async lifetime => {
+		const cancel = vi.fn()
+		const fetchImpl = vi.fn(async (url: RequestInfo | URL) => {
+			if (String(url).endsWith('/start')) return jsonResponse({ code: 0, data: {
+				requestId: 'r', expiresAt: Date.now() + lifetime, authorizeUrl: 'https://example.org'
+			} })
+			return new Response(new ReadableStream({ cancel }), { headers: { 'content-type': 'text/event-stream' } })
+		})
+		const result = await runLogin({ fetchImpl, openBrowser: async () => undefined, writeStderr: vi.fn() })
+		expect(result.status).toBe('expired')
+		expect(fetchImpl).toHaveBeenCalledTimes(lifetime < 0 ? 1 : 2)
+		expect(cancel).toHaveBeenCalledTimes(lifetime < 0 ? 0 : 1)
+	})
+
+	it('revokes the newly issued credential if local persistence fails', async () => {
+		const credentialsPath = await createTempCredentialsPath()
+		await saveCredentials({ token: 'previous' }, { filePath: credentialsPath })
+		const revoke = vi.fn()
+		const result = await runLogin({
+			credentialsPath: path.join(credentialsPath, 'file.json'), openBrowser: async () => undefined, writeStderr: vi.fn(),
+			fetchImpl: async (url, init) => {
+				if (String(url).endsWith('/start')) return jsonResponse({ code: 0, data: {
+					requestId: 'r', expiresAt: Date.now() + 60000, authorizeUrl: 'https://example.org'
+				} })
+				if (String(url).endsWith('/stream')) return sseResponse(['data: {"status":"ready","ticket":"ticket"}\n\n'])
+				if (String(url).endsWith('/consume')) return jsonResponse({ code: 0, data: 'new-token' })
+				if (String(url).endsWith('/revoke-self')) revoke(new Headers(init?.headers).get('Authorization'))
+				return jsonResponse({ code: 0, data: {} })
+			}
+		})
+		expect(result.success).toBe(false)
+		expect(revoke).toHaveBeenCalledWith('Bearer new-token')
+		expect((await loadCredential({ filePath: credentialsPath, env: {} }))?.token).toBe('previous')
+	})
+
+	it('cancels a silent SSE channel and falls back to polling before the ticket expires', async () => {
+		vi.useFakeTimers()
+		try {
+			const cancel = vi.fn()
+			const fetchImpl = vi.fn(async (url: RequestInfo | URL) => {
+				if (String(url).endsWith('/start')) return jsonResponse({ code: 0, data: {
+					requestId: 'r', expiresAt: Date.now() + 60000, authorizeUrl: 'https://example.org'
+				} })
+				if (String(url).endsWith('/stream')) return new Response(new ReadableStream({ cancel }), {
+					headers: { 'content-type': 'text/event-stream' }
+				})
+				return jsonResponse({ code: 0, data: { status: 'cancelled' } })
+			})
+			const pending = runLogin({ fetchImpl, openBrowser: async () => undefined, writeStderr: vi.fn() })
+			await vi.advanceTimersByTimeAsync(35001)
+			expect((await pending).status).toBe('cancelled')
+			expect(cancel).toHaveBeenCalledTimes(1)
+			expect(String(fetchImpl.mock.calls[2][0])).toMatch(/\/auth\/status$/)
+			expect(vi.getTimerCount()).toBe(0)
+		} finally {
+			vi.useRealTimers()
+		}
+	})
+
+	it('keeps the file when the issuer differs or remote revocation fails', async () => {
+		const credentialsPath = await createTempCredentialsPath()
+		const apiBaseUrl = 'https://a.invalid/api/v1'
+		await saveCredentials({ token: 'file-only', apiBaseUrl }, { filePath: credentialsPath })
+		const fetchImpl = vi.fn(async () => jsonResponse({ code: 500 }, 500))
+		const options = { credentialsPath, env: { GIMIMIND_API_BASE_URL: 'https://b.invalid/api/v1' }, fetchImpl, writeStderr: vi.fn() }
+		expect((await runWhoami(options)).authenticated).toBe(false)
+		expect((await runLogout(options)).success).toBe(false)
+		expect(fetchImpl).not.toHaveBeenCalled()
+		expect((await runLogout({ ...options, env: {} })).success).toBe(false)
+		expect(fetchImpl).toHaveBeenCalledTimes(1)
+		expect((await loadCredential({ filePath: credentialsPath, env: {} }))?.token).toBe('file-only')
+	})
+
+	it('revokes an environment token without deleting another file credential', async () => {
+		const credentialsPath = await createTempCredentialsPath()
+		await saveCredentials({ token: 'file-only' }, { filePath: credentialsPath })
+		const result = await runLogout({
+			credentialsPath, env: { GIMIMIND_API_TOKEN: 'env-only' }, writeStdout: vi.fn(),
+			fetchImpl: async (_url, init) => {
+				expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer env-only')
+				return jsonResponse({ code: 0, data: { revoked: true } })
+			}
+		})
+		expect(result).toMatchObject({ success: true, deletedLocalFile: false, revokedRemotely: true })
+		expect((await loadCredential({ filePath: credentialsPath, env: {} }))?.token).toBe('file-only')
+	})
+
 	it('completes login via SSE, exchanges bare-string PAT, saves credentials, and prints client configs', async () => {
 		const credentialsPath = await createTempCredentialsPath()
 		const issuedToken = 'gm_pat_a7k9m2x4_1234567890abcdef1234567890abcdef'

@@ -70,24 +70,26 @@ function parseSseDataFrame(rawBlock: string): SseEventPayload | null {
 	}
 }
 
-async function waitViaSse(
-	client: GimiMindApiClient,
-	requestId: string,
-	verifier: string
-): Promise<AuthWaitOutcome | null> {
-	const response = await client.openAuthStream(requestId, verifier)
+async function readAuthStream(response: Response, signal: AbortSignal): Promise<AuthWaitOutcome | null> {
 	const contentType = response.headers.get('content-type') || ''
 	if (!response.ok || !response.body || !contentType.toLowerCase().includes('text/event-stream')) {
+		void response.body?.cancel().catch(() => undefined)
 		return null
 	}
 
 	const reader = response.body.getReader()
+	const cancel = () => { void reader.cancel().catch(() => undefined) }
+	signal.addEventListener('abort', cancel, { once: true })
 	const decoder = new TextDecoder()
+	let idleTimer: ReturnType<typeof setTimeout> | undefined
 	let buffer = ''
 
 	try {
 		while (true) {
+			// 服务端每 25 秒发送一次心跳，连续静默时改用轮询。
+			idleTimer = setTimeout(cancel, 35_000)
 			const { value, done } = await reader.read()
+			clearTimeout(idleTimer)
 			if (value) {
 				buffer += decoder.decode(value, { stream: true })
 			}
@@ -99,6 +101,7 @@ async function waitViaSse(
 			const frames = normalized.split('\n\n')
 			buffer = done ? '' : (frames.pop() ?? '')
 
+			if (buffer.length > 65536) return null
 			for (const frame of frames) {
 				const payload = parseSseDataFrame(frame)
 				if (!payload?.status) {
@@ -117,6 +120,9 @@ async function waitViaSse(
 			}
 		}
 	} finally {
+		clearTimeout(idleTimer)
+		signal.removeEventListener('abort', cancel)
+		cancel()
 		reader.releaseLock()
 	}
 
@@ -127,34 +133,22 @@ async function waitViaPolling(
 	client: GimiMindApiClient,
 	requestId: string,
 	verifier: string,
-	expiresAt: number,
+	deadline: number,
 	pollIntervalMs: number,
 	sleep: (ms: number) => Promise<void>
 ): Promise<AuthWaitOutcome> {
-	const deadline = Number.isFinite(expiresAt) && expiresAt > Date.now()
-		? expiresAt
-		: Date.now() + 5 * 60 * 1000
-
-	while (Date.now() <= deadline) {
-		const statusRes = await client.getAuthStatus(requestId, verifier)
+	while (Date.now() < deadline) {
+		const statusRes = await client.getAuthStatus(requestId, verifier, deadline - Date.now())
 		if (statusRes.status === 'ready') {
 			if (statusRes.ticket) {
 				return { status: 'ready', ticket: statusRes.ticket }
-			}
-			try {
-				const sseOutcome = await waitViaSse(client, requestId, verifier)
-				if (sseOutcome?.status === 'ready' && sseOutcome.ticket) {
-					return sseOutcome
-				}
-			} catch {
-				// Ignore reconnect error and fall through to failed
 			}
 			return { status: 'failed' }
 		}
 		if (statusRes.status === 'cancelled' || statusRes.status === 'expired' || statusRes.status === 'failed') {
 			return { status: statusRes.status }
 		}
-		await sleep(pollIntervalMs)
+		await sleep(Math.min(pollIntervalMs, Math.max(0, deadline - Date.now())))
 	}
 
 	return { status: 'expired' }
@@ -169,6 +163,12 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 	const pollIntervalMs = options.pollIntervalMs ?? AUTH_POLL_INTERVAL_MS
 	const sleep = options.sleep ?? defaultSleep
 
+	const expired = (): LoginCliResult => {
+		const message = '浏览器授权已超时失效，请重新运行 `npx -y @gimimind/mcp-server login`。'
+		writeStderr(`${message}\n`)
+		return { success: false, status: 'expired', errorMessage: message }
+	}
+	let deadline: number | undefined
 	const client = new GimiMindApiClient({
 		baseUrl: apiBaseUrl,
 		fetchImpl: options.fetchImpl
@@ -181,11 +181,14 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 			scopes: options.scopes
 		})
 
+		deadline = Number.isFinite(started.expiresAt) ? Math.min(started.expiresAt, Date.now() + 300_000) : 0
+		if (deadline <= Date.now()) return expired()
+
 		writeStderr(`正在打开浏览器完成 GimiMind 授权...\n`)
 		writeStderr(`如浏览器未自动打开，请手动复制以下链接访问：\n${started.authorizeUrl}\n\n`)
 
 		try {
-			await openBrowser(started.authorizeUrl)
+			void openBrowser(started.authorizeUrl).catch(() => writeStderr('请手动打开上方链接完成授权。\n'))
 		} catch {
 			writeStderr('未能自动拉起系统浏览器，请手动打开上方链接完成登录与授权。\n')
 		}
@@ -194,7 +197,7 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 
 		let outcome: AuthWaitOutcome | null = null
 		try {
-			outcome = await waitViaSse(client, started.requestId, verifier)
+			outcome = await client.withAuthStream(started.requestId, verifier, deadline - Date.now(), readAuthStream)
 		} catch {
 			outcome = null
 		}
@@ -205,7 +208,7 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 				client,
 				started.requestId,
 				verifier,
-				started.expiresAt,
+				deadline,
 				pollIntervalMs,
 				sleep
 			)
@@ -217,11 +220,7 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 			return { success: false, status: 'cancelled', errorMessage: message }
 		}
 
-		if (outcome.status === 'expired') {
-			const message = '浏览器授权已超时失效，请重新运行 `npx -y @gimimind/mcp-server login`。'
-			writeStderr(`${message}\n`)
-			return { success: false, status: 'expired', errorMessage: message }
-		}
+		if (outcome.status === 'expired' || deadline <= Date.now()) return expired()
 
 		if (outcome.status !== 'ready' || !outcome.ticket) {
 			const message = '授权失败或未获取到有效票据，请重新发起登录。'
@@ -229,7 +228,8 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 			return { success: false, status: 'failed', errorMessage: message }
 		}
 
-		const consumedRaw = await client.consumeAuth(started.requestId, verifier, outcome.ticket)
+		const consumedRaw = await client.consumeAuth(started.requestId, verifier, outcome.ticket, deadline - Date.now())
+		deadline = undefined
 		const consumed = extractConsumedToken(consumedRaw)
 
 		const account: CredentialAccountSummary = {
@@ -240,12 +240,12 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 			expiresAt: consumed.item?.expiresAt
 		}
 
+		const authedClient = new GimiMindApiClient({
+			baseUrl: apiBaseUrl,
+			token: consumed.token,
+			fetchImpl: options.fetchImpl
+		})
 		try {
-			const authedClient = new GimiMindApiClient({
-				baseUrl: apiBaseUrl,
-				token: consumed.token,
-				fetchImpl: options.fetchImpl
-			})
 			const me = await authedClient.getMe()
 			account.userId = me.userId
 			account.nickname = me.nickname ?? me.username
@@ -270,14 +270,19 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 				env,
 				platform: options.platform
 			}
-		)
+		).catch(async error => {
+			await authedClient.revokeSelf().catch(() => writeStderr('自动注销失败，请在账号中心注销刚领取的令牌。\n'))
+			throw error
+		})
 
 		const accountLabel = account.nickname || account.email || account.userId || '已授权账号'
+		if (env.GIMIMIND_API_TOKEN?.trim()) writeStderr('当前环境中的 GIMIMIND_API_TOKEN 仍优先于新保存的凭证。\n')
 		const summaryLines = [
 			'GimiMind 授权登录成功！',
 			`当前账号：${accountLabel}`,
 			`凭证已保存：${savedPath}`,
 			account.scopes?.length ? `权限范围：${account.scopes.join(', ')}` : '',
+			account.expiresAt ? `令牌到期时间：${account.expiresAt}` : '',
 			'',
 			formatClientConfigGuide(apiBaseUrl),
 			''
@@ -292,6 +297,7 @@ export async function runLogin(options: LoginCliOptions = {}): Promise<LoginCliR
 			account
 		}
 	} catch (error) {
+		if (deadline !== undefined && Date.now() >= deadline) return expired()
 		const message = formatApiErrorForUser(error)
 		writeStderr(`登录失败：${message}\n`)
 		return {

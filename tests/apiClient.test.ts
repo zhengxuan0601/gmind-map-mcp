@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { GimiMindApiClient } from '../src/client/apiClient.js'
 import { GimiMindApiError, formatApiErrorForUser } from '../src/client/errors.js'
+import { logger } from '../src/utils/logger.js'
 
 function jsonResponse(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
 	return new Response(JSON.stringify(body), {
@@ -10,6 +11,65 @@ function jsonResponse(body: unknown, status = 200, headers: Record<string, strin
 }
 
 describe('GimiMindApiClient', () => {
+	it('keeps timeout and cancellation active while reading a stalled body', async () => {
+		const controller = new AbortController()
+		const client = new GimiMindApiClient({ timeoutMs: 30, fetchImpl: async () => new Response(new ReadableStream()) })
+		await expect(client.request({ method: 'GET', path: '/test', auth: false })).rejects.toMatchObject({ isTimeout: true })
+		const pending = client.request({ method: 'GET', path: '/test', auth: false, signal: controller.signal })
+		setTimeout(() => controller.abort(), 1)
+		await expect(pending).rejects.toThrow('请求已取消')
+	})
+
+	it('keeps upstream content and diagram IDs out of diagnostic logs', async () => {
+		const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
+		vi.stubEnv('GIMIMIND_DEBUG', '1')
+		try {
+			const client = new GimiMindApiClient({ token: 'private-pat', fetchImpl: async () => jsonResponse({
+				code: 400, message: 'private-password'
+			}, 400) })
+			await client.shareDiagram('private-id', { password: 'private-password' }).catch(error => logger.error('share failed', error))
+			const log = JSON.stringify(stderr.mock.calls)
+			expect(log).toContain('GimiMindApiError')
+			expect(log).not.toContain('private-')
+		} finally {
+			vi.unstubAllEnvs()
+			stderr.mockRestore()
+		}
+	})
+
+	it('refuses a success envelope that lacks share URLs', async () => {
+		const client = new GimiMindApiClient({ token: 'test', fetchImpl: async () => jsonResponse({ code: 0, data: {} }) })
+		await expect(client.shareDiagram('demo', {})).rejects.toMatchObject({ errorCode: 'INVALID_SHARE_RESPONSE' })
+	})
+
+	it('sends both PKCE proofs in POST bodies without forwarding them on redirects', async () => {
+		const fetchImpl = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+			const url = new URL(String(input))
+			expect(url.search).toBe('')
+			expect(init).toMatchObject({ method: 'POST', redirect: 'error' })
+			expect(JSON.parse(String(init?.body))).toEqual({ requestId: 'request', verifier: 'proof' })
+			return jsonResponse({ code: 0, data: { status: 'pending' } })
+		})
+		const client = new GimiMindApiClient({ fetchImpl })
+		await client.withAuthStream('request', 'proof', 1000, response => response.text())
+		await client.getAuthStatus('request', 'proof')
+		expect(fetchImpl).toHaveBeenCalledTimes(2)
+	})
+
+	it.each([{ code: 0, data: null }, { code: 'unknown' }, {}, null])('rejects invalid API envelopes %j', async payload => {
+		const client = new GimiMindApiClient({ token: 'test', fetchImpl: async () => jsonResponse(payload) })
+		await expect(client.getMe()).rejects.toBeInstanceOf(GimiMindApiError)
+	})
+
+	it('keeps the failed operation index and business code from Open API', async () => {
+		const client = new GimiMindApiClient({ token: 'test', fetchImpl: async () => jsonResponse({
+			code: 400, errorCode: 'INVALID_OPERATION', message: 'invalid operation', operationIndex: 0
+		}, 400) })
+		await expect(client.editMindmap('m', { operations: [] })).rejects.toMatchObject({
+			status: 400, errorCode: 'INVALID_OPERATION', details: { operationIndex: 0 }
+		})
+	})
+
 	it('normalizes GIMIMIND_API_BASE_URL and unwraps TransformInterceptor { code: 0, data } envelope', async () => {
 		const fetchImpl: typeof fetch = vi.fn(async (input, init) => {
 			expect(String(input)).toBe('http://127.0.0.1:3000/api/v1/open/minds?keyword=%E6%9E%B6%E6%9E%84&kind=mindmap&page=1&pageSize=10')

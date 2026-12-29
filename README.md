@@ -72,6 +72,12 @@ npx -y @gimimind/mcp-server logout
 
 Or pass `GIMIMIND_API_TOKEN` via environment variable (takes precedence over `~/.gimimind/credentials.json`).
 
+File credentials are bound to their issuing API base URL, including the path. A different endpoint requires a separate login or an explicit environment token. Use a separate `GIMIMIND_CREDENTIALS_PATH` for each deployment. Logging out an environment token leaves the file credential untouched.
+
+Browser login requires a matching server that accepts POST requests for both `/open/auth/stream` and `/open/auth/status`. Upgrade the CLI and API together. Verifiers are never passed in query strings.
+
+The browser can narrow the requested scopes and set the token lifetime to 30 days, 90 days (default), or no expiration. The CLI must redeem the approval within 60 seconds and before the five-minute login deadline. Only redemption issues a token. If saving it fails, the CLI attempts to revoke it and reports any cleanup failure.
+
 ### 2. Configure Your Client
 
 **Cursor / Claude Desktop / Antigravity / Cherry Studio (`mcp.json`):**

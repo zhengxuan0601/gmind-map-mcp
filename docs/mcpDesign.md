@@ -95,8 +95,8 @@ flowchart LR
 复用 `gmind-map-server/src/module/auth/desktop-oauth.service.ts` 的 PKCE + Redis Lua 原子状态机 + Redis Pub/Sub 设计，支持用户使用 GimiMind 任意登录方式完成后在网页点「同意授权」：
 1. CLI 生成 PKCE `verifier` 与 `challenge = sha256(verifier)`，调用 `POST /api/v1/open/auth/start` 获取 `requestId` 与 `authorizeUrl`。
 2. CLI 打开系统浏览器访问 `/mcp/authorize?requestId=...`，同时监听 SSE `/api/v1/open/auth/stream`（带轮询兜底）。
-3. 浏览器侧用户登录并确认权限，调用 `POST /api/v1/open/auth/approve`（需 Web JWT），服务端签发专属 PAT 并通过 Redis 通知 CLI。
-4. CLI 携带 `verifier` 调 `POST /api/v1/open/auth/consume` 一次性换取 PAT，并以受限权限写入 `~/.gimimind/credentials.json`。
+3. 浏览器调用 `POST /api/v1/open/auth/approve`（需 Web JWT），用户只能在申请范围内选择权限。`expiresInDays` 可选 30、90 或 `null`（永不过期），省略时默认 90 天。服务端将授权信息和一次性票据写入 Redis 并通知 CLI。
+4. CLI 携带 `requestId`、`verifier` 和 `ticket` 调用 `POST /api/v1/open/auth/consume`。服务端原子消费票据后签发 PAT，有效期从领取时算起。授权请求有效 5 分钟，票据有效期最多 60 秒且不能超过原请求的截止时间。未领取的票据不占用令牌额度。CLI 将凭证写入同目录临时文件，再替换 `~/.gimimind/credentials.json`。保存失败时尝试注销新令牌。
 5. 配套命令：`logout`（远程注销 + 删除本地凭证）、`whoami`（校验凭证状态并打印当前账号）。
 
 ### 3.2 方式二：Personal Access Token（PAT）手动配置
@@ -155,8 +155,8 @@ CREATE TABLE `user_api_token` (
 
 ### 5.1 授权与令牌接口
 - `POST /api/v1/open/auth/start`：CLI 发起 PKCE 浏览器登录事务
-- `GET /api/v1/open/auth/stream` / `status`：CLI 监听授权完成
-- `POST /api/v1/open/auth/approve`（Web JWT）：浏览器确认授权并签发 PAT
+- `POST /api/v1/open/auth/stream` / `status`：CLI 通过 SSE 或轮询监听授权完成，`requestId` 和 `verifier` 只在 JSON 请求体中传递
+- `POST /api/v1/open/auth/approve`（Web JWT）用于确认权限和令牌有效期，生成领取票据。
 - `POST /api/v1/open/auth/consume`：CLI 消费换取明文 PAT
 - `GET /api/v1/open/auth/me`（PAT）：校验凭证返回账号信息
 - `POST /api/v1/open/auth/revoke-self`（PAT）：CLI 登出并注销当前 PAT
@@ -174,7 +174,7 @@ CREATE TABLE `user_api_token` (
 - `POST /api/v1/open/minds/:mindId/export`（`mind:read`）：导出 `markdown / mermaid / json / png`
 
 ### 5.3 Yjs 实时协作一致性
-- 写操作原子校验通过后，通过 `YjsCollaborationService.replaceMapJson` 同步更新持久化快照，并调用 `CollaborationPublisher.publishYjsReset` 推送到在线协作房间，浏览器画布秒级实时更新。
+- 同一画布的 MCP 编辑和浏览器编辑共用 Yjs 写队列。服务端在队列中校验画布类型并生成增量，在数据库事务中校验版本、保存更新日志和画布 JSON，提交后通过 `CollaborationPublisher.publishYjsUpdate` 推送到在线协作房间。
 
 ---
 

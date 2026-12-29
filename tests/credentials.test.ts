@@ -1,8 +1,9 @@
-import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
+	credentialBaseUrl,
 	deleteCredentials,
 	loadCredential,
 	maskToken,
@@ -26,6 +27,25 @@ afterEach(async () => {
 })
 
 describe('PKCE & Credentials (AUTH-10)', () => {
+	it('replaces a complete credential and removes temporary files if replacement fails', async () => {
+		const filePath = await createTempCredentialsPath()
+		await saveCredentials({ token: 'first' }, { filePath })
+		await saveCredentials({ token: 'second' }, { filePath })
+		const blocked = path.join(path.dirname(filePath), 'blocked')
+		await mkdir(blocked)
+		await expect(saveCredentials({ token: 'unwritten' }, { filePath: blocked })).rejects.toThrow()
+		expect((await loadCredential({ filePath, env: {} }))?.token).toBe('second')
+		expect((await readdir(path.dirname(filePath))).sort()).toEqual(['blocked', 'credentials.json'])
+	})
+
+	it('normalizes issuer URLs and prevents retargeting legacy files', () => {
+		const legacy = { source: 'file' as const, token: 'example' }
+		expect(() => credentialBaseUrl(legacy, 'https://other.invalid/api/v1', {})).toThrow('签发地址')
+		const custom = { ...legacy, apiBaseUrl: 'https://self.invalid/api/v1/' }
+		expect(credentialBaseUrl(custom, 'https://self.invalid:443/api/v1', {})).toBe('https://self.invalid/api/v1')
+		expect(credentialBaseUrl(custom, undefined, {})).toBe('https://self.invalid/api/v1')
+	})
+
 	it('generates 43-char base64url verifier and 64-char sha256 hex challenge', () => {
 		const { verifier, challenge } = generatePkcePair()
 		expect(verifier).toMatch(/^[A-Za-z0-9_-]{43}$/)

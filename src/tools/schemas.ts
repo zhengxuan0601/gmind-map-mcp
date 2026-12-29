@@ -49,11 +49,11 @@ export const mindMapTreeNodeSchema: z.ZodType<MindMapTreeNodeInput> = z.lazy(() 
 		annotation: z.object({ text: z.string().min(1).max(200) }).optional().describe('节点批注'),
 		link: z.string().optional().describe('节点超链接，仅支持 http/https'),
 		customStyle: mindNodeStyleSchema.optional()
-	})
+	}).strict()
 )
 
 export const createMindmapInputShape = {
-	name: z.string().min(1).max(120).optional().describe('导图名称，不传时默认取根节点标题'),
+	name: z.string().trim().min(1).max(64).optional().describe('导图名称，不传时默认取根节点标题'),
 	folderId: z.string().min(1).optional().describe('目标文件夹 ID（可选）'),
 	tree: mindMapTreeNodeSchema.optional().describe('结构化树形 JSON（与 markdown 二选一，不能同时传入）'),
 	markdown: z.string().min(1).optional().describe('Markdown 标题/列表/任务文本（与 tree 二选一，不能同时传入）'),
@@ -66,7 +66,7 @@ const flowchartShapeEnum = z.enum(FLOWCHART_SHAPE_NAMES as [string, ...string[]]
 const flowchartDirectionEnum = z.enum(FLOWCHART_DIRECTIONS)
 
 export const createFlowchartInputShape = {
-	name: z.string().min(1).max(120).optional().describe('流程图名称'),
+	name: z.string().trim().min(1).max(64).optional().describe('流程图名称'),
 	folderId: z.string().min(1).optional().describe('目标文件夹 ID（可选）'),
 	nodes: z.array(z.object({
 		id: z.string().min(1).max(64).describe('节点临时唯一标识，如 start、validate、pay'),
@@ -179,7 +179,7 @@ export const flowchartOperationSchema = z.discriminatedUnion('type', [
 		id: z.string().min(1).max(128).describe('节点 ID'),
 		text: z.string().min(1).max(200).optional(),
 		shape: flowchartShapeEnum.optional(),
-		laneId: z.string().min(1).optional()
+		laneId: z.string().min(1).nullable().optional().describe('传 null 解除泳道关联')
 	}),
 	z.object({
 		type: z.literal('deleteNode'),
@@ -187,6 +187,7 @@ export const flowchartOperationSchema = z.discriminatedUnion('type', [
 	}),
 	z.object({
 		type: z.literal('addEdge'),
+		id: z.string().min(1).max(128).optional().describe('临时连线 ID，同批可通过 edgeId 引用'),
 		from: z.string().min(1).max(128).describe('起点节点 ID（支持同批 addNode 的临时 ID）'),
 		to: z.string().min(1).max(128).describe('终点节点 ID（支持同批 addNode 的临时 ID）'),
 		label: z.string().max(120).optional(),

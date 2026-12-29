@@ -1,5 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
-import { loadCredential } from '../auth/credentials.js'
+import { credentialBaseUrl, loadCredential } from '../auth/credentials.js'
 import { GimiMindApiClient } from '../client/apiClient.js'
 import { getApiBaseUrl, PACKAGE_NAME, PACKAGE_VERSION } from '../config.js'
 import { registerPrompts } from '../prompts/registerPrompts.js'
@@ -56,12 +56,8 @@ export function createGimiMindServer(options: CreateGimiMindServerOptions = {}):
 			return null
 		}
 
-		const effectiveBaseUrl = options.apiBaseUrl
-			?? env.GIMIMIND_API_BASE_URL
-			?? credential.apiBaseUrl
-
 		return new GimiMindApiClient({
-			baseUrl: getApiBaseUrl(effectiveBaseUrl, env),
+			baseUrl: credentialBaseUrl(credential, options.apiBaseUrl, env),
 			token: credential.token,
 			timeoutMs: options.timeoutMs,
 			fetchImpl: options.fetchImpl

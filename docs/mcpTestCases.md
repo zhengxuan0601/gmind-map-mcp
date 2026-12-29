@@ -26,6 +26,9 @@
 | **AUTH-08** | P0 | CLI `whoami` 校验当前账号 | 本地已有有效凭证或配置了 `GIMIMIND_API_TOKEN` | 运行 `npx @gimimind/mcp-server whoami` | 输出当前账号昵称/邮箱、凭证来源（环境变量或本地文件）、Scopes 与过期时间 | L1 / L3 |
 | **AUTH-09** | P0 | CLI `logout` 远程注销 + 本地清理 | 已通过 `login` 登录 | 运行 `npx @gimimind/mcp-server logout`，随后用原 Token 调 `GET /open/auth/me` | 1. 服务端对应 PAT `revoked_at` 置为当前时间<br>2. 本地凭证文件被清除<br>3. 原 Token 立刻失效返回 `401` | L2 / L3 |
 | **AUTH-10** | P1 | 凭证加载优先级校验 | 同时存在环境变量 `GIMIMIND_API_TOKEN=A` 和本地凭证文件 `B` | 启动 MCP Server 发起请求 | 优先使用环境变量 `A`；未设置环境变量时自动回退使用本地文件 `B` | L1 |
+| **AUTH-11** | P1 | 权限与有效期 | 只申请读取权限 | 尝试增加写权限，再以 30 天有效期确认 | 越权被拒绝，仍可在原请求内确认，令牌有效期从领取时算起 | L1 / L2 |
+| **AUTH-12** | P1 | 领取与额度 | 用户已同意 | 模拟票据过期、并发领取和凭证落盘失败 | 未领取时无 PAT，并发只签发一次，保存失败时尝试注销新 PAT | L1 / L2 |
+| **AUTH-13** | P1 | 客户端超时 | 模拟响应头已返回，正文或事件流停滞 | 让事件流停止心跳，或让授权事务到期 | 静默 35 秒后取消读取并轮询，沿用原截止时间，过期后不再发起领取 | L1 |
 
 ---
 
@@ -85,7 +88,7 @@
 | 用例 ID | 优先级 | 测试场景 | 前置条件 | 测试步骤 / 输入 | 预期结果 | 测试层级 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
 | **SYNC-01** | P0 | 读取活跃 Yjs 房间最新未落库状态 | 浏览器打开导图并刚编辑了一个新节点（1.5s 防抖落库前） | 立刻通过 Open API 调用 `GET /outline` | 读到的结果**包含**浏览器刚编辑的新节点（优先从 `YjsCollaborationService` 内存态物化），不丢改动 | L2 |
-| **SYNC-02** | P0 | MCP 编辑后浏览器画布实时刷新 | 浏览器已打开 `/mind-map/:id` 并建立协作连接 | 通过 MCP 调 `edit_mindmap` 或 `edit_flowchart` 修改节点与主题 | 浏览器无需手动刷新，2 秒内通过 `mind:yjs:reset` 实时渲染出最新节点与主题，后续手动继续编辑无版本冲突 | L2 / L3 |
+| **SYNC-02** | P0 | MCP 编辑后浏览器画布实时刷新 | 浏览器已打开 `/mind-map/:id` 并建立协作连接 | 通过 MCP 调 `edit_mindmap` 或 `edit_flowchart` 修改节点与主题 | 浏览器无需手动刷新，2 秒内通过 `mind:yjs:update` 实时渲染出最新节点与主题，后续手动继续编辑无版本冲突 | L2 / L3 |
 | **SYNC-03** | P1 | 同一导图并发 Open API 写入串行化 | 存在已有导图 | 并发同时发起 5 个 `POST /operations` 请求添加不同子节点 | 请求按 `mindId:mapId` 队列串行执行，最终 5 个子节点全部保留，无互相覆盖或 Yjs 快照损坏 | L2 |
 | **SHARE-01** | P0 | 生成公开分享与 Embed 嵌入代码 | 拥有 `share:write` 权限 PAT | 调用 `POST /open/minds/:id/share`（`permission: 1`, `expiresInDays: 30`） | 返回有效 `shareUrl`、`embedUrl`（带 `?embed=1`）和完整 `<iframe>` `embedHtml` | L2 |
 | **SHARE-02** | P0 | `/share/:id?embed=1` 纯净嵌入模式验收 | 分别准备 1 张思维导图和 1 张泳道流程图公开分享链接 | 将 `embedUrl` 嵌入独立测试 HTML 页面的 `<iframe>`（如 `800×500`）打开 | 1. 无 `X-Frame-Options` / CSP 拦截，成功加载<br>2. 顶部导航与侧边栏隐藏，画布自动 `fitView` 居中<br>3. 右下角支持缩放、居中、演说与「在 GimiMind 中打开」新标签跳转<br>4. 非 `/share/*` 页面（如 `/signin`、`/home`）仍禁止被外部 iframe 嵌入 | L3 |
@@ -117,5 +120,5 @@
 | 仓库 | 测试文件规划 | 对应覆盖用例 |
 | :--- | :--- | :--- |
 | **`gmind-map-server`** | `test/open/mcp-auth.spec.ts`<br>`test/open/pat-guard.spec.ts`<br>`test/open/mind-op-engine.spec.ts`<br>`test/open/flowchart-engine.spec.ts`<br>`test/open/open-api.e2e-spec.ts` | `AUTH-01~07`、`PAT-01~09`、`MIND-01~11`、`FLOW-01~10`、`SYNC-01~03`、`SHARE-01`、`EXP-01~03` |
-| **`gmind-map-mcp`** | `tests/credentials.test.ts`<br>`tests/cliLogin.test.ts`<br>`tests/apiClient.test.ts`<br>`tests/mcpServer.test.ts` | `AUTH-08~10`、`MCP-01~05` |
-| **`gmind-map-front`** | 前端人工 / Playwright 回归清单 | `AUTH-02`、`PAT-01`、`SHARE-02`、`SYNC-02`、`MCP-06~08` |
+| **`gmind-map-mcp`** | `tests/credentials.test.ts`<br>`tests/cliLogin.test.ts`<br>`tests/apiClient.test.ts`<br>`tests/mcpServer.test.ts`<br>`tests/editSchemas.test.ts` | `AUTH-08~10`、`AUTH-12~13`、`MCP-01~05`、导图名称与编辑参数 |
+| **`gmind-map-front`** | `tests/mcpAuth.test.mjs` 与浏览器回归清单 | `AUTH-02`、`AUTH-11`、`PAT-01`、`PAT-08`、`SHARE-02`、`SYNC-02`、`MCP-06~08` |

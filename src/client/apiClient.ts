@@ -176,7 +176,7 @@ function extractErrorFields(
 			? numericCode
 			: 400
 
-	const rawErrorCode = envelope.errorCode ?? nestedMessageObj?.errorCode ?? nestedDataObj?.errorCode
+	const rawErrorCode = envelope.errorCode ?? nestedMessageObj?.errorCode ?? nestedDataObj?.errorCode ?? envelope.code
 	const errorCode = typeof rawErrorCode === 'string' && rawErrorCode.trim() ? rawErrorCode.trim() : undefined
 
 	const rawRetryAfter = envelope.retryAfter ?? nestedMessageObj?.retryAfter ?? nestedDataObj?.retryAfter
@@ -292,11 +292,12 @@ export class GimiMindApiClient {
 		return url.toString()
 	}
 
-	private async executeFetch(
+	private async executeFetch<T>(
 		url: string,
 		init: RequestInit,
-		timeoutMs: number
-	): Promise<Response> {
+		timeoutMs: number,
+		read: (response: Response, signal: AbortSignal) => Promise<T>
+	): Promise<T> {
 		const controller = new AbortController()
 		const timer = setTimeout(() => controller.abort(), timeoutMs)
 		const externalSignal = init.signal
@@ -310,10 +311,13 @@ export class GimiMindApiClient {
 		}
 
 		try {
-			return await this.fetchImpl(url, {
-				...init,
-				signal: controller.signal
+			const { signal } = controller
+			signal.throwIfAborted()
+			const aborted = new Promise<never>((_, reject) => {
+				signal.addEventListener('abort', () => reject(signal.reason), { once: true })
 			})
+			const response = await Promise.race([this.fetchImpl(url, { ...init, redirect: 'error', signal }), aborted])
+			return await Promise.race([read(response, signal), aborted])
 		} catch (error) {
 			if (externalSignal?.aborted) {
 				throw new GimiMindApiError({
@@ -374,8 +378,8 @@ export class GimiMindApiClient {
 			bodyPayload = JSON.stringify(options.body)
 		}
 
-		logger.debug(`HTTP ${options.method} ${options.path}`)
-		const response = await this.executeFetch(
+		logger.debug(`HTTP ${options.method} ${options.path.replace(/(\/(?:minds|flowcharts))\/[^/]+/, '$1/:id')}`)
+		const { response, rawText } = await this.executeFetch(
 			url,
 			{
 				method: options.method,
@@ -383,11 +387,11 @@ export class GimiMindApiClient {
 				body: bodyPayload,
 				signal: options.signal
 			},
-			options.timeoutMs ?? this.timeoutMs
+			options.timeoutMs ?? this.timeoutMs,
+			async response => ({ response, rawText: await response.text() })
 		)
 
 		const retryAfterHeader = parseRetryAfterHeader(response.headers.get('retry-after'))
-		const rawText = await response.text()
 		let parsed: unknown = undefined
 
 		if (rawText.trim()) {
@@ -414,15 +418,19 @@ export class GimiMindApiClient {
 			throw new GimiMindApiError(info)
 		}
 
-		if (isPlainObject(parsed) && typeof parsed.code === 'number') {
-			if (parsed.code !== 0) {
+		if (isPlainObject(parsed) && 'code' in parsed) {
+			if (parsed.code !== 0 && parsed.code !== '0' && parsed.code !== '00') {
 				const info = extractErrorFields(parsed, response.status, retryAfterHeader)
 				throw new GimiMindApiError(info)
 			}
-			return parsed.data as T
+			if (parsed.data != null) return parsed.data as T
 		}
 
-		return parsed as T
+		throw new GimiMindApiError({
+			status: 502,
+			errorCode: 'INVALID_API_RESPONSE',
+			message: '服务端未返回有效的 Open API 成功响应'
+		})
 	}
 
 	// ---- Auth endpoints ----
@@ -443,35 +451,44 @@ export class GimiMindApiClient {
 		})
 	}
 
-	getAuthStatus(requestId: string, verifier: string): Promise<AuthStatusResponse> {
+	getAuthStatus(requestId: string, verifier: string, remainingMs = this.timeoutMs): Promise<AuthStatusResponse> {
 		return this.request<AuthStatusResponse>({
-			method: 'GET',
+			method: 'POST',
 			path: '/open/auth/status',
-			query: { requestId, verifier },
+			timeoutMs: Math.min(this.timeoutMs, remainingMs),
+			body: { requestId, verifier },
 			auth: false
 		})
 	}
 
-	async openAuthStream(requestId: string, verifier: string, signal?: AbortSignal): Promise<Response> {
-		const url = this.buildUrl('/open/auth/stream', { requestId, verifier })
+	async withAuthStream<T>(
+		requestId: string,
+		verifier: string,
+		remainingMs: number,
+		read: (response: Response, signal: AbortSignal) => Promise<T>
+	): Promise<T> {
+		const url = this.buildUrl('/open/auth/stream')
 		return this.executeFetch(
 			url,
 			{
-				method: 'GET',
+				method: 'POST',
+				body: JSON.stringify({ requestId, verifier }),
 				headers: {
+					'Content-Type': 'application/json',
 					Accept: 'text/event-stream',
 					'Cache-Control': 'no-cache'
-				},
-				signal
+				}
 			},
-			5 * 60 * 1000 + 15_000
+			remainingMs,
+			read
 		)
 	}
 
-	consumeAuth(requestId: string, verifier: string, ticket: string): Promise<ConsumeAuthResponse> {
+	consumeAuth(requestId: string, verifier: string, ticket: string, remainingMs = this.timeoutMs): Promise<ConsumeAuthResponse> {
 		return this.request<ConsumeAuthResponse>({
 			method: 'POST',
 			path: '/open/auth/consume',
+			timeoutMs: Math.min(this.timeoutMs, remainingMs),
 			body: { requestId, verifier, ticket },
 			auth: false
 		})
@@ -578,16 +595,20 @@ export class GimiMindApiClient {
 		})
 	}
 
-	shareDiagram(
+	async shareDiagram(
 		mindId: string,
 		body: { permission?: number; expiresAt?: string; expiresInDays?: number; password?: string | null }
 	): Promise<ShareDiagramResponse> {
-		return this.request<ShareDiagramResponse>({
+		const result = await this.request<ShareDiagramResponse>({
 			method: 'POST',
 			path: `/open/minds/${encodeURIComponent(mindId)}/share`,
 			body,
 			auth: true
 		})
+		if (![result.shareUrl, result.embedUrl, result.embedHtml].every(value => typeof value === 'string' && value.trim())) {
+			throw new GimiMindApiError({ status: 502, errorCode: 'INVALID_SHARE_RESPONSE', message: '服务端未返回有效的分享和嵌入链接' })
+		}
+		return result
 	}
 
 	exportDiagram(

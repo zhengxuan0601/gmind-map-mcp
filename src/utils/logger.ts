@@ -11,7 +11,8 @@ function formatLine(level: string, message: string, details?: unknown): string {
 
 function safeSerialize(value: unknown): string {
 	if (value instanceof Error) {
-		return JSON.stringify({ name: value.name, message: value.message })
+		// Upstream messages may quote submitted diagram text, URLs or passwords.
+		return JSON.stringify({ name: value.name, status: 'status' in value && typeof value.status === 'number' ? value.status : undefined })
 	}
 	try {
 		return JSON.stringify(value)

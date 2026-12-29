@@ -1,7 +1,6 @@
-import { loadCredential, maskToken, type CredentialSource } from '../auth/credentials.js'
+import { credentialBaseUrl, loadCredential, maskToken, type CredentialSource } from '../auth/credentials.js'
 import { GimiMindApiClient, type AuthMeResponse } from '../client/apiClient.js'
 import { buildLoginGuidanceText, formatApiErrorForUser } from '../client/errors.js'
-import { getApiBaseUrl } from '../config.js'
 
 export interface WhoamiCliOptions {
 	apiBaseUrl?: string
@@ -39,14 +38,13 @@ export async function runWhoami(options: WhoamiCliOptions = {}): Promise<WhoamiC
 		}
 	}
 
-	const apiBaseUrl = getApiBaseUrl(options.apiBaseUrl ?? credential.apiBaseUrl, env)
-	const client = new GimiMindApiClient({
-		baseUrl: apiBaseUrl,
-		token: credential.token,
-		fetchImpl: options.fetchImpl
-	})
-
 	try {
+		const apiBaseUrl = credentialBaseUrl(credential, options.apiBaseUrl, env)
+		const client = new GimiMindApiClient({
+			baseUrl: apiBaseUrl,
+			token: credential.token,
+			fetchImpl: options.fetchImpl
+		})
 		const me = await client.getMe()
 		const sourceLabel = credential.source === 'env'
 			? '环境变量 GIMIMIND_API_TOKEN'

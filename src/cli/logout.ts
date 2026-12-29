@@ -1,7 +1,6 @@
-import { deleteCredentials, loadCredential, type CredentialSource } from '../auth/credentials.js'
+import { credentialBaseUrl, deleteCredentials, loadCredential, type CredentialSource } from '../auth/credentials.js'
 import { GimiMindApiClient } from '../client/apiClient.js'
 import { GimiMindApiError, formatApiErrorForUser } from '../client/errors.js'
-import { getApiBaseUrl } from '../config.js'
 
 export interface LogoutCliOptions {
 	apiBaseUrl?: string
@@ -35,14 +34,12 @@ export async function runLogout(options: LogoutCliOptions = {}): Promise<LogoutC
 	let toleratedUnauthorized = false
 
 	if (credential) {
-		const apiBaseUrl = getApiBaseUrl(options.apiBaseUrl ?? credential.apiBaseUrl, env)
-		const client = new GimiMindApiClient({
-			baseUrl: apiBaseUrl,
-			token: credential.token,
-			fetchImpl: options.fetchImpl
-		})
-
 		try {
+			const client = new GimiMindApiClient({
+				baseUrl: credentialBaseUrl(credential, options.apiBaseUrl, env),
+				token: credential.token,
+				fetchImpl: options.fetchImpl
+			})
 			await client.revokeSelf()
 			revokedRemotely = true
 		} catch (error) {
@@ -51,12 +48,13 @@ export async function runLogout(options: LogoutCliOptions = {}): Promise<LogoutC
 				writeStderr('当前令牌在服务端已失效或已注销，将继续清理本地凭证。\n')
 			} else {
 				const message = formatApiErrorForUser(error)
-				writeStderr(`远程注销令牌失败（将继续清理本地凭证）：${message}\n`)
+				writeStderr(`远程注销令牌失败，未删除本地凭证：${message}\n`)
+				return { success: false, revokedRemotely, toleratedUnauthorized, deletedLocalFile: false, source: credential.source, errorMessage: message }
 			}
 		}
 	}
 
-	const deletedLocalFile = await deleteCredentials({
+	const deletedLocalFile = credential?.source === 'file' && await deleteCredentials({
 		env,
 		filePath: options.credentialsPath
 	})

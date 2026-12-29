@@ -1,6 +1,8 @@
-import { chmod, mkdir, readFile, unlink, writeFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { chmod, mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { getCredentialsFilePath } from '../config.js'
+import { DEFAULT_API_BASE_URL, getApiBaseUrl, getCredentialsFilePath } from '../config.js'
+import { NotAuthenticatedError } from '../client/errors.js'
 
 export type CredentialSource = 'env' | 'file'
 
@@ -40,6 +42,17 @@ export interface SaveCredentialOptions {
 	filePath?: string
 	env?: NodeJS.ProcessEnv
 	platform?: NodeJS.Platform
+}
+
+export function credentialBaseUrl(credential: ResolvedCredential, override?: string, env = process.env): string {
+	if (credential.source === 'env') return getApiBaseUrl(override, env)
+	// Older credential files without an issuer were created for the official service.
+	const issuer = getApiBaseUrl(credential.apiBaseUrl || DEFAULT_API_BASE_URL, {})
+	const target = getApiBaseUrl(override?.trim() || env.GIMIMIND_API_BASE_URL?.trim() || issuer, env)
+	if (new URL(issuer).href !== new URL(target).href) {
+		throw new NotAuthenticatedError('本地凭证的签发地址与当前 API 地址不一致，已停止发送令牌。请核对 GIMIMIND_API_BASE_URL。')
+	}
+	return issuer
 }
 
 export async function readCredentialsFile(options: LoadCredentialOptions = {}): Promise<StoredCredentials | null> {
@@ -108,10 +121,14 @@ export async function saveCredentials(
 	}
 
 	const content = `${JSON.stringify(payload, null, 2)}\n`
-	await writeFile(targetPath, content, { encoding: 'utf8', mode: 0o600 })
-
-	if (platform !== 'win32') {
-		await chmod(targetPath, 0o600)
+	const temporary = path.join(dir, `.credentials-${randomUUID()}.tmp`)
+	try {
+		await writeFile(temporary, content, { encoding: 'utf8', mode: 0o600, flag: 'wx' })
+		if (platform !== 'win32') await chmod(temporary, 0o600)
+		await rename(temporary, targetPath)
+	} catch (error) {
+		await unlink(temporary).catch(() => undefined)
+		throw error
 	}
 
 	return targetPath
