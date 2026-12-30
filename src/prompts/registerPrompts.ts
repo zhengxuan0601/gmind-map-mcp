@@ -1,6 +1,8 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 
+const flowchartShapeGuide = '按业务含义选形状。用户用 `user`，外部角色用 `flowchartTree`，MQ 或 Kafka 队列用 `horizontalCylinder`，异步事件用 `messageEnvelope`，定时触发用 `timer`，权限校验用 `lock`，配置用 `gear`，终止态用 `doubleCircle`。'
+
 export function registerPrompts(server: McpServer): void {
 	server.registerPrompt(
 		'codebase-to-architecture',
@@ -19,6 +21,7 @@ export function registerPrompts(server: McpServer): void {
 				? [
 					`请根据以下项目信息，为「${projectName}」创建一张清晰的 GimiMind 系统架构流程图：`,
 					'1. 先读取资源 `gimimind://catalog/flowchart-shapes` 确认合法形状（如 `computer`/`mobilePhone` 表示端、`server` 表示服务、`database` 表示数据库、`cloud` 表示外部依赖）。',
+					flowchartShapeGuide,
 					'2. 使用 `gimimind_create_flowchart` 创建图表，合理划分 `groups`（如接入层、业务层、数据层），方向推荐 `LR` 或 `TB`，节点标题控制在 4-14 字。',
 					'3. 完成后返回 `editUrl`，并简述各分层与关键调用链路。',
 					'',
@@ -106,7 +109,8 @@ export function registerPrompts(server: McpServer): void {
 			const instruction = [
 				`请为业务流程「${processName}」创建一张 GimiMind 跨职能泳道流程图：`,
 				`1. 角色/系统泳道：${actors}（swimlane.orientation="${dir}"，总泳道数控制在 2-6 条）。`,
-				'2. 节点形状规范：起止节点用 `ellipticRect`，处理步骤用 `rect`/`circleRect`，条件判断用 `diamond`，数据落库用 `database`，外部依赖用 `cloud`。',
+				'2. 先查阅 `gimimind://catalog/flowchart-shapes`。起止节点用 `ellipticRect`，处理步骤用 `rect`/`circleRect`，条件判断用 `diamond`，数据落库用 `database`，外部依赖用 `cloud`。',
+				flowchartShapeGuide,
 				'3. 条件分支连线务必标注清晰 `label`（如「通过」「拒绝」「超时重试」），异常/异步通知边可使用 `lineStyle: "dashed"`。',
 				'4. 调用 `gimimind_create_flowchart` 生成流程图并返回 `editUrl`；若后续修改，先调 `gimimind_get_diagram` 再增量调 `gimimind_edit_flowchart(..., autoRelayout: true)`。',
 				'',

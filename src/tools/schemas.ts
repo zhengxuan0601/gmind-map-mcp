@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import { FLOWCHART_DIRECTIONS, FLOWCHART_SHAPE_NAMES } from '../catalog/defaultCatalog.js'
 
+export const AI_MIND_NODE_SHAPES = ['default', 'circleRect', 'ellipse', 'ellipticRect', 'rect', 'diamond', 'underline', 'circle'] as const
+
 const mindNodeStyleSchema = z.object({
 	fontSize: z.number().int().min(10).max(48).nullable().optional(),
 	fontWeight: z.enum(['normal', 'bold']).nullable().optional(),
@@ -9,7 +11,7 @@ const mindNodeStyleSchema = z.object({
 	strokeColor: z.string().regex(/^#[a-fA-F0-9]{6}$/, '颜色须为 6 位十六进制').nullable().optional(),
 	lineColor: z.string().regex(/^#[a-fA-F0-9]{6}$/, '颜色须为 6 位十六进制').nullable().optional(),
 	lineWidth: z.number().int().min(1).max(6).nullable().optional(),
-	shape: z.enum(['default', 'circleRect', 'ellipse', 'ellipticRect', 'rect', 'diamond', 'underline', 'circle']).nullable().optional()
+	shape: z.enum(AI_MIND_NODE_SHAPES).nullable().optional()
 })
 
 const mindNodePropertiesSchema = z.object({

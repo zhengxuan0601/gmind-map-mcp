@@ -68,14 +68,13 @@ GimiMind 提供 24 套主题家族（每套含 `0`~`5` 六个配色变体，完�
 
 ### 流程图与泳道图规范
 1. **规模上限**：节点 ≤ 120、连线 ≤ 240、泳道 ≤ 10。
-2. **语义化形状选型**（完整白名单见 `gimimind://catalog/flowchart-shapes`）：
-   - 起止节点：`ellipticRect`
-   - 标准操作步骤：`rect` / `circleRect`
-   - 条件分支判断：`diamond`（出边必须带清晰 `label`，如「是」「否」「超时」）
-   - 子流程：`subprocess`
-   - 数据存储 / 缓存 / 队列：`database` / `dataStorage`
-   - 系统组件与端：`server`、`computer`、`mobilePhone`、`user`、`cloud`
-   - 补充说明：`stickyNote`、`annotation`
+2. **语义化形状选型**。先查阅 `gimimind://catalog/flowchart-shapes`，创建与更新节点都使用目录里的 `shape` 键。
+	- 普通起止用 `ellipticRect`，状态机终止态用 `doubleCircle`。处理、判断、子流程、批处理分别用 `rect`、`diamond`、`subprocess`、`doubleRect`。判断出边标出「通过」「拒绝」等条件。
+	- 数据库用 `database`，缓存用 `dataStorage`，MQ、Kafka 或直接存取用 `horizontalCylinder`，顺序数据用 `sequentialData`。标准屏幕输出用 `standardDisplay`，单切角卡片用 `singleCutCard`。
+	- 区分发送异步消息（`messageEnvelope`）、队列（`horizontalCylinder`）、定时触发（`timer`）和等待（`delay`）。
+	- 用户用 `user`，外部角色用 `flowchartTree`（Actor）。服务、客户端、移动端、云依赖分别用 `server`、`computer`、`mobilePhone`、`cloud`。权限校验用 `lock`，配置处理用 `gear`，软件包用 `packageBox`。
+	- 循环入口用 `chamferedTopRect`，出口用 `loopStart`。沿用历史键名，正十字或连接点用 `summingJunction`，斜叉汇总连接点用 `orJunction`。
+	- 说明用 `stickyNote`、`annotation` 或 `leaderAnnotation`。视觉分隔用 `horizontalDivider` 或 `verticalDivider`，业务连线用 `edges`，真实分组用 `groups`。文本、标题、列表与表格是画布插入预设。
 3. **泳道与分区**：
    - 跨部门/多微服务协同用 `swimlane`（纵向 `vertical` 适合从上到下流程，横向 `horizontal` 适合从左到右流程）；每个节点的 `laneId` 必须与 `swimlane.lanes[].id` 严格一致。
    - 同层组件归组用 `groups`（如「接入层」「核心域」「基础设施」），无需手动算坐标，服务端会自动计算外包框。

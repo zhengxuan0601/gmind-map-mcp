@@ -3,11 +3,14 @@ import {
 	ALL_THEMES,
 	FLOWCHART_DIRECTIONS,
 	FLOWCHART_SHAPES,
+	FLOWCHART_SHAPE_NAMES,
 	STRUCTURE_FAMILIES,
 	THEME_FAMILIES
 } from '../catalog/defaultCatalog.js'
 import type { GimiMindApiClient, OpenCatalogResponse } from '../client/apiClient.js'
 import { logger } from '../utils/logger.js'
+
+const metaByShape = new Map(FLOWCHART_SHAPES.map(item => [item.shape, item]))
 
 export interface ResourceRegistryDependencies {
 	getClient: () => Promise<GimiMindApiClient | null>
@@ -135,9 +138,8 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 		},
 		async uri => {
 			const remote = await fetchRemoteCatalog(deps)
-			const shapeNames = remote?.flowchartShapes ?? FLOWCHART_SHAPES.map(item => item.shape)
+			const shapeNames = remote?.flowchartShapes ?? FLOWCHART_SHAPE_NAMES
 			const directions = remote?.directions ?? [...FLOWCHART_DIRECTIONS]
-			const metaByShape = new Map(FLOWCHART_SHAPES.map(item => [item.shape, item]))
 
 			const shapes = shapeNames.map(shape => {
 				const known = metaByShape.get(shape)

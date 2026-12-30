@@ -1,3 +1,4 @@
+import { FLOWCHART_SHAPES, FLOWCHART_SHAPE_NAMES } from '../src/catalog/defaultCatalog.js'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
@@ -161,6 +162,15 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 			})
 			expect(promptContent.messages.length).toBe(1)
 			expect(promptContent.messages[0].content.type).toBe('text')
+			const architecture = await client.getPrompt({
+				name: 'codebase-to-architecture',
+				arguments: { projectName: '订单服务', summary: '异步消息', diagramType: 'flowchart' }
+			})
+			for (const response of [promptContent, architecture]) {
+				for (const key of ['timer', 'doubleCircle', 'horizontalCylinder', 'messageEnvelope', 'flowchartTree']) {
+					expect(JSON.stringify(response.messages)).toContain(key)
+				}
+			}
 		} finally {
 			await close()
 		}
@@ -246,13 +256,38 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 		}
 	})
 
+	it('uses the same shape metadata offline and accepts the full catalog through MCP tools', async () => {
+		const offline = await createConnectedClient({ env: {}, credentialsPath: await createMissingCredentialsPath() })
+		try {
+			const resource = await offline.client.readResource({ uri: 'gimimind://catalog/flowchart-shapes' })
+			const data = JSON.parse((resource.contents[0] as { text: string }).text)
+			expect(data).toMatchObject({ source: 'fallback', flowchartShapes: FLOWCHART_SHAPE_NAMES, shapes: FLOWCHART_SHAPES })
+		} finally {
+			await offline.close()
+		}
+		const sent: unknown[] = []
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl: async (_input, init) => {
+			sent.push(JSON.parse(String(init?.body)))
+			return jsonResponse({ code: 0, data: { mindId: 'demo', nodeCount: FLOWCHART_SHAPES.length, editUrl: 'https://gimimind.com/mind-map/demo' } })
+		} })
+		try {
+			const nodes = FLOWCHART_SHAPES.map(({ label, shape }) => ({ text: label, id: shape, shape }))
+			const operations = nodes.flatMap(node => [{ type: 'addNode', ...node, id: 'new_' + node.id }, { type: 'updateNode', ...node }])
+			expect((await client.callTool({ name: 'gimimind_create_flowchart', arguments: { nodes } })).isError).toBeFalsy()
+			expect((await client.callTool({ name: 'gimimind_edit_flowchart', arguments: { mindId: 'demo', operations } })).isError).toBeFalsy()
+			expect(sent).toEqual([{ nodes, edges: [] }, { operations }])
+		} finally {
+			await close()
+		}
+	})
+
 	it('MCP-04: reads dynamic catalog resources synced with server /open/catalog', async () => {
 		const mockThemes = ['rainbow', 'energy', 'dancing', 'dawn', 'forest', 'aurora', 'graphite', 'paper', 'ocean', 'code', 'sakura', 'kimono', 'innocence', 'mint', 'retro', 'terminal', 'dessert', 'vanilla', 'candy', 'neon', 'hearth', 'wisteria', 'iris', 'classicsPrimary']
 			.flatMap(family => Array.from({ length: 6 }, (_, i) => `${family}-${i}`))
 		const mockCatalog = {
 			structures: ['mindMap', 'logicChart', 'orgChart', 'fishBone', 'timeLineMap', 'braceMap', 'treeMap'],
 			themes: mockThemes,
-			flowchartShapes: ['ellipticRect', 'rect', 'circleRect', 'diamond', 'database', 'server', 'cloud'],
+			flowchartShapes: [...FLOWCHART_SHAPE_NAMES].reverse(),
 			directions: ['TB', 'LR', 'BT', 'RL']
 		}
 
@@ -285,6 +320,8 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 			const shapesData = JSON.parse((shapesRes.contents[0] as { text: string }).text)
 			expect(shapesData.source).toBe('server')
 			expect(shapesData.flowchartShapes).toEqual(mockCatalog.flowchartShapes)
+			expect(shapesData.shapes).toEqual([...FLOWCHART_SHAPES].reverse())
+			expect(shapesData.shapes).toContainEqual(expect.objectContaining({ shape: 'horizontalCylinder', category: 'data', usage: expect.stringContaining('Kafka') }))
 			expect(shapesData.directions).toEqual(['TB', 'LR', 'BT', 'RL'])
 		} finally {
 			await close()

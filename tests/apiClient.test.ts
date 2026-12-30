@@ -1,3 +1,4 @@
+import { FLOWCHART_SHAPE_NAMES } from '../src/catalog/defaultCatalog.js'
 import { describe, expect, it, vi } from 'vitest'
 import { GimiMindApiClient } from '../src/client/apiClient.js'
 import { GimiMindApiError, formatApiErrorForUser } from '../src/client/errors.js'
@@ -11,6 +12,29 @@ function jsonResponse(body: unknown, status = 200, headers: Record<string, strin
 }
 
 describe('GimiMindApiClient', () => {
+	it('preserves flowchart keys on the wire and reports rejected shapes with the matching catalog', async () => {
+		const nodes = [{ id: 'q', text: '队列', shape: 'horizontalCylinder' }]
+		const operations = [{ type: 'addNode', id: 't', text: '定时', shape: 'timer' }, { type: 'updateNode', id: 'q', shape: 'messageEnvelope' }]
+		const requests: unknown[] = []
+		const client = new GimiMindApiClient({ token: 'test', fetchImpl: async (input, init) => {
+			const path = new URL(String(input)).pathname
+			if (path.endsWith('/catalog')) return jsonResponse({ code: 0, data: { flowchartShapes: FLOWCHART_SHAPE_NAMES } })
+			const body = JSON.parse(String(init?.body))
+			if (body.operations?.[0]?.shape === 'bad') {
+				return jsonResponse({ code: 400, errorCode: 'INVALID_FLOWCHART_SHAPE', operationIndex: 0, allowedShapes: FLOWCHART_SHAPE_NAMES }, 400)
+			}
+			requests.push([path, body])
+			return jsonResponse({ code: 0, data: { mindId: 'flow' } })
+		} })
+		expect((await client.getCatalog()).flowchartShapes).toEqual(FLOWCHART_SHAPE_NAMES)
+		await client.createFlowchart({ nodes })
+		await client.editFlowchart('flow', { operations })
+		expect(requests).toEqual([['/api/v1/open/flowcharts', { nodes }], ['/api/v1/open/flowcharts/flow/operations', { operations }]])
+		const error = await client.editFlowchart('flow', { operations: [{ type: 'updateNode', id: 't', shape: 'bad' }] }).catch(error => error)
+		expect(error).toMatchObject({ errorCode: 'INVALID_FLOWCHART_SHAPE', details: { operationIndex: 0, allowedShapes: FLOWCHART_SHAPE_NAMES } })
+		expect(formatApiErrorForUser(error)).toContain('gimimind://catalog/flowchart-shapes')
+	})
+
 	it('keeps timeout and cancellation active while reading a stalled body', async () => {
 		const controller = new AbortController()
 		const client = new GimiMindApiClient({ timeoutMs: 30, fetchImpl: async () => new Response(new ReadableStream()) })

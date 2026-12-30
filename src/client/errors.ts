@@ -95,7 +95,7 @@ export function formatApiErrorForUser(error: unknown): string {
 			extraHints.push(`可读取资源 gimimind://catalog/structures 查看全部合法结构（共 ${error.details.allowedStructures.length} 种）`)
 		}
 		if (Array.isArray(error.details?.allowedShapes)) {
-			extraHints.push(`合法流程图形状：${error.details.allowedShapes.join(', ')}`)
+			extraHints.push(`可读取资源 gimimind://catalog/flowchart-shapes 查看 ${error.details.allowedShapes.length} 种可用形状`)
 		}
 		const hintSuffix = extraHints.length > 0 ? `\n提示：${extraHints.join('；')}。` : ''
 		const codeLabel = error.errorCode ? `[${error.errorCode}] ` : ''
