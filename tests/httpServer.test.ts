@@ -1,6 +1,9 @@
 import type { AddressInfo } from 'node:net'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PACKAGE_NAME, PACKAGE_VERSION } from '../src/config.js'
+import { isExecutedDirectly } from '../src/index.js'
 import {
 	closeHttpServerGracefully,
 	DEFAULT_OAUTH_RESOURCE_METADATA_URL,
@@ -284,5 +287,17 @@ describe('Remote Streamable HTTP MCP Server', () => {
 		expect(res.status).toBe(200)
 		const body = await res.text()
 		expect(body).toContain(PACKAGE_NAME)
+	})
+
+	it('detects direct execution under both CLI argv[1] and PM2 pm_exec_path', () => {
+		const indexPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/index.ts')
+		expect(isExecutedDirectly(['node', indexPath, '--http'], {})).toBe(true)
+		expect(
+			isExecutedDirectly(
+				['node', '/usr/lib/node_modules/pm2/lib/ProcessContainerFork.js', '--http'],
+				{ pm_exec_path: indexPath }
+			)
+		).toBe(true)
+		expect(isExecutedDirectly(['node', '/tmp/other-script.js'], {})).toBe(false)
 	})
 })
