@@ -5,7 +5,7 @@ description: 使用 GimiMind MCP 工具高质量创建、增量编辑、分享�
 
 # GimiMind 图表设计与 MCP 操作指南
 
-本技能用于指导 AI Agent 调用 `@gimimind/mcp-server` 提供的 8 个 Tools 与 3 个 Catalog Resources，稳定产出结构清晰、美观易读、可直接进入 GimiMind 工作台协作与演说的思维导图和流程图。
+本技能用于指导 AI Agent 调用 `@gimimind/mcp-server` 提供的 Tools 与 3 个 Catalog Resources，稳定产出结构清晰、美观易读、可直接进入 GimiMind 工作台协作与演说的思维导图和流程图。
 
 ## 1. 图表类型与 7 大结构选择决策树
 
@@ -85,17 +85,19 @@ GimiMind 提供 24 套主题家族（每套含 `0`~`5` 六个配色变体，完�
 
 对已有导图或流程图进行修改时，**严禁盲猜节点 ID 或整图重建覆盖已有内容**，务必遵守以下四步：
 
+先确认本地包已升级到 0.2.0 或更高版本，并用 gimimind_get_capabilities 验证令牌能力。旧服务只有导图支持预演，旧客户端可能丢弃流程图 dryRun。能力不足时停止写入。
+
 1. **先查后读**：
    - 若不知道 `mindId`，先调用 `gimimind_list_diagrams(keyword=...)` 定位目标图表。
    - 调用 `gimimind_get_diagram(mindId=...)` 获取最新的精简大纲（服务端优先读取 Yjs 实时协作内存态，确保不会覆盖用户在浏览器刚做的编辑）。
-   - 如果大纲中某节点出现 `truncatedChildrenCount`，说明受 `maxDepth` 截断，可调大 `maxDepth`（最大 12）后重读。
+   - 如果大纲中某节点出现 `truncatedChildrenCount`，说明受 `maxDepth` 截断，可调大 `maxDepth`或按 rootId 分页重读。共享文档用 scope=all，先通过 gimimind_list_maps 确认具体画布。
 2. **批量原子编辑**：
    - 思维导图调用 `gimimind_edit_mindmap`：同批操作中 `add` 可定义临时 `id`（如 `tmp_1`），并在同批后续的 `add / relate / summary / outBorder` 中直接引用该临时 ID。整批具备原子性，任一操作失败全部回滚。
-   - 变更较复杂或不确定时，先传 `dryRun: true` 预校验通过后再正式执行。
+   - 两类图先用 mapId、expectedRevision 和 dryRun=true 预演。展示变更、风险和截断项，获得用户确认后，在十分钟内保持版本、操作和布局参数不变，带 planId、dryRun=false 和新 requestId 提交。冲突后重新读取和预演。断线先用 gimimind_get_request_result 查询，再以同键同参数重试。
    - 注意保护用户已有媒体内容：不要对包含图片或公式的分支执行 `delete` 或 `move`。
    - 流程图调用 `gimimind_edit_flowchart`：删除节点会自动级联清理关联连线；新增较多节点或调整分支结构时，务必传入 `autoRelayout: true` 防止节点重叠。
 3. **交付可交互链接**：
    - 创建或编辑完成后，始终向用户展示 `editUrl`，提醒用户可在 GimiMind 中直接拖拽微调、多人协作或演说。
 4. **按需分享与导出**：
-   - 需要嵌入飞书/Notion/博客/文档时，调用 `gimimind_share_diagram` 返回 `shareUrl`、`embedUrl` 与 `embedHtml`。
+   - 先用 gimimind_get_share 查询配置，ensure 不改变已有权限。更新、轮换和撤销必须确认整份文档和所有旧链接持有者的影响，提交 expectedShareRevision。需要嵌入飞书/Notion/博客/文档时，调用 `gimimind_share_diagram` 返回 `shareUrl`、`embedUrl` 与 `embedHtml`。
    - 需要聊天窗口直接看图或归档文本时，调用 `gimimind_export_diagram`（支持 `png` / `markdown` / `mermaid` / `json`）。

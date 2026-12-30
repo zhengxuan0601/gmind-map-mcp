@@ -1,6 +1,6 @@
 {
   "name": "@gimimind/mcp-server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mcpName": "io.github.zhengxuan0601/gimimind",
   "description": "Official GimiMind MCP Server (Remote Streamable HTTP + OAuth 2.1 & Local Stdio CLI) for creating, editing, sharing, and exporting mind maps and cross-department swimlane flowcharts.",
   "author": "GimiMind",
@@ -33,6 +33,7 @@
     "dist",
     "!dist/**/*.map",
     "skill",
+    "deploy/v02.md",
     "README.md",
     "README.zh-CN.md",
     "LICENSE",
@@ -79,9 +80,10 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "open": "^10.1.0",
-    "zod": "^3.24.2"
+    "zod": "^3.25.76",
+    "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",

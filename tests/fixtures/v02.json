@@ -1,0 +1,69 @@
+{
+	"contractVersion": 2,
+	"request": {
+		"mindId": "mixed",
+		"mapId": "refund",
+		"operations": [
+			{
+				"type": "updateNode",
+				"id": "reject",
+				"text": "复核"
+			}
+		],
+		"dryRun": true,
+		"requestId": "preview_1"
+	},
+	"invalidRequest": {
+		"mindId": "mixed",
+		"operations": [
+			{
+				"type": "updateNode",
+				"id": "reject",
+				"x": 12
+			}
+		]
+	},
+	"response": {
+		"mindId": "mixed",
+		"mapId": "refund",
+		"requestId": "preview_1",
+		"dryRun": true,
+		"revision": "base",
+		"planId": "plan",
+		"idMapping": {},
+		"changed": true,
+		"nodeCount": 2,
+		"changes": {
+			"total": 1,
+			"truncated": false,
+			"items": [
+				{
+					"id": "reject",
+					"fields": [
+						"text"
+					]
+				}
+			]
+		},
+		"expiresInSeconds": 600,
+		"appliedCount": 0
+	},
+	"invalidResponse": {
+		"changed": true,
+		"revision": null
+	},
+	"error": {
+		"code": 409,
+		"errorCode": "REVISION_CONFLICT",
+		"operationIndex": 0,
+		"fieldPath": "operations.0",
+		"currentRevision": "new",
+		"requestId": "preview_1",
+		"message": "请重读"
+	},
+	"invalidError": {
+		"code": 409,
+		"password": "redacted",
+		"requestId": "bad key"
+	}
+}

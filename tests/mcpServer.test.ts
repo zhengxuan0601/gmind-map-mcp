@@ -40,6 +40,61 @@ it('reports legacy share errors instead of returning undefined URLs', async () =
 	}
 })
 
+it('stops ambiguous arguments before sending them and rejects incomplete success data', async () => {
+	const fetchImpl = vi.fn(async () => jsonResponse({ code: 0, data: {} }))
+	const { client, close } = await createConnectedClient({ token: 'test', fetchImpl })
+	try {
+		for (const [name, args] of [
+			['share_diagram', { mindId: 'id', expiresAt: '2035-01-01', expiresInDays: 1 }],
+			['create_flowchart', { mermaid: 'flowchart LR\\nA --> B', edges: [] }]
+		] as const) {
+			const result = await client.callTool({ name: 'gimimind_' + name, arguments: args })
+			expect(result.isError).toBe(true)
+		}
+		expect(fetchImpl).not.toHaveBeenCalled()
+		for (const [name, args] of [
+			['create_mindmap', { tree: { text: 'Title' } }],
+			['export_diagram', { mindId: 'id', format: 'png' }],
+			['get_diagram', { mindId: 'id' }],
+			['list_diagrams', {}]
+		] as const) {
+			const result = await client.callTool({ name: 'gimimind_' + name, arguments: args })
+			expect(result.isError).toBe(true)
+			expect(getFirstText(result)).not.toContain('undefined')
+		}
+		const resource = await client.readResource({ uri: 'gimimind://catalog/themes' })
+		const item = resource.contents[0]
+		if (!('text' in item)) throw new Error('Expected a text catalog')
+		expect(JSON.parse(item.text).source).toBe('fallback')
+	} finally {
+		await close()
+	}
+})
+
+it('propagates SDK tool cancellation to the upstream request', async () => {
+	let started!: () => void
+	const ready = new Promise<void>(resolve => { started = resolve })
+	let signal: AbortSignal | null | undefined
+	const { client, close } = await createConnectedClient({
+		token: 'test',
+		fetchImpl: async (_, init) => {
+			signal = init?.signal
+			started()
+			return new Promise<Response>(() => {})
+		}
+	})
+	try {
+		const controller = new AbortController()
+		const pending = client.callTool({ name: 'gimimind_list_diagrams', arguments: {} }, undefined, { signal: controller.signal })
+		await ready
+		controller.abort()
+		await expect(pending).rejects.toThrow()
+		await vi.waitFor(() => expect(signal?.aborted).toBe(true))
+	} finally {
+		await close()
+	}
+})
+
 async function createMissingCredentialsPath(): Promise<string> {
 	const dir = await mkdtemp(path.join(os.tmpdir(), 'gimimind-mcp-test-'))
 	tempDirs.push(dir)
@@ -113,14 +168,14 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 		}
 	})
 
-	it('MCP-01: exposes exact 8 tools, 3 resources, and 3 prompts with valid JSON Schemas', async () => {
+	it('MCP-01: exposes the original 8 tools plus V0.2 tools, 3 resources, and 3 prompts with valid JSON Schemas', async () => {
 		const credentialsPath = await createMissingCredentialsPath()
 		const { client, close } = await createConnectedClient({ credentialsPath, env: {} })
 
 		try {
 			const toolsResult = await client.listTools()
 			const toolNames = toolsResult.tools.map(tool => tool.name)
-			expect(toolNames).toEqual([
+			expect(toolNames.slice(0, 8)).toEqual([
 				'gimimind_create_mindmap',
 				'gimimind_create_flowchart',
 				'gimimind_edit_mindmap',
@@ -195,13 +250,14 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 	it('MCP-03: validates flowchart arguments with self-correcting error and succeeds after fix', async () => {
 		const fetchImpl: typeof fetch = vi.fn(async (input, init) => {
 			const url = new URL(String(input))
-			if (url.pathname === '/api/v1/open/flowcharts' && init?.method === 'POST') {
+			if (url.pathname === '/api/v1/open/capabilities') return capabilitiesResponse()
+			if (url.pathname === '/api/v1/open/v2/flowcharts' && init?.method === 'POST') {
 				return jsonResponse({
 					code: 0,
 					message: 'success',
 					data: {
 						mindId: 'flow_1',
-						mapId: 'map_1',
+						mapId: 'map_1', revision: 'r', requestId: JSON.parse(String(init?.body)).requestId,
 						editUrl: 'https://gimimind.com/mind-map/flow_1',
 						nodeCount: 2
 					}
@@ -344,7 +400,7 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 		}
 	})
 
-	it('returns MCP image + text content blocks for PNG export and converts expiresInDays on share', async () => {
+	it('returns MCP image + text content blocks for PNG export and preserves relative expiresInDays on share', async () => {
 		const fakePngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
 		let receivedShareBody: Record<string, unknown> | undefined
 
@@ -361,7 +417,8 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 					}
 				})
 			}
-			if (url.pathname === '/api/v1/open/minds/m_1/share' && init?.method === 'POST') {
+			if (url.pathname === '/api/v1/open/capabilities') return capabilitiesResponse()
+			if (url.pathname === '/api/v1/open/v2/minds/m_1/share' && init?.method === 'POST') {
 				receivedShareBody = JSON.parse(String(init.body)) as Record<string, unknown>
 				return jsonResponse({
 					code: 0,
@@ -370,7 +427,7 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 						shareUrl: 'https://mind.zdxblog.cn/share/m_1?shareToken=abc',
 						embedUrl: 'https://mind.zdxblog.cn/share/m_1?shareToken=abc&embed=1',
 						embedHtml: '<iframe src="https://mind.zdxblog.cn/share/m_1?shareToken=abc&embed=1"></iframe>',
-						expiresAt: receivedShareBody.expiresAt
+						mindId: 'm_1', requestId: receivedShareBody.requestId, exists: true, status: 'active', hasPassword: true, shareRevision: 's1'
 					}
 				})
 			}
@@ -403,7 +460,8 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 				arguments: { mindId: 'm_1', permission: 1, expiresInDays: 30, password: 'secret123' }
 			})
 			expect(shareRes.isError).toBeFalsy()
-			expect(typeof receivedShareBody?.expiresAt).toBe('string')
+			expect(receivedShareBody?.expiresInDays).toBe(30)
+			expect(receivedShareBody?.contractVersion).toBe(2)
 			expect(receivedShareBody?.password).toBe('secret123')
 			expect(getFirstText(shareRes)).toContain('embed=1')
 		} finally {
@@ -417,14 +475,15 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 
 		const fetchImpl: typeof fetch = vi.fn(async (input, init) => {
 			const url = new URL(String(input))
-			if (url.pathname === '/api/v1/open/flowcharts' && init?.method === 'POST') {
+			if (url.pathname === '/api/v1/open/capabilities') return capabilitiesResponse()
+			if (url.pathname === '/api/v1/open/v2/flowcharts' && init?.method === 'POST') {
 				receivedFlowchartBody = JSON.parse(String(init.body)) as Record<string, unknown>
 				return jsonResponse({
 					code: 0,
 					message: 'success',
 					data: {
 						mindId: 'fc_1',
-						mapId: 'map_1',
+						mapId: 'map_1', revision: 'r', requestId: JSON.parse(String(init?.body)).requestId,
 						editUrl: 'https://mind.zdxblog.cn/mind-map/fc_1',
 						shareUrl: 'https://mind.zdxblog.cn/share/fc_1?shareToken=xyz',
 						nodeCount: 2
@@ -492,5 +551,121 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 		} finally {
 			await isolated.close()
 		}
+	})
+})
+
+function capabilitiesResponse() {
+	return jsonResponse({ code: 0, data: { contractVersion: 2, features: { '02B': true, '02D': true, edit: true }, limits: {}, scopes: ['mind:write', 'share:write'], formatsByKind: {} } })
+}
+
+describe('V0.2 boundary', () => {
+	it('rejects unknown fields and empty mutations before even probing', async () => {
+		const fetchImpl = vi.fn(async () => capabilitiesResponse())
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl })
+		try {
+			const fixture = JSON.parse(await readFile('tests/fixtures/v02.json', 'utf8'))
+			const cases = [
+				['edit_flowchart', fixture.invalidRequest],
+				['edit_flowchart', { ...fixture.request, force: true }],
+				['edit_flowchart', { mindId: 'm', operations: [{ type: 'updateEdge', from: 'a', edgeId: 'e' }] }],
+				['edit_mindmap', { mindId: 'm', operations: [{ type: 'update', id: 'a', properties: { taskProgress: 70 } }] }],
+				['create_mindmap', { tree: { text: 'a', children: [{ text: 'b', customStyle: { x: 1 } }] } }],
+				['create_flowchart', { nodes: [{ id: 'a', text: 'a' }], groups: [{ nodeIds: ['a'], x: 1 }] }],
+				['create_flowchart', { nodes: [{ id: 'a', text: 'a' }], swimlane: { lanes: [{ id: 'l', title: 'a' }], orientation: 'vertical', direction: 'horizontal' } }],
+				['share_diagram', { mindId: 'm', action: 'revoke', expectedShareRevision: 's', permission: 1 }]
+			] as const
+			for (const [name, args] of cases) {
+				const result = await client.callTool({ name: 'gimimind_' + name, arguments: args })
+				expect(result.isError).toBe(true)
+				const error = JSON.parse(getFirstText(result))
+				expect(error).toMatchObject({ fieldPath: expect.any(String), requestId: expect.any(String) })
+				if (args === fixture.invalidRequest) expect(error).toMatchObject({ operationIndex: 0, fieldPath: 'operations.0.x', errorCode: 'UNSUPPORTED_FIELD' })
+			}
+			expect(fetchImpl).not.toHaveBeenCalled()
+		} finally { await close() }
+	})
+
+	it.each([404, 401, 429, 503])('fails closed when discovery returns %s', async status => {
+		const fetchImpl = vi.fn(async () => jsonResponse({ code: status, errorCode: 'UPSTREAM' }, status))
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl })
+		try {
+			const fixture = JSON.parse(await readFile('tests/fixtures/v02.json', 'utf8'))
+			const result = await client.callTool({ name: 'gimimind_edit_flowchart', arguments: fixture.request })
+			expect(JSON.parse(getFirstText(result)).errorCode).toBe(status === 404 ? 'FEATURE_UNAVAILABLE' : 'UPSTREAM')
+			expect(fetchImpl).toHaveBeenCalledTimes(1)
+			expect(fetchImpl).toHaveBeenCalledWith(expect.stringMatching(/\/capabilities$/), expect.objectContaining({ method: 'GET' }))
+		} finally { await close() }
+	})
+
+	it('requires positive edit support before sending a preview', async () => {
+		const fetchImpl = vi.fn(async () => jsonResponse({ code: 0, data: {
+			contractVersion: 2, features: { '02B': true }, scopes: ['mind:write'], limits: {}, formatsByKind: {}
+		} }))
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl })
+		try {
+			const fixture = JSON.parse(await readFile('tests/fixtures/v02.json', 'utf8'))
+			const result = await client.callTool({ name: 'gimimind_edit_flowchart', arguments: fixture.request })
+			expect(fetchImpl).toHaveBeenCalledTimes(1)
+			expect(JSON.parse(getFirstText(result)).errorCode).toBe('FEATURE_UNAVAILABLE')
+		} finally { await close() }
+	})
+
+	it.each([{}, { limit: 1 }])('rejects the wrong sheet in an outline %j', async extra => {
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl: async url => {
+			const data = String(url).endsWith('/capabilities')
+				? { contractVersion: 2, features: { '02C': true, workspaceRead: true }, scopes: ['mind:read'], limits: {}, formatsByKind: {} }
+				: { kind: 'flowchart', mindId: 'mixed', mapId: 'first', revision: 'wrong', nodes: [], edges: [], hasMore: false, totalNodeCount: 0, returnedNodeCount: 0 }
+			return jsonResponse({ code: 0, data })
+		} })
+		try {
+			const result = await client.callTool({ name: 'gimimind_get_diagram', arguments: { mindId: 'mixed', mapId: 'refund', ...extra } })
+			expect(result.isError).toBe(true)
+			expect(JSON.parse(getFirstText(result)).errorCode).toBe('INVALID_API_RESPONSE')
+		} finally { await close() }
+	})
+
+	it.each([{ appliedCount: 1 }, { revision: 'another' }, { expiresInSeconds: 0 }])('rejects inconsistent preview receipts %j', async override => {
+		const fixture = JSON.parse(await readFile('tests/fixtures/v02.json', 'utf8'))
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl: async url =>
+			String(url).endsWith('/capabilities') ? capabilitiesResponse() : jsonResponse({ code: 0, data: { ...fixture.response, ...override } })
+		})
+		try {
+			const result = await client.callTool({ name: 'gimimind_edit_flowchart', arguments: { ...fixture.request, expectedRevision: 'base' } })
+			expect(result.isError).toBe(true)
+			expect(JSON.parse(getFirstText(result)).errorCode).toBe('INVALID_API_RESPONSE')
+		} finally { await close() }
+	})
+
+	it.each([{ mindId: 'elsewhere' }, { shareUrl: 'secret-link' }, { token: 'secret-token' }])('never forwards an invalid default share lookup %j', async override => {
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl: async url =>
+			String(url).endsWith('/capabilities') ? capabilitiesResponse() : jsonResponse({ code: 0, data: {
+				mindId: 'mixed', exists: true, status: 'active', permission: 3, hasPassword: false, shareRevision: 's', expiresAt: null, ...override
+			} })
+		})
+		try {
+			const result = await client.callTool({ name: 'gimimind_get_share', arguments: { mindId: 'mixed' } })
+			expect(result.isError).toBe(true)
+			expect(JSON.parse(getFirstText(result)).errorCode).toBe('INVALID_API_RESPONSE')
+			expect(getFirstText(result)).not.toContain('secret-')
+		} finally { await close() }
+	})
+
+	it('keeps versioned results and errors separate', async () => {
+		const fixture = JSON.parse(await readFile('tests/fixtures/v02.json', 'utf8'))
+		const queue = [jsonResponse({ code: 0, data: fixture.response }), jsonResponse(fixture.error, 409),
+			jsonResponse({ code: 0, data: fixture.invalidResponse }), jsonResponse(fixture.invalidError, 409)]
+		const { client, close } = await createConnectedClient({ token: 'test', fetchImpl: async (url, init) => {
+			if (String(url).endsWith('/capabilities')) return capabilitiesResponse()
+			expect(String(url)).toMatch(/\/open\/v2\/flowcharts\/mixed\/operations$/)
+			expect(JSON.parse(String(init?.body))).toMatchObject({ contractVersion: 2, dryRun: true })
+			return queue.shift()!
+		} })
+		try {
+			const run = () => client.callTool({ name: 'gimimind_edit_flowchart', arguments: fixture.request })
+			expect((await run()).structuredContent).toMatchObject(fixture.response)
+			expect(JSON.parse(getFirstText(await run()))).toMatchObject({ currentRevision: 'new', operationIndex: 0, fieldPath: 'operations.0' })
+			expect((await run()).isError).toBe(true)
+			expect(getFirstText(await run())).not.toContain('redacted')
+		} finally { await close() }
 	})
 })
