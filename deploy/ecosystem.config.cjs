@@ -1,4 +1,7 @@
+const fs = require('fs')
 const path = require('path')
+
+const preferredNode = process.env.GIMIMIND_NODE_BIN || '/opt/node-v22/bin/node'
 
 module.exports = {
 	apps: [
@@ -7,6 +10,7 @@ module.exports = {
 			cwd: path.resolve(__dirname, '..'),
 			script: './dist/index.js',
 			args: '--http',
+			...(fs.existsSync(preferredNode) ? { interpreter: preferredNode } : {}),
 			instances: 1,
 			exec_mode: 'fork',
 			autorestart: true,
