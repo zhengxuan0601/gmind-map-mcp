@@ -112,7 +112,7 @@ export function registerPrompts(server: McpServer): void {
 				'2. 先查阅 `gimimind://catalog/flowchart-shapes`。起止节点用 `ellipticRect`，处理步骤用 `rect`/`circleRect`，条件判断用 `diamond`，数据落库用 `database`，外部依赖用 `cloud`。',
 				flowchartShapeGuide,
 				'3. 条件分支连线务必标注清晰 `label`（如「通过」「拒绝」「超时重试」），异常/异步通知边可使用 `lineStyle: "dashed"`。',
-				'4. 调用 `gimimind_create_flowchart` 生成流程图并返回 `editUrl`；若后续修改，先调 `gimimind_get_diagram` 再增量调 `gimimind_edit_flowchart(..., autoRelayout: true)`。',
+				'4. 调用 `gimimind_create_flowchart` 生成流程图并返回 `editUrl`；后续修改先探测能力、核对画布并读取 revision。重排须预演，向用户展示差异并确认后携带原版本和 planId 提交。',
 				'',
 				'流程说明：',
 				steps

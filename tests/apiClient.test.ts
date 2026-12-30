@@ -18,19 +18,30 @@ describe('GimiMindApiClient', () => {
 		const requests: unknown[] = []
 		const client = new GimiMindApiClient({ token: 'test', fetchImpl: async (input, init) => {
 			const path = new URL(String(input)).pathname
-			if (path.endsWith('/catalog')) return jsonResponse({ code: 0, data: { flowchartShapes: FLOWCHART_SHAPE_NAMES } })
+			if (path.endsWith('/catalog')) return jsonResponse({ code: 0, data: {
+				structures: ['mindMap'], themes: ['forest-0'], directions: ['LR'], flowchartShapes: FLOWCHART_SHAPE_NAMES
+			} })
+			if (path.endsWith('/capabilities')) return jsonResponse({ code: 0, data: {
+				contractVersion: 2, features: { '02B': true, edit: true }, scopes: ['mind:write'], limits: {}, formatsByKind: {}
+			} })
 			const body = JSON.parse(String(init?.body))
 			if (body.operations?.[0]?.shape === 'bad') {
 				return jsonResponse({ code: 400, errorCode: 'INVALID_FLOWCHART_SHAPE', operationIndex: 0, allowedShapes: FLOWCHART_SHAPE_NAMES }, 400)
 			}
 			requests.push([path, body])
-			return jsonResponse({ code: 0, data: { mindId: 'flow' } })
+			const target = { mindId: 'flow', mapId: 'map', revision: 'base', nodeCount: 1, requestId: body.requestId }
+			return jsonResponse({ code: 0, data: body.operations
+				? { ...target, dryRun: true, planId: 'plan', expiresInSeconds: 600, changed: true, appliedCount: 0, idMapping: {}, changes: {} }
+				: { ...target, editUrl: 'https://gimimind.com/mind-map/flow' } })
 		} })
 		expect((await client.getCatalog()).flowchartShapes).toEqual(FLOWCHART_SHAPE_NAMES)
 		await client.createFlowchart({ nodes })
-		await client.editFlowchart('flow', { operations })
-		expect(requests).toEqual([['/api/v1/open/flowcharts', { nodes }], ['/api/v1/open/flowcharts/flow/operations', { operations }]])
-		const error = await client.editFlowchart('flow', { operations: [{ type: 'updateNode', id: 't', shape: 'bad' }] }).catch(error => error)
+		await client.editFlowchart('flow', { mapId: 'map', operations })
+		expect(requests).toEqual([
+			['/api/v1/open/v2/flowcharts', { nodes, contractVersion: 2, requestId: expect.any(String) }],
+			['/api/v1/open/v2/flowcharts/flow/operations', { mapId: 'map', operations, dryRun: true, contractVersion: 2, requestId: expect.any(String) }]
+		])
+		const error = await client.editFlowchart('flow', { mapId: 'map', operations: [{ type: 'updateNode', id: 't', shape: 'bad' }] }).catch(error => error)
 		expect(error).toMatchObject({ errorCode: 'INVALID_FLOWCHART_SHAPE', details: { operationIndex: 0, allowedShapes: FLOWCHART_SHAPE_NAMES } })
 		expect(formatApiErrorForUser(error)).toContain('gimimind://catalog/flowchart-shapes')
 	})

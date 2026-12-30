@@ -105,10 +105,29 @@ args = ["-y", "@gimimind/mcp-server"]
 
 ## Capabilities
 
-### 8 MCP Tools
+### V0.2 upgrade
+
+**Upgrade local clients and restart the host first. Older clients can silently drop dryRun and write to a flowchart.** Legacy servers preview mind maps only. Check `gimimind_get_capabilities` before using new semantics. V0.2 writes exclusively use /open/v2. Unknown fields, unsupported coordinates and task progress are rejected.
+
+Use `scope: "all"` and `matchAnyMap: true` to find shared documents, then confirm the map ID with `gimimind_list_maps`. Read the revision with get_diagram. Pass rootId for subtrees or nodeIds and hops for flow neighborhoods. Cursors expire after five minutes.
+
+Preview both edit tools with dryRun=true. Omitting expectedRevision forces a preview. Show the diff, warnings and truncation to the user. Once approved, keep operations, layout options, mapId and expectedRevision identical. Submit dryRun=false with planId and a fresh requestId within ten minutes. On conflict, reread and replan. For an unknown outcome, query the original key before replaying the identical request. A missing receipt may still be in flight. Save keys for retries within seven days.
+
+Public links cover the whole document. Ensure preserves existing permissions. Query get_share and confirm the impact on all holders before update, rotate or revoke with expectedShareRevision. Omit password and expiresAt to keep them or send null to clear. Only request includeUrl=true when the link is needed.
+
+[Deployment and rollback](deploy/v02.md)
+
+### MCP Tools
 
 | Tool | Description |
 | :--- | :--- |
+| `gimimind_get_capabilities` | Check scopes, features, limits and formats. |
+| `gimimind_get_request_result` | Recover a submission receipt. |
+| `gimimind_list_maps` | Find sheets in document order. |
+| `gimimind_list_folders` | Browse owned folders. |
+| `gimimind_manage_folder` | Create, rename or move an owned folder. |
+| `gimimind_manage_diagram` | Rename, move or copy an owned document. |
+| `gimimind_get_share` | Check link status and revision. |
 | `gimimind_create_mindmap` | Create a cloud mind map from structured `tree` JSON or `markdown` (7 structure families, 24 theme families). |
 | `gimimind_create_flowchart` | Create an auto-laid-out flowchart or cross-department swimlane diagram from declarative `nodes`/`edges`/`swimlane`/`groups` or `mermaid`. |
 | `gimimind_edit_mindmap` | Atomic batch incremental edits (`add`, `rename`, `move`, `delete`, `update`, `theme`, `structure`, `summary`, `outBorder`, `relate`, `dryRun`) with Yjs real-time sync. |

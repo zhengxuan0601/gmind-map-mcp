@@ -34,11 +34,12 @@ export function createGimiMindServer(options: CreateGimiMindServerOptions = {}):
 		}
 	)
 
-	const getClient = async (): Promise<GimiMindApiClient | null> => {
+	const getClient = async (signal?: AbortSignal): Promise<GimiMindApiClient | null> => {
 		if (options.token?.trim()) {
 			return new GimiMindApiClient({
 				baseUrl: getApiBaseUrl(options.apiBaseUrl, env),
 				token: options.token.trim(),
+				signal,
 				timeoutMs: options.timeoutMs,
 				fetchImpl: options.fetchImpl
 			})
@@ -59,6 +60,7 @@ export function createGimiMindServer(options: CreateGimiMindServerOptions = {}):
 		return new GimiMindApiClient({
 			baseUrl: credentialBaseUrl(credential, options.apiBaseUrl, env),
 			token: credential.token,
+			signal,
 			timeoutMs: options.timeoutMs,
 			fetchImpl: options.fetchImpl
 		})

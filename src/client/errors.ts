@@ -54,6 +54,7 @@ export function formatApiErrorForUser(error: unknown): string {
 	}
 
 	if (error instanceof GimiMindApiError) {
+		if (error.errorCode === 'OUTCOME_UNKNOWN') return error.message
 		if (error.isTimeout) {
 			return `请求 GimiMind 服务超时：${error.message}。请检查网络连接或稍后重试；如使用自定义环境，请核对 GIMIMIND_API_BASE_URL 配置。`
 		}

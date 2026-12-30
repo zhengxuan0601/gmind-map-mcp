@@ -13,12 +13,12 @@ import { logger } from '../utils/logger.js'
 const metaByShape = new Map(FLOWCHART_SHAPES.map(item => [item.shape, item]))
 
 export interface ResourceRegistryDependencies {
-	getClient: () => Promise<GimiMindApiClient | null>
+	getClient: (signal?: AbortSignal) => Promise<GimiMindApiClient | null>
 }
 
-async function fetchRemoteCatalog(deps: ResourceRegistryDependencies): Promise<OpenCatalogResponse | null> {
+async function fetchRemoteCatalog(deps: ResourceRegistryDependencies, signal: AbortSignal): Promise<OpenCatalogResponse | null> {
 	try {
-		const client = await deps.getClient()
+		const client = await deps.getClient(signal)
 		if (!client) {
 			return null
 		}
@@ -38,25 +38,10 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 			description: '返回 GimiMind 支持的 7 大思维导图结构族、合法 skeleton 枚举及适用场景建议。',
 			mimeType: 'application/json'
 		},
-		async uri => {
-			const remote = await fetchRemoteCatalog(deps)
-			const remoteFamilies = remote?.structures ?? STRUCTURE_FAMILIES.map(item => item.family)
-			const familyByKey = new Map(STRUCTURE_FAMILIES.map(item => [item.family, item]))
-
-			const families = remoteFamilies.map(family => {
-				const known = familyByKey.get(family)
-				if (known) {
-					return known
-				}
-				return {
-					family,
-					label: family,
-					description: '服务端新增结构族',
-					recommendedFor: '通用场景',
-					variants: ['defaultSkeleton'],
-					exampleStructures: [`${family}-defaultSkeleton`]
-				}
-			})
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalog(deps, signal)
+			const families = STRUCTURE_FAMILIES.filter(item => !remote || remote.structures.includes(item.family))
+			const remoteFamilies = families.map(item => item.family)
 
 			const payload = {
 				source: remote ? 'server' : 'fallback',
@@ -85,9 +70,9 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 			description: '返回 GimiMind 支持的 24 套主题家族及全部合法主题变体标识（如 forest-0、aurora-0）。',
 			mimeType: 'application/json'
 		},
-		async uri => {
-			const remote = await fetchRemoteCatalog(deps)
-			const themes = remote?.themes ?? ALL_THEMES
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalog(deps, signal)
+			const themes = ALL_THEMES.filter(theme => !remote || remote.themes.includes(theme))
 			const grouped = new Map<string, string[]>()
 			for (const theme of themes) {
 				const [family] = theme.split('-')
@@ -136,20 +121,13 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 			description: '返回 GimiMind 流程图支持的全部形状白名单、分类说明及排版方向枚举（TB/LR/BT/RL）。',
 			mimeType: 'application/json'
 		},
-		async uri => {
-			const remote = await fetchRemoteCatalog(deps)
-			const shapeNames = remote?.flowchartShapes ?? FLOWCHART_SHAPE_NAMES
-			const directions = remote?.directions ?? [...FLOWCHART_DIRECTIONS]
-
-			const shapes = shapeNames.map(shape => {
-				const known = metaByShape.get(shape)
-				return known ?? {
-					shape,
-					category: 'basic' as const,
-					label: shape,
-					usage: '流程图节点'
-				}
-			})
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalog(deps, signal)
+			const shapeNames = remote
+				? [...new Set(remote.flowchartShapes)].filter(shape => metaByShape.has(shape))
+				: FLOWCHART_SHAPE_NAMES
+			const shapes = shapeNames.map(shape => metaByShape.get(shape)!)
+			const directions = FLOWCHART_DIRECTIONS.filter(item => !remote || remote.directions.includes(item))
 
 			const payload = {
 				source: remote ? 'server' : 'fallback',

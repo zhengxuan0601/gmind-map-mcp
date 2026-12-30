@@ -1,0 +1,136 @@
+# GimiMind MCP V0.2 实施记录
+
+**最新状态见文末的阻塞项续验和[独立审查报告](mcpV02Review.md)。** 已迁移的隔离环境满足 G2。前端五项基线失败和压测发现的跨文档死锁均已修复。下文各阶段结果按时间保留。
+
+2026-12-30 初检三仓干净，M 5f27099，S 0d6aa90，F eca626d。仅隔离验证，不发布。
+
+## 兼容基线
+
+Node 24.24.0 / SDK 1.32.3，node --import tsx --input-type=module，InMemoryTransport + Client.listTools/listResources/listPrompts/callTool，fetch 拦截，未访问线上。工具前缀 gimimind_，create_mindmap、create_flowchart、edit_mindmap、edit_flowchart、get_diagram、list_diagrams、share_diagram、export_diagram。资源 gimimind://catalog/ 下 structures、themes、flowchart-shapes。提示词 codebase-to-architecture、doc-to-mindmap、process-to-swimlane。
+
+两次输入都带 unexpected=true 和 dryRun=true，拦截到流程图 updateNode(id=a,x=1,y=2) 只发 {"operations":[{"type":"updateNode","id":"a"}]}，导图 update 的 properties 只剩 taskValue=false，taskProgress=70 消失，保留 dryRun。拦截响应不完整触发 502，风险发生在此之前。
+
+## 模块记录
+
+三仓路径和命令见下文。模块与验收记录共用同一轮最终报告，早期结果保留供追溯。
+
+| 编号 | 实施状态和主要文件 | 校验与证据 | 风险和下一步 |
+| --- | --- | --- | --- |
+| 02A | 已实施。M src/tools/{schemas,registerTools,contracts,results}.ts、src/client/{apiClient,errors}.ts、src/resources、src/prompts。S src/module/open/{dto/tool-inputs,open-contract,open-mind.controller,open-api-auth.guard}.ts、engines/server-mind-op.engine.ts、src/core/filter、src/core/interceptor、src/utils/share-log.util.ts。F src/pages/mind-map/utils/{ai/aiNodeProperties.ts,nodeTask.js}、src/pages/mcp/index.vue、src/apis/open.api.ts | M check、S tsc/Jest、F Node、02-01、02-07。未知字段在发请求前报路径，阻塞任务保留 70% | 旧 M 已丢弃的字段 S 无从恢复。升级后重启宿主，继续核对两仓严格输入和固定夹具 |
+| 02B | 已实施。S src/module/open/{open-v2.controller,open-edit.service,open-request.service,open-content,open-mind.service,open.module}.ts、engines/{operation-context,server-flowchart.engine,server-mind-op.engine}.ts、src/module/collaboration、src/module/map/{map-generation,map.service}.ts、src/entities/open_*.entity.ts、src/entities/index.ts、migrations/20261230_open_v02*.sql。M src/client 与 src/tools | M check、S tsc/Jest、双进程 02-02/03/04、G2。检查单次日志、版本、计划、同键与断线恢复 | 宿主负责人工确认。缓存丢失须重演。部署前验证真实数据规模和主库锁等待 |
+| 02C | 已实施。S src/module/open/open-workspace.service.ts、open-content.ts、src/module/folder/folder.service.ts、src/module/mind/mind.service.ts。M 工具与契约。F src/pages/mind-map/index.vue | S Jest、M check、F ESLint/SSR、02-05/07、G2。副本新画布 ID、目录防环、边界边、过期游标、超限开关 | 本地读取采样不覆盖最坏形状与持续写压力。大图编辑默认关闭，容量评审后再放行 |
+| 02D | 已实施。S src/entities/mind_public_share.entity.ts、src/dto/mind.dto.ts、src/module/mind/{mind.controller,mind.service}.ts、open-workspace.service.ts、collaboration.{publisher,gateway}.ts。M 分享参数、结果及调用。F src/apis/work.api.ts、src/pages/work/components/ShareMindModal.vue | S Jest、M check、F ESLint/SSR、02-06、G2。迁移旧链接和双实例 Socket 重连验证 | 回填需等旧写实例退出。真实分享持有者不参与本次演练，灰度首批需观察撤权及重连 |
+| 02E | 隔离联调通过，F 全量仍有基线失败。M package*.json、server.json、src/config.ts、README 双语版、CHANGELOG.md、skill、.github/workflows/ci.yml、deploy/v02.md、tests/{mcpServer.test.ts,fixtures/v02.json,isolatedV02.mjs}。S package*.json、open-token.controller.ts、test/open/{openHttp.spec.ts,open-api.e2e-spec.ts,v02.spec.ts,v02Lab.ts,v02.json}。F tests/mcpV02.{test.mjs,json} | 以下三仓命令、02-01 至 02-07、G2、独立关停与全关回退 | 仅本机验证。实际灰度、稳定版对比和 CI 上传未执行。保留开关关闭，另行处理 F 基线失败 |
+
+## 中间核对记录
+
+- 02A SDK 1.12.0 独立安装复测，shape 的 tools/list 声明 additionalProperties=false，callTool 却把 {id,dryRun} 变成 {id}。strictObject 在 list 和 call 分别报 _def / keyValidator._parse 异常。已将下限改至实测 1.32.3，在 SDK 原始请求入口严格解析，避免回调前丢字段。Node 22.12.0 重新调用返回 UNSUPPORTED_FIELD 和 operations.0.x / operations.0.properties.taskProgress，业务请求为零。
+- 02B / 02C 本地隔离双 Nest 进程、MySQL 8.0.41、Redis、HTTP 与 Stdio 已跑通相同混合文档，拒绝预演后核对库、广播与封面调用，恢复冲突、重读、同键并发、第二画布和 301 节点用例正常。首次无权 GET maps 返回 403，已修为 404 并复测。折叠节点 childCount 回归已修复。
+- 02D 在 A 实例连接的旧 Socket 收到 B 实例轮换和撤销通知，旧凭据重新加入被拒绝。ensure 保留可编辑权限、过期、取消密码已验证。
+- 02E 首轮 S 编译、Jest 80/80、M check、F ESLint 和 SSR 已完成。F 测试 153/158，另从 eca626d 用 git archive 提取 src、tests、scripts、package.json、tsconfig.json 在同一 Node 下复测 152/157，五个失败名称一致。隔离目录补入 scripts 后才是完整基线。
+
+## 最终回归
+
+2026-12-30 本机 Windows，Node 22.12.0，M 0.2.0，SDK 1.32.3，Zod 3.25.76。汇总截至 15:36（UTC+8）。对应 mcpContracts.md 第 5 节，路径相对各仓。原始日志在 M 的 node_modules/gmindV02Lab 中，仅本地保留。重建依赖会清除临时证据，以下为脱敏摘录。
+
+| 仓库 | 实际命令 | 结果 | 日志 |
+| --- | --- | --- | --- |
+| M | `npm run check` | 退出 0，类型、Vitest 6 组 63/63、ESM 和 DTS 构建通过 | m.log |
+| M | `npm pack --dry-run` | 退出 0，0.2.0 共 11 个文件，包含 deploy/v02.md，无发布 | mp.log |
+| S | `node node_modules/typescript/bin/tsc --noEmit --incremental false` | 退出 0，无诊断 | st.log |
+| S | `node node_modules/jest/bin/jest.js --runInBand` | 退出 0，9 组 84/84。中间日志改动让吊销令牌测试报 TypeError，调整为令牌有效后记录匿名主体，复测通过 | sj.log |
+| F | `node .\node_modules\eslint\bin\eslint.js src --ext .vue` | 退出 0 | fl.log |
+| F | `node --test --test-concurrency=1 (Get-ChildItem tests/*.test.mjs).FullName` | **退出 1**，154/159。新增用例 65、66 通过。原始提交 152/157，同名 5 项失败 | ft.log、ftBase.log |
+| F | `npm run build:ssr` | 退出 0，浏览器实测使用这份构建。撤回构建自动清除 vLoading 的无关改动 | fb.log |
+
+三份 v02 JSON 的 Get-FileHash SHA256 都是 `772482312A0BE29B95C65FF19450034D8FC511C9ED9176B5AE1726BA4CA1C751`。三仓 git diff --check、改动文件 UTF-8 无 BOM / LF 和改动 Vue 的模板检查通过。用 @vue/compiler-sfc 解析三份 Vue，没有模板注释、超限单行属性和多属性同一行问题。无样式块调整。
+
+### F 存量失败
+
+同一台机器、同一套 Node 和依赖，使用 git archive eca626d 提取独立基线，在 node_modules/gmindBaseline 下执行相同 Node 命令。逐项按名称比较，以下在两轮均失败，本版未修改相关区块布局和外部图形导入逻辑。保留为未通过，需单独定位。
+
+- 区块分类的预设生成可编辑的区间与文本
+- 区块内多行文字撑开行和区间，删去换行后恢复原高度
+- 区间按文本高度撑开并在删除或移出文本后收缩
+- rounded group becomes an area without a duplicate topic and retains both connector endpoints
+- solid unlabelled frames require two enclosed shapes; business nodes and images stay topics
+
+## 隔离验收与证据
+
+按 [部署与复测步骤](../../deploy/v02.md) 提取 M 5f27099 的 0.1.0 源码并启动真实 Stdio 旧客户端。新 M 使用 dist/index.js 和 dist/server/http.js。服务端使用两个独立 Nest 进程加载实际 OpenModule、JWT、Yjs、Socket 和领域服务。MySQL 8.0.41 使用专用 datadir 与随机空库，Redis 3.0.504 独立端口，Chrome 159.0.8154.113 只访问本地编辑器。所有者、可编辑协作者、只读协作者、无权限、吊销和仅分享令牌均单独签发。实验用 IPC 控制开关、计数及历史恢复，业务请求走真实接口。
+
+```powershell
+$lab = "D:/projects/gmind-map-mcp/node_modules/gmindV02Lab"
+node tests/isolatedV02.mjs $lab D:/projects/gmind-map-server D:/projects/gmind-map-front/dist/client D:/development_tools/mysql/bin/mysqld.exe D:/development_tools/redis/redis-server.exe 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+```
+
+| 用例 | 结果 | 实际断言 |
+| --- | --- | --- |
+| 02-01 | 隔离通过 | M 原始 SDK 调用未知字段、空更新、仅 x/y、任务进度、别名冲突，fetch 次数为 0。发现接口 404、401、429、503 只发一次 GET，未回退写。S 两路直接拒绝未知字段。只读、无权限、仅分享和吊销令牌分别被拒。 |
+| 02-02 | 隔离通过 | 两类图放弃计划后比较 mind_json 摘要、历史行、更新日志、变更、请求回执、两端封面调用和广播，均未变化。新计划提交后两类 idMapping 与预演一致。核对新增边两端。无变化操作不增加更新日志。 |
+| 02-03 | 隔离通过 | 通过 MindService 恢复历史并重置序列，旧 revision 冲突。另在浏览器双击节点输入“浏览器驳回”，旧计划提交报 REVISION_CONFLICT。重读、预演、确认后浏览器实时显示“复核驳回”。 |
+| 02-04 | 隔离通过 | Stdio 与 HTTP 并发同键，同 changeId 且仅一条更新日志。改参数返回 REQUEST_ID_REUSED，改计划返回 PREVIEW_MISMATCH。取消真实已提交的成功响应，得到 OUTCOME_UNKNOWN，跨传输查询及同键重放后仅一个新增节点。降权后原回执和写入均为 404。 |
+| 02-05 | 隔离通过 | 共享混合文档按任一画布检索返回第二张退款图和权限 3，不含所有者目录。查 8 层树、301 节点、分页 3 项、子树 7 项、邻域边界，改名后旧游标失效。关大图开关拒绝同类修改。 |
+| 02-06 | 隔离通过 | 迁移前可编辑链接回填后仍为 3，ensure 不降权，旧接口显式降权被拒。默认查询无 URL，过期不发链接，清密码及有效期生效。跨实例轮换和撤销后旧 Socket 收到权限 0，旧凭据重连失败。重放不含旧链接。 |
+| 02-07 | 隔离通过 | 阻塞任务重复写 false 后仍为 blocked/70，完成与重开分别为 completed/100 与 pending/0。移动到后代失败且根目录不变。新建两种图、带分享创建、复制与移动成功。全关后旧 M 八工具逐项调用成功，新旧客户端读取三个资源和三个提示词成功。 |
+| G2 | 隔离通过 | 同一 mixed 文档第二张 refund 画布预演申诉分支、恢复与网页并发冲突、重读、重新确认、跨传输重放、查回执、分享后撤销。首画布未误改。editor.png 和 confirmed.png 为本地浏览器前后证据。 |
+
+### 升级、停用与回退
+
+- 预置一条旧分享，实跑增量 DDL 和首批回填共 43 ms，最终 missing、duplicated、invalid 均为 0。清理 SQL 对人为调至过期的请求和变更各删 1 条，再次执行各 0 条，未过期回执仍能读取。永久删除实验副本后，世代删除、请求结果清空、查询拒绝、去重键保留。
+- 单独关闭 02B 时仍能定位，关闭 02C 时仍能查分享，关闭 02D 时编辑能力仍在。两端同时关停新增能力后，v2 写被拒、请求查询保持、原文档可用旧路由读写。删除实验 Redis 计划模拟过期，结果 PLAN_EXPIRED，未降级为直接写。
+- Chrome 实际渲染导图和流程图 PNG，检查文件签名、单个 image 块、尺寸与 IHDR、目标引用。封面生成按调用次数观测，未验收后台封面成品。首次渲染脚本使用了当前 Nest 配置库无此支持的 set 方法，关闭异常测试进程后改用已有配置对象，并加 IPC 退出及超时检查。随后两轮完整验证通过。
+- 301 节点，取前 50 项，两个进程并发 4，48 次局部读取全部成功，本轮 p95 为 13.7 ms。仅反映本机该样本，不推断生产容量。未进行生产灰度、两周观察、真实流量 p95 对比或线上回滚，未执行远程 CI、发布、Git 提交或推送。当前不作全量发布通过结论。
+
+### lab.log 脱敏摘录
+
+```text
+Two isolated Nest processes. Migration ms 43
+Transport contracts 2 2
+02-01 input and authorization
+02-02 mind preview and 02-07 no-op
+02-02 flow preview, 02-03 reset, 02-04 race
+02-05 mixed, BFS, depth and large edit
+02-07 folder, copy, create
+02-06 expiry, password, rotate, revoke, cross-instance session
+G2 browser 02-03 conflict, reread, confirmed and live collaboration
+PNG first 644 230
+PNG refund 684 136
+Independent switches and permanent removal of isolated copy
+301 nodes 50 per page n=48 concurrency=4 p95(ms) 13.7
+Original M 0.1.0 eight calls, resources and prompts via old and new clients
+Retention batches and unexpired receipt
+02-04 post-commit loss, access revoked, flags off, legacy mutation, migration checks
+```
+
+工作止于 V0.2。实现取舍见 [V0.2 实施说明](mcpV02.md#v02-实施说明)，后续仅待处理存量前端失败、容量评审和经授权的分阶段验证。
+
+## 2026-12-30 独立审查续验
+
+详见 [V0.2 独立审查报告](mcpV02Review.md)。前文为开发阶段记录，以下为补充反例后的结论。M 5f27099、S 0d6aa90、F eca626d 加现有工作树，保留历史记录及用户改动。
+
+**G2 满足，限已完成两份前向迁移的隔离环境。** 02-01 至 02-07 均复验通过。此前未覆盖的 first/FIRST 混淆可导致跨图误改。缺少 S `migrations/20261230_open_v02_map_ids.sql` 的环境仍阻塞启用，需先核对旧数据，迁移后校验三列。此前只执行原建表脚本的步骤已更新，见 [部署说明](../../deploy/v02.md)。
+
+| 编号 | 结果与证据 |
+| --- | --- |
+| 02A / 02-01、07 | 已修复并通过。M 严格检查目标、预演回执和分享字段。旧 S 真实请求仅 2 GET、0 业务写。旧 M 的 8 工具、新旧 3 资源与 3 提示词复测通过。blocked/70 保留。 |
+| 02B / 02-02、03、04 | 已修复并通过。S 冷热预演无副作用，快照错图或缺序拒绝。混合文档退款画布通过浏览器冲突、重读、HTTP 与 Stdio 同键提交、断线查询、异步广播失败标记和写日志失败回滚。 |
+| 02C / 02-05、07 | 已修复并通过。快照、增量和世代按精确 ID 隔离，两个大小写不同的画布与键独立。目录防环、301 节点改名和禁止增长通过。48 次并发 4 局部读取，最终 p95 12.4 ms，最大数据 10,772 字节。 |
+| 02D / 02-06 | 已修复并通过。旧分享不降权，过期、清密、轮换、撤销和跨实例旧会话拒绝均已验证。网页 JWT 改权后旧分享版本提交 409。 |
+| 02E / G2 | 两轮隔离联调退出 0，最终 DDL 与首批回填 78 ms。M check 72/72、pack 预演，S tsc、Jest 88/88，F ESLint 和 SSR 通过。F Node 154/159，归档基线 152/157，同名 5 项仍失败。 |
+
+此阶段原始证据在 M `node_modules/reviewV02/final/`。当时的剩余问题为 F 存量失败、旧库迁移核验与负载评审。
+
+## 2026-12-30 阻塞项续验
+
+**G2 满足，限已执行两份前向迁移的隔离环境。** 最终 02-01 至 02-07、G2、三仓回归和容量演练均通过。证据目录为 M `node_modules/reviewV02/capacity/`。详见[审查报告](mcpV02Review.md)和[复跑命令](../../deploy/v02.md)。
+
+| 范围 | 结果与证据 |
+| --- | --- |
+| F 基线 | before.log 原 37/42。恢复区块 14/26 默认字号与行高，保留显式样式，恢复 ProcessOn 分组区域、标题与端点。新增两例，target.log 44/44，ft.log 161/161，ESLint、SSR 均通过。 |
+| 02B、02C 并发 | cap2.log、cap3.log 复现 4 用户分写不同文档时世代索引间隙锁死锁。S 对两条 Yjs 写路径使用 READ COMMITTED，保持父行串行和复核。新增锁顺序用例，cap7.log 零死锁，未重试。 |
+| 02E 迁移 | 1,025 份快照、8,200 条增量及 1,025 行世代。故意锁住第二张表，1205 后按列定义续跑。三表摘要及索引一致，四种易混 ID 独立，分享回填与校验通过。 |
+| 02C 容量 | cap7.log 的 581 次计时请求无非预期错误。并发 4，2,000 节点、32 层、5 MiB、100 改名组合，预演/提交 p95 为 136.4/512.9 ms。串行 101 次写后快照 100、日志 101，跨实例读回通过。 |
+| 三仓回归 | M check 72/72，pack 预演 11 文件。S tsc、Jest 9 组 89/89。integration2.log 退出 0，真实旧 S 仅 2 GET、零写，混合文档第二画布网页抢先改、版本冲突、同键重放、断线查询及旧 M 八工具通过。 |
+
+**启用限制**。未迁移的环境不得启用写入。合成本地库无法验证真实历史碰撞与同规模重建成本。极限组出现 MySQL redo 写等待，进程峰值 RSS 为 1,380/839 MiB。未完成目标机器长稳、容量评审或灰度，保留大图开关默认关闭。未操作生产、发布、提交或推送 Git。

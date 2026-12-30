@@ -60,6 +60,16 @@ describe('CLI login / whoami / logout (AUTH-01, AUTH-06, AUTH-08, AUTH-09)', () 
 		expect(cancel).toHaveBeenCalledTimes(lifetime < 0 ? 0 : 1)
 	})
 
+	it('rejects non-HTTP browser links before opening them', async () => {
+		const openBrowser = vi.fn()
+		const result = await runLogin({
+			openBrowser, writeStderr: () => {},
+			fetchImpl: async () => jsonResponse({ code: 0, data: { requestId: 'r', expiresAt: Date.now() + 10_000, authorizeUrl: 'file:///invalid' } })
+		})
+		expect(result.status).toBe('failed')
+		expect(openBrowser).not.toHaveBeenCalled()
+	})
+
 	it('revokes the newly issued credential if local persistence fails', async () => {
 		const credentialsPath = await createTempCredentialsPath()
 		await saveCredentials({ token: 'previous' }, { filePath: credentialsPath })

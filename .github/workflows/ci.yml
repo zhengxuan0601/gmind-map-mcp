@@ -28,6 +28,13 @@ jobs:
       - name: Typecheck, test, and build
         run: npm run check
 
+      - name: Export versioned contracts for server and editor CI
+        uses: actions/upload-artifact@v4
+        if: matrix.node-version == 22
+        with:
+          name: gimimind-open-v02
+          path: tests/fixtures/v02.json
+
       - name: Tarball smoke test
         run: |
           TGZ=$(npm pack --silent)

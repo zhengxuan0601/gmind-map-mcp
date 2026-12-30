@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
-import { DEFAULT_REQUEST_TIMEOUT_MS, getApiBaseUrl, PACKAGE_NAME, PACKAGE_VERSION } from '../config.js'
+import { GimiMindApiClient } from '../client/apiClient.js'
+import { GimiMindApiError } from '../client/errors.js'
+import { getApiBaseUrl, PACKAGE_NAME, PACKAGE_VERSION } from '../config.js'
 import { logger } from '../utils/logger.js'
 import { createGimiMindServer, type CreateGimiMindServerOptions } from './createServer.js'
 
@@ -44,7 +46,7 @@ function hashToken(token: string): string {
 }
 
 function parseEndpointPaths(rawPath?: string): Set<string> {
-	const source = rawPath ?? process.env.GIMIMIND_MCP_PATH ?? '/mcp,/mcp-server'
+	const source = rawPath ?? '/mcp,/mcp-server'
 	const paths = source
 		.split(',')
 		.map(item => item.trim())
@@ -74,7 +76,7 @@ function applyCorsHeaders(res: ServerResponse, corsOrigin: string): void {
 	res.setHeader('Access-Control-Allow-Origin', corsOrigin)
 	res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
 	res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Accept, Mcp-Session-Id, Last-Event-ID, MCP-Protocol-Version')
-	res.setHeader('Access-Control-Expose-Headers', 'Mcp-Session-Id, WWW-Authenticate')
+	res.setHeader('Access-Control-Expose-Headers', 'Mcp-Session-Id, WWW-Authenticate, Retry-After')
 	res.setHeader('Access-Control-Max-Age', '86400')
 }
 
@@ -132,19 +134,18 @@ async function readJsonBody(request: IncomingMessage, maxBodyBytes: number): Pro
 
 	const chunks: Buffer[] = []
 	let totalBytes = 0
-	for await (const chunk of request) {
+	for await (const chunk of request.iterator({ destroyOnReturn: false })) {
 		const buffer = typeof chunk === 'string' ? Buffer.from(chunk) : chunk
 		totalBytes += buffer.byteLength
 		if (totalBytes > maxBodyBytes) {
+			request.resume()
 			throw new PayloadTooLargeError(maxBodyBytes)
 		}
 		chunks.push(buffer)
 	}
 
 	const raw = Buffer.concat(chunks).toString('utf8').trim()
-	if (!raw) {
-		return undefined
-	}
+	if (!raw) throw new InvalidJsonBodyError()
 	try {
 		return JSON.parse(raw)
 	} catch {
@@ -184,88 +185,75 @@ export async function startHttpServer(options: StartHttpServerOptions = {}): Pro
 	const env = options.env ?? process.env
 	const host = options.host ?? env.GIMIMIND_MCP_HOST ?? '127.0.0.1'
 	const port = options.port ?? Number(env.GIMIMIND_MCP_PORT || 3100)
-	const endpointPaths = parseEndpointPaths(options.path)
+	const endpointPaths = parseEndpointPaths(options.path ?? env.GIMIMIND_MCP_PATH)
 	const resourceMetadataUrl = (
 		options.resourceMetadataUrl
 		?? env.GIMIMIND_OAUTH_RESOURCE_METADATA_URL
 		?? DEFAULT_OAUTH_RESOURCE_METADATA_URL
 	).trim()
 	const corsOrigin = (options.corsOrigin ?? env.GIMIMIND_MCP_CORS_ORIGIN ?? '*').trim() || '*'
-	const maxBodyBytes = Math.max(
-		1024,
-		options.maxBodyBytes ?? Number(env.GIMIMIND_MCP_MAX_BODY_BYTES || DEFAULT_MAX_BODY_BYTES)
-	)
-	const tokenCacheTtlMs = Math.max(0, options.tokenCacheTtlMs ?? DEFAULT_TOKEN_CACHE_TTL_MS)
+	const limit = options.maxBodyBytes ?? Number(env.GIMIMIND_MCP_MAX_BODY_BYTES || DEFAULT_MAX_BODY_BYTES)
+	const maxBodyBytes = Number.isSafeInteger(limit) ? Math.max(1024, limit) : DEFAULT_MAX_BODY_BYTES
+	const ttl = options.tokenCacheTtlMs ?? DEFAULT_TOKEN_CACHE_TTL_MS
+	const tokenCacheTtlMs = Number.isFinite(ttl) ? Math.max(0, ttl) : DEFAULT_TOKEN_CACHE_TTL_MS
 	const validateToken = options.validateToken ?? true
 	const apiBaseUrl = getApiBaseUrl(options.apiBaseUrl, env)
 	const fetchImpl = options.fetchImpl ?? fetch
 	const startedAt = Date.now()
 	const tokenValidationCache = new Map<string, number>()
 
-	async function verifyToken(token: string): Promise<'valid' | 'invalid' | 'upstream_error'> {
-		if (!validateToken) {
-			return 'valid'
-		}
-		const key = hashToken(token)
-		const now = Date.now()
-		const cachedExpiry = tokenValidationCache.get(key)
-		if (cachedExpiry !== undefined) {
-			if (cachedExpiry > now) {
-				return 'valid'
-			}
-			tokenValidationCache.delete(key)
-		}
+	type Verification = 'valid' | 'invalid' | 'upstream_error' | { retryAfter: number }
+	const validations = new Map<string, Promise<Verification>>()
 
-		const controller = new AbortController()
-		const timeoutMs = options.timeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS
-		const timer = setTimeout(() => controller.abort(), timeoutMs)
-		timer.unref?.()
+	async function fetchIdentity(token: string, key: string): Promise<Verification> {
+		const cacheUntil = Date.now() + tokenCacheTtlMs
 		try {
-			const response = await fetchImpl(`${apiBaseUrl}/open/auth/me`, {
-				method: 'GET',
-				headers: {
-					Authorization: `Bearer ${token}`,
-					Accept: 'application/json'
-				},
-				signal: controller.signal
-			})
-			if (response.status === 401 || response.status === 403) {
-				tokenValidationCache.delete(key)
-				return 'invalid'
-			}
-			if (!response.ok) {
-				return 'upstream_error'
-			}
-			let payload: unknown
-			try {
-				payload = await response.json()
-			} catch (error) {
-				logger.warn('Failed to parse /open/auth/me response as JSON', error)
-				return 'upstream_error'
-			}
-			if (!payload || typeof payload !== 'object' || (payload as Record<string, unknown>).code !== 0) {
-				logger.warn('Unexpected /open/auth/me response payload', payload)
-				return 'upstream_error'
-			}
-			if (tokenCacheTtlMs > 0) {
+			const client = new GimiMindApiClient({ token, baseUrl: apiBaseUrl, fetchImpl, timeoutMs: options.timeoutMs })
+			const me = await client.getMe()
+			if (typeof me?.userId !== 'string' || !me.userId.trim()) return 'upstream_error'
+			const expiresAt = me.token?.expiresAt == null ? Infinity : Date.parse(me.token.expiresAt)
+			if (Number.isNaN(expiresAt)) return 'upstream_error'
+			if (expiresAt <= Date.now()) return 'invalid'
+			const until = Math.min(cacheUntil, expiresAt)
+			if (until > Date.now()) {
 				if (tokenValidationCache.size >= MAX_TOKEN_CACHE_ENTRIES) {
 					const oldestKey = tokenValidationCache.keys().next().value
 					if (oldestKey) tokenValidationCache.delete(oldestKey)
 				}
-				tokenValidationCache.set(key, now + tokenCacheTtlMs)
+				tokenValidationCache.set(key, until)
 			}
 			return 'valid'
 		} catch (error) {
+			if (error instanceof GimiMindApiError) {
+				if (error.status === 401 || error.status === 403) return 'invalid'
+				if (error.status === 429) return { retryAfter: error.retryAfter ?? 60 }
+			}
 			logger.warn('Failed to verify Bearer token against GimiMind API', error)
 			return 'upstream_error'
-		} finally {
-			clearTimeout(timer)
 		}
 	}
 
-	const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse) => {
+	async function verifyToken(token: string): Promise<Verification> {
+		if (!validateToken) return 'valid'
+		const key = hashToken(token)
+		if ((tokenValidationCache.get(key) ?? 0) > Date.now()) return 'valid'
+		tokenValidationCache.delete(key)
+		const existing = validations.get(key)
+		if (existing) return existing
+		const pending = fetchIdentity(token, key).finally(() => validations.delete(key))
+		validations.set(key, pending)
+		return pending
+	}
+
+	async function handleHttpRequest(req: IncomingMessage, res: ServerResponse): Promise<void> {
 		const requestStart = Date.now()
-		const requestUrl = new URL(req.url || '/', `http://${req.headers.host || `${host}:${port}`}`)
+		let requestUrl: URL
+		try {
+			requestUrl = new URL(req.url || '/', 'http://localhost')
+		} catch {
+			sendJson(res, 400, { error: 'invalid_request' })
+			return
+		}
 		const pathname = normalizePathname(requestUrl.pathname)
 		let authState = 'none'
 
@@ -304,7 +292,7 @@ export async function startHttpServer(options: StartHttpServerOptions = {}): Pro
 		}
 
 		const extracted = extractBearerToken(req)
-		const requestToken = extracted.token ?? options.token
+		const requestToken = extracted.present ? extracted.token : options.token
 		if (!requestToken || !PAT_FORMAT_PATTERN.test(requestToken)) {
 			authState = extracted.present ? 'invalid_format' : 'missing'
 			sendUnauthorized(
@@ -319,6 +307,12 @@ export async function startHttpServer(options: StartHttpServerOptions = {}): Pro
 		}
 
 		const verification = await verifyToken(requestToken)
+		if (res.destroyed || res.writableEnded) return
+		if (typeof verification === 'object') {
+			authState = 'rate_limited'
+			sendJson(res, 429, { error: 'rate_limited' }, { 'Retry-After': String(verification.retryAfter) })
+			return
+		}
 		if (verification === 'invalid') {
 			authState = 'invalid_token'
 			sendUnauthorized(
@@ -362,6 +356,7 @@ export async function startHttpServer(options: StartHttpServerOptions = {}): Pro
 			}
 		}
 
+		if (res.destroyed || res.writableEnded) return
 		const mcpServer = createGimiMindServer({
 			...options,
 			token: requestToken,
@@ -382,19 +377,18 @@ export async function startHttpServer(options: StartHttpServerOptions = {}): Pro
 		try {
 			await mcpServer.connect(transport)
 			await transport.handleRequest(req, res, parsedBody)
-		} catch (error) {
-			logger.error('Streamable HTTP request failed', error)
-			if (!res.headersSent) {
-				sendJson(res, 500, {
-					error: 'server_error',
-					error_description: 'Internal Server Error'
-				})
-			}
 		} finally {
-			if (res.writableEnded || res.destroyed) {
-				cleanup()
-			}
+			if (res.writableEnded || res.destroyed) cleanup()
 		}
+	}
+
+	const httpServer = createServer((req, res) => {
+		void handleHttpRequest(req, res).catch(error => {
+			if (res.destroyed || res.writableEnded) return
+			logger.error('Streamable HTTP request failed', error)
+			if (res.headersSent) res.destroy()
+			else sendJson(res, 500, { error: 'server_error', error_description: 'Internal Server Error' })
+		})
 	})
 
 	await new Promise<void>((resolve, reject) => {
@@ -415,8 +409,14 @@ export async function startHttpServer(options: StartHttpServerOptions = {}): Pro
 				process.exit(0)
 			})
 		}
-		process.once('SIGINT', () => handleShutdown('SIGINT'))
-		process.once('SIGTERM', () => handleShutdown('SIGTERM'))
+		const interrupt = () => handleShutdown('SIGINT')
+		const terminate = () => handleShutdown('SIGTERM')
+		process.once('SIGINT', interrupt)
+		process.once('SIGTERM', terminate)
+		httpServer.once('close', () => {
+			process.off('SIGINT', interrupt)
+			process.off('SIGTERM', terminate)
+		})
 	}
 
 	logger.info('GimiMind MCP Streamable HTTP server started', {

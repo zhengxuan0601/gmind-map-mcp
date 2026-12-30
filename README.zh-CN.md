@@ -18,7 +18,7 @@
 
 ---
 
-## 方式一：远程 MCP 一键连接（免装 Node.js，推荐所有人）
+## 方式一：远程 MCP 一键连接（免装 Node.js，推荐）
 
 **远程服务地址：**
 
@@ -97,10 +97,28 @@ args = ["-y", "@gimimind/mcp-server"]
 
 ---
 
-## 8 个 MCP 工具一览
+## V0.2 安全升级
+
+**请先升级本地包并重启宿主。旧 MCP 可能在请求前丢掉 dryRun，导致流程图被直接修改。** 旧服务只支持导图预演。先调用 `gimimind_get_capabilities` 确认当前令牌的能力。新版写请求只进入 /open/v2，探测失败不会回退写入。未知字段、空更新、未支持的坐标和任务进度都会报错。
+
+1. 用 `gimimind_list_diagrams` 指定 `scope: "all", kind: "flowchart", matchAnyMap: true`，再用 `gimimind_list_maps` 核对第二画布。使用 get_diagram 读取 mapId 和 revision。子树用 rootId，邻域用 nodeIds 和 hops。分页游标有效 5 分钟。
+2. 对 edit_flowchart 或 edit_mindmap 传入原图 ID、mapId、expectedRevision 和 dryRun=true。缺版本时只预演。向用户展示 changes、warnings 和截断提示。确认后保持操作、画布、布局和版本完全一致，带 planId、dryRun=false 和提交用的新 requestId。计划保留 10 分钟。冲突后重读并重新预演。
+3. 超时用 `gimimind_get_request_result` 和提交键查询，404 也可能仍在执行。只用原键原参数重放，保留期 7 天。跨调用须由宿主保存请求键。
+4. `gimimind_get_share` 默认隐藏地址，显式 includeUrl=true 才读有效链接。ensure 保留原配置。更新、轮换、撤销先展示对整份文档和现有持有者的影响，确认后传 expectedShareRevision。密码和过期时间省略保留、null 清除。
+
+[开关、迁移及联调步骤](deploy/v02.md)
+
+## MCP 工具一览
 
 | 工具名 | 能力说明 |
 | :--- | :--- |
+| `gimimind_get_capabilities` | 契约、能力、权限、配额和格式。 |
+| `gimimind_get_request_result` | 查回提交结果。 |
+| `gimimind_list_maps` | 按顺序列出画布。 |
+| `gimimind_list_folders` | 分页定位目录。 |
+| `gimimind_manage_folder` | 创建、重命名或移动本人目录。 |
+| `gimimind_manage_diagram` | 重命名、移动或复制本人文档。 |
+| `gimimind_get_share` | 查询分享状态与版本。 |
 | `gimimind_create_mindmap` | 用树形 JSON 或 Markdown 创建思维导图（7 大结构族、24 套主题、待办/标签/备注/批注）。 |
 | `gimimind_create_flowchart` | 按声明式 `nodes`/`edges`/`swimlane`/`groups` 或直接传入 `mermaid` 生成自动排版流程图与跨部门泳道图。 |
 | `gimimind_edit_mindmap` | 原子批量增量编辑思维导图（增删改移、概要、外框、关联线、切主题结构、`dryRun`），Yjs 秒级同步画布。 |
