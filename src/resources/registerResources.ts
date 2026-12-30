@@ -37,23 +37,8 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 		},
 		async (uri, { signal }) => {
 			const remote = await fetchRemoteCatalog(deps, signal)
-			const remoteFamilies = remote?.structures ?? STRUCTURE_FAMILIES.map(item => item.family)
-			const familyByKey = new Map(STRUCTURE_FAMILIES.map(item => [item.family, item]))
-
-			const families = remoteFamilies.map(family => {
-				const known = familyByKey.get(family)
-				if (known) {
-					return known
-				}
-				return {
-					family,
-					label: family,
-					description: '服务端新增结构族',
-					recommendedFor: '通用场景',
-					variants: ['defaultSkeleton'],
-					exampleStructures: [`${family}-defaultSkeleton`]
-				}
-			})
+			const families = STRUCTURE_FAMILIES.filter(item => !remote || remote.structures.includes(item.family))
+			const remoteFamilies = families.map(item => item.family)
 
 			const payload = {
 				source: remote ? 'server' : 'fallback',
@@ -84,7 +69,7 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 		},
 		async (uri, { signal }) => {
 			const remote = await fetchRemoteCatalog(deps, signal)
-			const themes = remote?.themes ?? ALL_THEMES
+			const themes = ALL_THEMES.filter(theme => !remote || remote.themes.includes(theme))
 			const grouped = new Map<string, string[]>()
 			for (const theme of themes) {
 				const [family] = theme.split('-')
@@ -135,19 +120,9 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 		},
 		async (uri, { signal }) => {
 			const remote = await fetchRemoteCatalog(deps, signal)
-			const shapeNames = remote?.flowchartShapes ?? FLOWCHART_SHAPES.map(item => item.shape)
-			const directions = remote?.directions ?? [...FLOWCHART_DIRECTIONS]
-			const metaByShape = new Map(FLOWCHART_SHAPES.map(item => [item.shape, item]))
-
-			const shapes = shapeNames.map(shape => {
-				const known = metaByShape.get(shape)
-				return known ?? {
-					shape,
-					category: 'basic' as const,
-					label: shape,
-					usage: '流程图节点'
-				}
-			})
+			const shapes = FLOWCHART_SHAPES.filter(item => !remote || remote.flowchartShapes.includes(item.shape))
+			const shapeNames = shapes.map(item => item.shape)
+			const directions = FLOWCHART_DIRECTIONS.filter(item => !remote || remote.directions.includes(item))
 
 			const payload = {
 				source: remote ? 'server' : 'fallback',

@@ -126,6 +126,15 @@ PR 顺序为 M 严格校验补丁 → S 表与兼容读 → S 两类编辑事务
 | 02-06 | 可编辑旧链接 ensure、过期、清除密码、撤销、旧会话重连 | ensure 不降权，过期不报可用，撤销后不能继续访问 |
 | 02-07 | 阻塞 70% 写 false，循环移动文件夹，旧客户端调用 | 状态保留、目录不变；原工具兼容性与限制有记录 |
 
+## V0.2 实施说明
+
+- 02A 的旧行为描述对应 M 5f27099。实测 SDK 1.12.0 的 shape 会过滤未知字段，无法直接传严格对象。依赖下限提高到 1.32.3。M 在 SDK 的 ListToolsRequestSchema 和 CallToolRequestSchema 入口直接注册严格解析，先校验再取得业务客户端，这样校验错误也能携带 requestId、字段路径和操作下标。M 的 schemas.ts 与 S 的 dto/tool-inputs.ts 分别构建，版本夹具由 M CI 输出，三仓无运行时源码依赖。
+- 新版实际写地址为 /api/v1/open/v2 下的资源，POST 带 contractVersion=2 和 requestId。缺 expectedRevision 只允许在队列内取得预演基准，预演键仅用于关联。无 mapId 的自动定位依赖 02C。旧 S 仍能服务普通列表、大纲和导出。新版 M 不向其发送业务写请求。没有调用工具能力的网页通过 JWT GET /api/v1/open/tokens/capabilities 查看部署信息，实际权限以 PAT 的 GET /api/v1/open/capabilities 为准。
+- Redis 存储绑定身份和操作的摘要、基准版本、随机种子、固定时钟及影响摘要。复算 ID 和差异后逐次核对，避免把操作正文和密码写进计划。每位用户最多 30 份有效计划。summary、outBorder、relate 和 updateEdge 统一要求预演，避免漏判覆盖关系。宿主展示 changes、warnings 和 truncated 并获得确认，计划本身不表示用户同意。
+- 同步写先查已提交请求。在事务内取得实际目标及结果后一次写入唯一请求行，免存半成品记录。Yjs 在 beforeWrite 里执行，其他领域写入与请求表共用事务。唯一键竞争时整笔回滚，并在事务外重读胜者。查询及重放只返回脱敏摘要，链接由所有者按当前权限通过 get_share(includeUrl=true) 再取。
+- 只指定旧参数和 maxDepth 1–12 时导图仍返回 root。使用 limit、rootId、fields、cursor 或 maxDepth 大于 12 进入扁平读取。GET 参数 fields、nodeIds 为 URL 编码的 JSON 数组。目录和文档移动的目标统一用 parentId，根目录传 null。旧链接版本允许迁移期间为空，回填完成后再启用 02D。
+- [启用、回退与隔离复测](../../deploy/v02.md) · [实际结果和未验证项](mcpProgress.md)
+
 ## 开发提示词
 
 复制下方整段到开发会话。需要多 Agent 时，在同一条消息末尾追加[并行开发提示词](mcpRoadmap.md#并行开发提示词)。

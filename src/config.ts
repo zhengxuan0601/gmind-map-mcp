@@ -47,6 +47,7 @@ const resolvedPackageMetadata =
 
 export const PACKAGE_NAME = resolvedPackageMetadata.name
 export const PACKAGE_VERSION = resolvedPackageMetadata.version
+export const OPEN_CONTRACT_VERSION = 2 as const
 export const DEFAULT_API_BASE_URL = 'https://mind.zdxblog.cn/api/v1'
 export const DEFAULT_REQUEST_TIMEOUT_MS = 30_000
 export const EXPORT_PNG_TIMEOUT_MS = 60_000

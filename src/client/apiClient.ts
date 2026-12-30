@@ -1,5 +1,9 @@
+import { randomUUID } from 'node:crypto'
+import type { Tool } from '../tools/schemas.js'
+import { outputs } from '../tools/contracts.js'
 import {
 	DEFAULT_REQUEST_TIMEOUT_MS,
+	OPEN_CONTRACT_VERSION,
 	EXPORT_PNG_TIMEOUT_MS,
 	getApiBaseUrl
 } from '../config.js'
@@ -201,7 +205,7 @@ function extractErrorFields(
 	const details: Record<string, unknown> = {}
 	for (const source of [nestedDataObj, nestedMessageObj, envelope]) {
 		if (!source) continue
-		for (const key of ['operationIndex', 'allowedStructures', 'allowedShapes', 'requiredScope']) {
+		for (const key of ['fieldPath', 'currentRevision', 'requestId', 'operationIndex', 'allowedStructures', 'allowedShapes', 'requiredScope']) {
 			if (source[key] !== undefined && details[key] === undefined) {
 				details[key] = source[key]
 			}
@@ -391,13 +395,15 @@ export class GimiMindApiClient {
 			headers.Authorization = `Bearer ${token}`
 		}
 
+		if (this.toolName) headers['X-MCP-Tool'] = 'gimimind_' + this.toolName
+		if (this.correlationId) headers['X-Request-Id'] = this.correlationId
 		let bodyPayload: string | undefined
 		if (options.body !== undefined) {
 			headers['Content-Type'] = 'application/json'
 			bodyPayload = JSON.stringify(options.body)
 		}
 
-		logger.debug(`HTTP ${options.method} ${options.path.replace(/(\/(?:minds|flowcharts))\/[^/]+/, '$1/:id')}`)
+		logger.debug(`HTTP ${options.method} ${options.path.replace(/(\/(?:minds|flowcharts|requests))\/[^/]+/, '$1/:id')}`)
 		const { response, rawText } = await this.executeFetch(
 			url,
 			{
@@ -529,6 +535,110 @@ export class GimiMindApiClient {
 		})
 	}
 
+	private toolName?: Tool
+	private correlationId?: string
+
+	async invoke(tool: Tool, args: Record<string, any>, requestId?: string): Promise<Record<string, any>> {
+		this.toolName = tool
+		this.correlationId = requestId
+		const validate = (key: Tool, value: unknown) => {
+			const result = outputs[key].safeParse(value)
+			if (!result.success) throw new GimiMindApiError({ status: 502, errorCode: 'INVALID_API_RESPONSE', message: '服务端返回结果不完整' })
+			return result.data as Record<string, any>
+		}
+		const get = async (key: Tool, path: string, query?: Record<string, any>) => validate(key, await this.request({ method: 'GET', path: '/open/' + path, query }))
+		const { mindId, ...body } = args
+		const target = 'minds/' + encodeURIComponent(mindId)
+		if (tool === 'export_diagram') return this.exportDiagram(mindId, { mapId: args.mapId, format: args.format })
+
+		const partial = ['rootId', 'fields', 'cursor', 'limit', 'nodeIds', 'hops', 'direction'].some(key => key in args) || args.maxDepth > 12
+		if (tool === 'get_diagram' && !partial) return this.getDiagramOutline(mindId, body)
+		if (tool === 'list_diagrams' && !('scope' in args || 'matchAnyMap' in args)) return validate(tool, await this.listDiagrams(args))
+
+		const unavailable = () => new GimiMindApiError({ status: 400, errorCode: 'FEATURE_UNAVAILABLE', message: '当前服务或权限未启用该能力，请升级或检查授权' })
+		const caps = await get('get_capabilities', 'capabilities').catch(error => {
+			if (error instanceof GimiMindApiError && error.status === 404) throw unavailable()
+			throw error
+		})
+		if (tool === 'get_capabilities') return caps
+		if (tool === 'get_request_result') {
+			const receipt = await get(tool, 'requests/' + requestId)
+			requireResult(receipt.requestId === requestId, '请求查询')
+			return receipt
+		}
+		const feature = tool.includes('share') ? '02D' : /^(create|edit)_/.test(tool) ? '02B' : '02C'
+		if (tool.startsWith('edit_') && caps.features.edit !== true) throw unavailable()
+		if (!caps.features[feature] || (args.createPublicShare && !caps.features['02D'])) throw unavailable()
+		const listMaps = async () => {
+			if (caps.features.workspaceRead !== true) throw unavailable()
+			const data = await get('list_maps', target + '/maps')
+			requireResult(data.mindId === mindId, '画布列表')
+			return data
+		}
+		if (tool === 'list_maps') return listMaps()
+		if (tool === 'get_share') {
+			const data = await get(tool, target + '/share', body)
+			const withUrl = body.includeUrl === true && data.status === 'active'
+			requireResult(data.mindId === mindId && data.exists === ['active', 'expired'].includes(data.status) &&
+				!['token', 'password', 'passwordHash'].some(key => key in data) &&
+				(withUrl ? nonEmpty(data.shareUrl) : !['shareUrl', 'embedUrl', 'embedHtml'].some(key => key in data)), '分享状态')
+			return data
+		}
+		if (tool === 'list_folders') return get(tool, 'folders', body)
+		if (tool === 'list_diagrams' || tool === 'get_diagram') {
+			const list = tool === 'list_diagrams'
+			for (const key of ['fields', 'nodeIds']) if (body[key]) body[key] = JSON.stringify(body[key])
+			const data = await get(tool, list ? 'minds' : target + '/outline', body)
+			requireResult(list ? data.contractVersion === 2 && data.list.every((item: any) => Array.isArray(item.matchedMaps) && Number.isInteger(item.permission)) :
+				data.mindId === mindId && nonEmpty(data.mapId) && (!body.mapId || data.mapId === body.mapId) &&
+				nonEmpty(data.revision) && Array.isArray(data.nodes) && data.returnedNodeCount === data.nodes.length &&
+				typeof data.hasMore === 'boolean' && (!data.hasMore || nonEmpty(data.nextCursor)) && Number.isInteger(data.totalNodeCount), '局部读取')
+			return data
+		}
+		const flow = tool.endsWith('_flowchart')
+		let path = flow ? 'flowcharts' : 'minds'
+		const edit = tool.startsWith('edit_')
+		if (edit) {
+			path += '/' + encodeURIComponent(mindId) + '/operations'
+			if (!body.mapId) {
+				const { maps } = await listMaps()
+				if (maps.length !== 1) throw new GimiMindApiError({ status: 400, errorCode: 'MAP_REQUIRED', message: '请明确选择目标画布 mapId' })
+				body.mapId = maps[0].mapId
+			}
+			if (!body.expectedRevision) body.dryRun = true
+		}
+		if (tool === 'share_diagram') path = target + '/share'
+		if (tool === 'manage_diagram') path = target + '/manage'
+		if (tool === 'manage_folder') path = 'folders/operations'
+		if (body.swimlane?.direction) {
+			body.swimlane.orientation = body.swimlane.direction
+			delete body.swimlane.direction
+		}
+		try {
+			const data = validate(tool, await this.request({ method: 'POST', path: '/open/v2/' + path, body: { ...body, contractVersion: OPEN_CONTRACT_VERSION, requestId } }))
+			requireResult(data.requestId === requestId, '请求标识')
+			if (tool === 'share_diagram') {
+				const withUrl = data.status === 'active' && !data.replayed
+				requireResult(data.mindId === mindId && !['token', 'password', 'passwordHash'].some(key => key in data) &&
+					['shareUrl', 'embedUrl', 'embedHtml'].every(key => withUrl ? nonEmpty(data[key]) : !(key in data)), '分享链接')
+			}
+			if (edit) {
+				requireResult(data.mapId === body.mapId && data.mindId === mindId && data.dryRun === !!body.dryRun &&
+					(data.dryRun ? nonEmpty(data.planId) && data.appliedCount === 0 &&
+						Number.isSafeInteger(data.expiresInSeconds) && data.expiresInSeconds > 0 &&
+						(!body.expectedRevision || data.revision === body.expectedRevision)
+						: data.appliedCount === body.operations.length && (!data.changed || nonEmpty(data.changeId))), '编辑')
+				if (data.dryRun) data.confirmationRequired = true
+			}
+			return data
+		} catch (error) {
+			if (!body.dryRun && error instanceof GimiMindApiError && (error.isNetworkError || error.status >= 500)) {
+				throw new GimiMindApiError({ status: 0, errorCode: 'OUTCOME_UNKNOWN', message: '提交结果未知，请先用 get_request_result 查询，再以原键和原参数重放' })
+			}
+			throw error
+		}
+	}
+
 	// ---- Diagram Open API endpoints ----
 
 	async getCatalog(): Promise<OpenCatalogResponse> {
@@ -567,23 +677,11 @@ export class GimiMindApiClient {
 	}
 
 	async createMindmap(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
-		const result = await this.request<CreatedDiagramResponse>({
-			method: 'POST',
-			path: '/open/minds',
-			body,
-			auth: true
-		})
-		return validateCreated(result)
+		return validateCreated(await this.invoke('create_mindmap', body, randomUUID()) as CreatedDiagramResponse)
 	}
 
 	async createFlowchart(body: Record<string, unknown>): Promise<CreatedDiagramResponse> {
-		const result = await this.request<CreatedDiagramResponse>({
-			method: 'POST',
-			path: '/open/flowcharts',
-			body,
-			auth: true
-		})
-		return validateCreated(result)
+		return validateCreated(await this.invoke('create_flowchart', body, randomUUID()) as CreatedDiagramResponse)
 	}
 
 	async getDiagramOutline(mindId: string, params: { mapId?: string; maxDepth?: number } = {}): Promise<Record<string, unknown>> {
@@ -596,6 +694,8 @@ export class GimiMindApiClient {
 			},
 			auth: true
 		})
+		requireResult((result.mindId === undefined || result.mindId === mindId) &&
+			(!params.mapId || result.mapId === params.mapId), '画布标识')
 		requireResult((result.kind === 'mindmap' && isPlainObject(result.root)) ||
 			(result.kind === 'flowchart' && Array.isArray(result.nodes) && Array.isArray(result.edges)), '大纲')
 		return result
@@ -605,45 +705,30 @@ export class GimiMindApiClient {
 		mindId: string,
 		body: { mapId?: string; operations: unknown[]; dryRun?: boolean }
 	): Promise<EditMindmapResponse> {
-		const result = await this.request<EditMindmapResponse>({
-			method: 'POST',
-			path: `/open/minds/${encodeURIComponent(mindId)}/operations`,
-			body,
-			auth: true
-		})
-		requireResult(result.dryRun === (body.dryRun ?? false) && Number.isSafeInteger(result.nodeCount) &&
-			result.nodeCount >= 0 && isPlainObject(result.idMapping), '思维导图编辑')
-		return result
+		return await this.invoke('edit_mindmap', { ...body, mindId }, randomUUID()) as EditMindmapResponse
 	}
 
 	async editFlowchart(
 		mindId: string,
 		body: { mapId?: string; operations: unknown[]; autoRelayout?: boolean }
 	): Promise<EditFlowchartResponse> {
-		const result = await this.request<EditFlowchartResponse>({
-			method: 'POST',
-			path: `/open/flowcharts/${encodeURIComponent(mindId)}/operations`,
-			body,
-			auth: true
-		})
-		requireResult(Number.isSafeInteger(result.nodeCount) && result.nodeCount >= 0 && isPlainObject(result.idMapping), '流程图编辑')
-		return result
+		return await this.invoke('edit_flowchart', { ...body, mindId }, randomUUID()) as EditFlowchartResponse
 	}
 
 	async shareDiagram(
 		mindId: string,
 		body: { permission?: number; expiresAt?: string; expiresInDays?: number; password?: string | null }
 	): Promise<ShareDiagramResponse> {
-		const result = await this.request<ShareDiagramResponse>({
-			method: 'POST',
-			path: `/open/minds/${encodeURIComponent(mindId)}/share`,
-			body,
-			auth: true
-		})
-		if (![result.shareUrl, result.embedUrl, result.embedHtml].every(value => typeof value === 'string' && value.trim())) {
-			throw new GimiMindApiError({ status: 502, errorCode: 'INVALID_SHARE_RESPONSE', message: '服务端未返回有效的分享和嵌入链接' })
+		try {
+			const result = await this.invoke('share_diagram', { ...body, mindId }, randomUUID())
+			requireResult([result.shareUrl, result.embedUrl, result.embedHtml].every(nonEmpty), '分享链接')
+			return result as ShareDiagramResponse
+		} catch (error) {
+			if (error instanceof GimiMindApiError && error.errorCode === 'INVALID_API_RESPONSE') {
+				throw new GimiMindApiError({ status: 502, errorCode: 'INVALID_SHARE_RESPONSE', message: '服务端未返回有效的分享和嵌入链接' })
+			}
+			throw error
 		}
-		return result
 	}
 
 	async exportDiagram(
