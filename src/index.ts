@@ -73,17 +73,24 @@ export async function runCli(argv: string[] = process.argv.slice(2)): Promise<nu
 	return 1
 }
 
-function isExecutedDirectly(): boolean {
-	if (!process.argv[1]) {
+function matchesCurrentModule(candidate?: string): boolean {
+	if (!candidate) {
 		return false
 	}
 	try {
 		const currentPath = realpathSync(fileURLToPath(import.meta.url))
-		const invokedPath = realpathSync(process.argv[1])
+		const invokedPath = realpathSync(candidate)
 		return currentPath === invokedPath
 	} catch {
-		return path.resolve(fileURLToPath(import.meta.url)) === path.resolve(process.argv[1])
+		return path.resolve(fileURLToPath(import.meta.url)) === path.resolve(candidate)
 	}
+}
+
+export function isExecutedDirectly(
+	argv: string[] = process.argv,
+	env: NodeJS.ProcessEnv = process.env
+): boolean {
+	return matchesCurrentModule(argv[1]) || matchesCurrentModule(env.pm_exec_path)
 }
 
 if (isExecutedDirectly()) {

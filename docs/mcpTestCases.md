@@ -70,7 +70,7 @@
 
 | 用例 ID | 优先级 | 测试场景 | 前置条件 | 测试步骤 / 输入 | 预期结果 | 测试层级 |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
-| **FLOW-01** | P0 | 标准声明式流程图创建（四方向） | 有效 PAT | `POST /open/flowcharts` 分别以 `direction = TB / LR / BT / RL` 创建 8 节点、9 条边的流程图 | 1. `gloabConfig.flowchartMode === true`、`centerTopicHidden === true`、`skeleton === 'orgChart-defaultSkeleton'`<br>2. 所有节点位于 `rootTopic.children` 且具备有效数值 `pos: { x, y }`、`zIndex`、`customStyle`<br>3. 几何断言：**任意两个节点外包框零重叠**<br>4. 主方向上子节点坐标严格遵循方向顺序（如 `TB` 时目标 `y > 源 y`） | L1 / L2 |
+| **FLOW-01** | P0 | 标准声明式流程图创建（四方向） | 有效 PAT | `POST /open/flowcharts` 分别以 `direction = TB / LR / BT / RL` 创建 8 节点、9 条边的流程图 | 1. `gloabConfig.flowchartMode === true`、`centerTopicHidden === true`、`skeleton === 'flowchart-defaultSkeleton'`<br>2. 所有节点位于 `rootTopic.children` 且具备有效数值 `pos: { x, y }`、`zIndex`、`customStyle`<br>3. 几何断言：**任意两个节点外包框零重叠**<br>4. 主方向上子节点坐标严格遵循方向顺序（如 `TB` 时目标 `y > 源 y`） | L1 / L2 |
 | **FLOW-02** | P0 | 形状白名单校验与默认尺寸计算 | 无 | 使用白名单全部 20+ 形状（`ellipticRect / rect / diamond / subprocess / database / server / cloud / ...`）及一个非法形状 | 白名单形状均正确写入 `customStyle.shape`、`widthMode: 'outer'`、`flowchartMinWidth`、`flowchartMinHeight`；非法形状返回 `400` 并附带白名单 | L1 |
 | **FLOW-03** | P0 | 有环流程（回边）与条件分支排版 | 无 | 创建含循环回边（`审核不通过 -> 修改申请`）与菱形多分支（`是 / 否 / 异常`）的流程图 | 1. 布局算法正常终止（无死循环/栈溢出）<br>2. 所有节点无重叠<br>3. 正向边与回边均生成合法 `relations` 及 `sourceInfo/targetInfo.point.flowchartPort`，菱形分支自动分流到不同端口 | L1 / L2 |
 | **FLOW-04** | P0 | 纵向与横向泳道流程图（Swimlane） | 有效 PAT | 传入含 3 条泳道（用户端/订单服务/支付网关）、10 个跨泳道节点的 `swimlane` 配置，分别测 `vertical` 与 `horizontal` | 1. `sheet.swimlanes[poolId]` 结构与前端 `poolGeometry` 100% 兼容<br>2. 每个节点 `swimlaneId` 正确绑定对应泳道 ID<br>3. 几何断言：**每个节点外包框完全包含在所属泳道矩形区域内，不越界、不遮挡泳道标题栏**<br>4. 跨泳道连线端口方向合理，前端打开可直接拖拽泳道且成员跟随移动 | L1 / L2 / L3 |
