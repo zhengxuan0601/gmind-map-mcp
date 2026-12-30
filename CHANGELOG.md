@@ -5,12 +5,13 @@ All notable changes to `@gimimind/mcp-server` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-30
 
 - Strict nested input contracts, typed tool results and capability discovery. Requires SDK 1.32.3 or later.
 - Versioned previews and idempotent submissions for both diagram types. Missing revisions produce previews only. Legacy clients may discard flowchart dryRun. Upgrade before editing.
 - Shared and multi-sheet discovery, folder management, partial reads and bounded edits of existing large diagrams.
 - Public link inspection, explicit updates, rotation and revocation. Ensure refuses permission changes.
+- Synced 107 flowchart shapes with semantic selection hints and updated default flowchart skeleton (`flowchart-defaultSkeleton`).
 
 ## [0.1.0] - 2026-12-29
 
