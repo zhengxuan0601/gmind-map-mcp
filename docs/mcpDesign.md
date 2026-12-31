@@ -144,7 +144,7 @@ CREATE TABLE `user_api_token` (
   - 辅助与标注：`circle`, `polygonSide6`, `stickyNote`, `annotation`
 
 ### 4.2 服务端自动布局引擎（`ServerFlowchartEngine`）与前端 `mindJson` 映射
-1. **画布底盘**：`skeleton: 'flowchart-defaultSkeleton'`，`theme: 'flowchartDefault-0'`，`gloabConfig: { showComments: false, flowchartMode: true, centerTopicHidden: true, backgroundTexture: 'engineering-grid' }`。
+1. **画布底盘**：`skeleton: 'flowchart-defaultSkeleton'`，未指定主题时使用 `theme: 'code-0'`，`gloabConfig: { showComments: false, flowchartMode: true, centerTopicHidden: true, backgroundTexture: 'engineering-grid' }`。
 2. **尺寸与分层排版**：中英文文本宽度估算 + 形状最小宽高；常规图采用 Sugiyama 分层（去环回边 + 重心法减交叉）；泳道图按 `laneId` 落位并动态撑开 `poolGeometry`（`lane.size` 与 `pool.length`）；分区框计算成员联合外包盒 + padding 写入 `sheet.canvasAreas`。
 3. **节点与连线**：节点作为 `rootTopic.children` 成员携带 `pos: { x, y }`、`zIndex`、`swimlaneId?`、`customStyle`；连线写入源节点 `relations[relationId]`，包含 `sourceInfo/targetInfo`（自动选定最优 `flowchartPort` 端口）及 `style: { lineShape: 'roundedZigzag', lineStyle }`。
 4. **增量编辑指令集（`FlowchartOperation[]`）**：`addNode / updateNode / deleteNode / addEdge / updateEdge / deleteEdge / addLane / renameLane / deleteLane / addGroup / updateGroup / deleteGroup / relayout`，支持 `autoRelayout: true`。

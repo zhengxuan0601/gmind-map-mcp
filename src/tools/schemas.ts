@@ -111,7 +111,7 @@ export const createFlowchartInputShape = {
 		nodeIds: z.array(z.string().regex(/\S/).min(1)).min(1).describe('包含的节点 ID 列表')
 	})).optional().describe('分区框（CanvasArea）列表（可选）'),
 	direction: flowchartDirectionEnum.optional().describe('排版方向：TB（自上而下，默认）、LR（自左向右）、BT、RL'),
-	theme: z.string().regex(/\S/).min(1).optional().describe('主题标识，默认 flowchartDefault-0'),
+	theme: z.string().regex(/\S/).min(1).optional().describe('主题标识，默认 code-0（代码的第一款配色）；未指定主题时可省略'),
 	createPublicShare: z.boolean().optional().describe('是否在创建后立即生成公开分享链接与 Embed 嵌入代码（需要 share:write 权限）')
 }
 
