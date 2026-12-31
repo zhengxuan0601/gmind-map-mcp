@@ -194,3 +194,17 @@ Retention batches and unexpired receipt
 - M 80/80、打包预演 12 文件，S 类型检查及 112/112，F ESLint、176/176、客户端和 SSR 构建通过。主线 releaseCheck、旧版 legacy、百万节点 million、撤权 receiptGreen、400 轮回收恢复 recycleGreen、大补丁 patch、概要 compose 均退出 0。日志在 M `node_modules/v03Independent/`。
 - 10 并发热索引“退款”首屏 p95 245.08 ms，写入可见 p95 323 ms。过期租约由新进程领取，仅创建一份文档。恢复 69 张画布，检查项均为零。关闭新功能后 V0.2 仍可读写。
 - 一次 PDF 预演等待触发 429，退避轮询后两次完整联调通过，偶发慢作业原因待观察。未实测多机存储、断电、长期到期清理、生产迁移或外部客户端。仅本地合成数据，无发布、提交、推送或后续版本工作。
+
+## 2026-12-31 · V0.3 本地提交与 dev 合并复验
+
+本次保留 [V0.3 独立审查](mcpV03Review.md)和[原始证据摘录](evidence/v03Review.json)。本地隔离 G3 复验通过，无新增验收阻塞项。此次仅准备本地提交，未推送或部署。
+
+| 仓库 | 提交与整合 | 复验结果 |
+| --- | --- | --- |
+| M main | b68d0b7 保留 V0.3 代码与报告，后续同步隔离脚本和 [V0.2](../../deploy/v02.md)、[V0.3](../../deploy/v03.md) 配置说明 | npm run check 80/80，npm pack --dry-run 12 文件 |
+| S dev | 58cb8a6 与 f816541 合并为 ae113f6。解决 open-contract.ts、open-v2.controller.ts、open-workspace.service.ts 冲突，统一使用 ConfigService | TypeScript 无错误，Jest 11 组 117/117。解析 example.yml 核对 17 个布尔开关全部为 false，4 个文件配置为空 |
+| F dev | 286d784 与 19d04db 合并为 2e4f441。在 src/pages/mcp/index.vue 保留远端布局、复制组件和 V0.3 文件入口及能力说明，保留远端缩略图修改 | Vue ESLint、176/176、客户端及 SSR 构建通过，浏览器定位及登录上传通过 |
+
+- S 仅接受 mcp.features 下的布尔值 true。largeEdit 仍需 02B 和读写权限。V0.3 的索引、任务、历史、作业、转换及 mcp.files 私有路径使用同一配置来源。隔离脚本按测试场景注入配置，未修改实际环境 YAML。
+- 首轮 joint.log 在 tests/v03Lab.mjs 的任务更新处返回 FEATURE_UNAVAILABLE。OpenV2Controller.write 调用 parseInput 时漏传配置。修复后新增控制器开关正反例，保留原联调断言。jointFixed.log 退出 0，覆盖 stdio、HTTP、浏览器、03-01 至 03-06 及 G3。核验同字段冲突、Yjs 恢复、合并重试、损坏和扫描输入、多画布、下载前撤权、重启单次提交和关闭新功能后的旧文档写入。重建 69 张画布，dirty 和 retrying 均为 0。
+- legacy.log 与 patchMerge.log 退出 0，分别覆盖旧客户端和旧服务兼容、1,283,400 字节补丁的精确撤销和到期。三仓日志保存在 M 的 node_modules/v03Merge/，本次临时数据库已清理。未重复百万节点压测，性能引用上次审查。未验证生产配置、多机存储、外部客户端及远端推送。

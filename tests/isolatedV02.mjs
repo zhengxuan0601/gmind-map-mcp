@@ -37,12 +37,9 @@ async function instance(init, source = server) {
 			LAB_CAPACITY: capacity ? '1' : '0',
 			LAB_MODE: mode === '--v03' ? '' : mode || '',
 			...(mode === '--v03' ? {
-				LAB_V03: '1', MCP_03A: '1', MCP_03B: '1', MCP_03C: '1', MCP_03D: '1', MCP_03E: '1',
-				MCP_INDEX_WORKER: '1', MCP_INDEX_READ: '1', MCP_INDEX_READY: '1', MCP_STORE: join(lab, 'private'),
-				MCP_JOB_WORKER: '1', MCP_CHROME: chrome, MCP_XMIND: '1', MCP_PDF: '1'
+				LAB_V03: '1', LAB_STORE: join(lab, 'private')
 			} : {}),
-			LAB_MYSQL: String(port), LAB_REDIS: String(port + 1), LAB_WEB: web, LAB_CHROME: chrome, LAB_SECRET: secret, MIND_FRONT_URL: 'http://127.0.0.1',
-			MCP_02B: '1', MCP_02C: '1', MCP_02D: '1', MCP_LARGE_EDIT: '1' }
+			LAB_MYSQL: String(port), LAB_REDIS: String(port + 1), LAB_WEB: web, LAB_CHROME: chrome, LAB_SECRET: secret, MIND_FRONT_URL: 'http://127.0.0.1' }
 	})
 	processes.push(child)
 	const done = once(child, 'exit').then(() => { throw Error('Nest host exited') })
