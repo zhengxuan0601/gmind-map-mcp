@@ -4,12 +4,13 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
+import { group, ms } from './v02Metrics.mjs'
 
 const tables = ['mind_yjs_snapshot', 'mind_yjs_update_log', 'open_map_generation']
 const binary = 'utf8mb4_0900_bin'
 const maxBytes = 5 * 1024 * 1024
 const bytes = value => Buffer.byteLength(JSON.stringify(value))
-const ms = start => Number((performance.now() - start).toFixed(1))
+export { sheet, seed, path, rename, edit, maxBytes }
 const statements = (server, suffix) => readFileSync(join(server, 'migrations', '20261230_open_v02_' + suffix + '.sql'), 'utf8')
 	.split(';').filter(sql => sql.trim())
 
@@ -77,6 +78,14 @@ async function rehearse({ a, b, api, query, connectDb, server }) {
 	assert.deepEqual(before.map(row => row.count), [1025, 8200, 1025])
 	const old = await collations()
 	assert.ok(old.every(name => name !== binary))
+	const [preflight] = statements(server, 'map_id_conflicts')
+	assert.deepEqual(await query(preflight), [])
+	await seed(query, 'historic', 'owner', sheet(3))
+	await seed(query, 'trailing', 'owner', sheet(3), sheet(3, 2, 0, 'bench '))
+	await query('INSERT INTO mind_history(id,user_id,mind_id,mind_json,create_time,update_time) VALUES (?,?,?,?,NOW(),NOW())',
+		['oldCase', 'owner', 'historic', JSON.stringify([sheet(3, 2, 0, 'BÉNCH')])])
+	assert.deepEqual((await query(preflight)).map(row => row.mind_id), ['historic', 'trailing'])
+	console.log('migration preflight identified history-only and trailing-space collisions, no false positives on copies')
 	assert.equal((await query("SELECT COUNT(*) n FROM mind_yjs_snapshot WHERE mind_id='origin' AND map_id='BENCH'"))[0].n, 1)
 	const volume = (await query('SELECT SUM(OCTET_LENGTH(snapshot)+OCTET_LENGTH(state_vector)) + (SELECT SUM(OCTET_LENGTH(encoded_update)) FROM mind_yjs_update_log) AS bytes FROM mind_yjs_snapshot'))[0]
 	console.log('migration input', JSON.stringify({ old, volume, before }))
@@ -156,7 +165,7 @@ function samples(name, concurrency) {
 			assert.equal(timings.length, expected)
 			timings.sort((a, b) => a - b)
 			const p = fraction => timings[Math.ceil(timings.length * fraction) - 1]
-			console.log('pressure', JSON.stringify({ name, concurrency, n: expected, p50: p(.5), p95: p(.95), max: p(1), maxPayload, elapsedMs: Number((finished - started).toFixed(1)) }))
+			console.log('pressure', JSON.stringify({ name, concurrency, n: expected, p50: p(.5), p95: p(.95), p99: p(.99), max: p(1), maxPayload, elapsedMs: Number((finished - started).toFixed(1)) }))
 		}
 	}
 }
@@ -192,9 +201,9 @@ async function readLoad({ a, b, api, query, oldServer }) {
 			assert.ok(baseline.nextCursor && baseline.hasMore)
 		}
 		const stats = samples(name, 4)
-		await Promise.all(Array.from({ length: 4 }, async (_, i) => {
+		await group({ query, api, servers: hosts }, name, 4, time => Promise.all(Array.from({ length: 4 }, async (_, i) => {
 			for (let j = 0; j < 12; j++) {
-				const data = await stats.time(() => get(hosts[i % hosts.length]))
+				const data = await stats.time(() => time('read', () => get(hosts[i % hosts.length])))
 				if (full) assert.deepEqual(data.root, baseline.root)
 				else {
 					assert.equal(data.revision, baseline.revision)
@@ -202,7 +211,7 @@ async function readLoad({ a, b, api, query, oldServer }) {
 					assert.ok(bytes(data) <= 128 * 1024)
 				}
 			}
-		}))
+		})))
 		stats.report(48)
 		return baseline
 	}
@@ -315,6 +324,27 @@ async function compact({ a, b, api, query }) {
 	console.log('compact sequence 100 + 101 cross-instance read verified')
 }
 
+async function verifyStoredPatch({ a, b, api, query }) {
+	const id = 'persisted', token = a.tokens.owner
+	const untouched = sheet(3, 2, 0, 'BENCH')
+	const target = sheet(1000, 12, maxBytes - 4096)
+	await seed(query, id, 'owner', untouched, target)
+	let revision = (await api(a, token, path(id) + '&limit=2')).revision
+	for (const [i, prefix] of ['first', "中文'\\$1?😀", 'X'].entries()) {
+		const result = await edit(api, a, token, id, 'store' + i, [rename(1, prefix)], { expectedRevision: revision })
+		const [row] = await query('SELECT mind_json, list_json_length FROM mind WHERE id=?', [id])
+		target.rootTopic.children[0].text = prefix + '1'
+		target.collaborationVersion = i + 1
+		assert.deepEqual(row.mind_json, [untouched, target])
+		assert.equal(+row.list_json_length, JSON.stringify(row.mind_json).length)
+		const remote = await api(b, token, path(id) + '&limit=2')
+		assert.equal(remote.nodes[1].text, prefix + '1')
+		assert.equal(remote.revision, result.revision)
+		revision = result.revision
+	}
+	console.log('verified exact stored second sheet, Unicode, escapes, length, peer and version')
+}
+
 export async function runCapacity(lab) {
 	assert.match((await lab.query('SELECT DATABASE() AS db'))[0].db, /^v02_[a-f0-9]{16}$/)
 	await rehearse(lab)
@@ -324,10 +354,10 @@ export async function runCapacity(lab) {
 	await memory('after reads')
 	await boundaries(lab)
 	try {
-		await parallelWrites(lab, 0, 16)
-		await parallelWrites(lab, maxBytes, 8)
+		await group(lab, 'stream', 4, () => parallelWrites(lab, 0, 16))
+		await group(lab, 'limit', 4, () => parallelWrites(lab, maxBytes, 8))
 		await memory('after parallel writes')
-		await compact(lab)
+		await group(lab, 'steady', 1, () => compact(lab))
 	} catch (error) {
 		const [{ Status }] = await lab.query('SHOW ENGINE INNODB STATUS')
 		const deadlock = Status.split('LATEST DETECTED DEADLOCK')[1]?.split('TRANSACTIONS')[0]
@@ -340,5 +370,6 @@ export async function runCapacity(lab) {
 	assert.equal(Number(locks.deadlocks), 0)
 	await delay(15000)
 	await memory('idle 15s')
+	await verifyStoredPatch(lab)
 	console.log('final InnoDB deadlocks', locks.deadlocks)
 }

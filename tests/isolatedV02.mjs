@@ -11,8 +11,9 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { startHttpServer } from '../dist/server/http.js'
 
-const capacity = process.argv.includes('--capacity')
-const [lab, server, web, mysqlBin, redisBin, chrome, legacyServer, legacyMcp] = process.argv.slice(2).filter(arg => arg !== '--capacity')
+const mode = process.argv.slice(2).find(arg => ['--capacity', '--matrix', '--soak', '--recovery'].includes(arg))
+const capacity = mode === '--capacity'
+const [lab, server, web, mysqlBin, redisBin, chrome, legacyServer, legacyMcp] = process.argv.slice(2).filter(arg => arg !== mode)
 if (!lab || !server || !web || !mysqlBin || !redisBin) throw Error('Supply isolated lab, S and F client paths and database binaries')
 const requireS = createRequire(join(server, 'package.json'))
 const mysql = requireS('mysql2/promise')
@@ -34,13 +35,14 @@ async function instance(init, source = server) {
 		cwd: lab, windowsHide: true, stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
 		env: { ...process.env, TS_NODE_PROJECT: join(source, 'tsconfig.json'), LAB_LEGACY: source === server ? '0' : '1', LAB_INIT: init ? '1' : '0', LAB_DB: database,
 			LAB_CAPACITY: capacity ? '1' : '0',
+			LAB_MODE: mode || '',
 			LAB_MYSQL: String(port), LAB_REDIS: String(port + 1), LAB_WEB: web, LAB_CHROME: chrome, LAB_SECRET: secret, MIND_FRONT_URL: 'http://127.0.0.1',
 			MCP_02B: '1', MCP_02C: '1', MCP_02D: '1', MCP_LARGE_EDIT: '1' }
 	})
 	processes.push(child)
 	const done = once(child, 'exit').then(() => { throw Error('Nest host exited') })
 	const [info] = await Promise.race([once(child, 'message'), done])
-	return { ...info, async command(name) { child.send(name); return (await Promise.race([once(child, 'message', { signal: AbortSignal.timeout(15000) }), done]))[0] } }
+	return { ...info, child, async command(name) { child.send(name); return (await Promise.race([once(child, 'message', { signal: AbortSignal.timeout(15000) }), done]))[0] } }
 }
 async function connect(transport) {
 	const client = new Client({ name: 'v02-test', version: '1' })
@@ -60,12 +62,12 @@ async function connect(transport) {
 }
 async function run() {
 	mkdirSync(lab, { recursive: true })
-	if (!existsSync(directory)) {
-		const init = start(mysqlBin, ['--no-defaults', '--initialize-insecure', '--datadir=' + directory])
-		assert.equal((await once(init, 'exit'))[0], 0)
-	}
+	if (existsSync(directory)) throw Error('Use a fresh lab directory')
+	const init = start(mysqlBin, ['--no-defaults', '--initialize-insecure', '--datadir=' + directory])
+	assert.equal((await once(init, 'exit'))[0], 0)
+	const startCache = () => start(redisBin, ['--bind', host, '--port', String(port + 1), '--requirepass', secret, '--save', '', '--appendonly', 'no'])
+	const cache = startCache()
 	const sqlServer = start(mysqlBin, ['--no-defaults', '--console', '--datadir=' + directory, '--bind-address=' + host, '--mysqlx=0', '--port=' + port])
-	const cache = start(redisBin, ['--bind', host, '--port', String(port + 1), '--requirepass', secret, '--save', '', '--appendonly', 'no'])
 	for (let i = 0; i < 60; i++) {
 		await delay(250)
 		if (sqlServer.exitCode !== null || cache.exitCode !== null) throw Error('Local database failed to start')
@@ -85,9 +87,15 @@ async function run() {
 			method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
 			body: body && JSON.stringify(body)
 		})
-		const json = await response.json()
-		if (!(expected === 200 && response.ok) && response.status !== expected) throw Error(path + ' ' + response.status + ' ' + json.errorCode + ' ' + json.message)
+		const raw = await response.text()
+		const json = JSON.parse(raw)
+		api.observe?.(response.status, json.errorCode, Buffer.byteLength(raw))
+		if (![expected].flat().some(code => (code === 200 && response.ok) || response.status === code)) throw Error(path + ' ' + response.status + ' ' + json.errorCode + ' ' + json.message)
 		return response.ok ? json.data : json
+	}
+	if (mode && !capacity) {
+		const { exercise } = await import('./v02Stress.mjs')
+		return exercise(mode, { a, b, api, query, instance, cache, startCache, web, requireS })
 	}
 	if (capacity) {
 		assert.ok(legacyServer, 'Provide the isolated old server source for comparison')
@@ -398,6 +406,31 @@ async function run() {
 	assert.equal(receipt.mapId, 'refund')
 	assert.equal((await query("SELECT COUNT(*) AS n FROM open_change WHERE change_id=?", [receipt.changeId]))[0].n, 1)
 	assert.deepEqual(await b.command('resync:' + receipt.changeId), target)
+	// Reconnect through the other instance as an authorized editor. The
+	// committed delta must be present even though the Redis relay failed.
+	const reconnect = io(new URL(a.base).origin + '/mind-collaboration', {
+		transports: ['websocket'], auth: { token: a.jwt }, forceNew: true, reconnection: false
+	})
+	const Y = requireS('yjs')
+	const replica = new Y.Doc()
+	try {
+		const waitFor = event => once(reconnect, event, { signal: AbortSignal.timeout(4000) })
+		await waitFor('mind:ready')
+		const joined = waitFor('mind:joined')
+		reconnect.emit('mind:join', doc)
+		await joined
+		const sync = waitFor('mind:yjs:sync-step2')
+		reconnect.emit('mind:yjs:join', target)
+		const [payload] = await sync
+		assert.equal(payload.mapId, target.mapId)
+		Y.applyUpdate(replica, Buffer.from(payload.update, 'base64'))
+		const topics = replica.getMap('sheet').get('topics')
+		assert.equal([...topics.values()].filter(row => row.get('text') === '已提交').length, 1)
+		console.log('02-04 relay loss: authorized socket rejoined on peer, exactly one committed node')
+	} finally {
+		reconnect.close()
+		replica.destroy()
+	}
 	console.log('02-04 async relay failure recorded against committed change')
 	assert.equal((await stdio('edit_flowchart', outage)).changeId, receipt.changeId)
 	assert.equal((await stdio('get_diagram', target)).nodes.filter(node => node.text === '已提交').length, 1)
