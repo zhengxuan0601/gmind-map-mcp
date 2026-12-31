@@ -146,3 +146,51 @@ Retention batches and unexpired receipt
 | 容量 | 同机最终矩阵各 2,384 次成功。5 MiB 百次改名并发 4，提交 P95 700.3→509.3 ms，redo 171.5→69.1 MiB。两轮各 36 分钟混合请求 7,776/7,776。最终第 35 分钟每实例缓存 29→16，停载 120 秒 RSS 494/385 MiB。 |
 
 **下一步仍在 V0.2**。完成目标环境备份、碰撞对账、回退和负载验证后，可按普通功能内部灰度流程验证。高并发 redo、缓冲池等待、整图尾延迟和广播无自动补偿仍需跟踪。大图保持关闭。未操作生产、部署、发布、提交或推送。
+
+## V0.3 实施与隔离验收
+
+起始三仓工作树干净。V0.2 协作队列、世代与日志校验、请求表、权限复核可复用。摘要最多 50 项，03C 必须独立保存可逆数据。03A 使用 MySQL 事务触发器覆盖旧客户端与直接日志写入。
+
+基线为 M `fdeab60`、S `7205f56`、F `164200b`。本节记录 2026-12-31 的本地隔离结果。M 统一改动在 `src/client/apiClient.ts`、`src/tools/{schemas,contracts,registerTools,results}.ts`，S 统一入口在 `src/module/open/{dto/tool-inputs,open-contract,open-v2.controller,open.module}.ts`。下表的命令代号见后文。
+
+| 编号 | 状态与命令 | 主要变更文件 | 实际验收、风险与下一步 |
+| --- | --- | --- | --- |
+| 03A | 03-01 隔离通过，M/S/F、L、P | S `open-index.service.ts`、`open-search.service.ts`、`yjs-collaboration.service.ts`、`open-workspace.service.ts`、四份 `20261231_open_v03*.sql`，F `mind-map/index.vue` | 全半角英文、中文、仅备注、9 个同名节点跨实例翻页，通过共享权限查询从 1 条变 0 条、无权用户空列表、撤销令牌 401、回收与恢复。停用索引可按画布查实时态。百万节点和写入延时见 P。上线前须按实际词分布、长备注与存储预算复测。 |
+| 03B | 03-02 隔离通过，M/S/F、L | S `task-state.ts`、`task.ts`、`ai-editor-contract.ts`、`server-mind-op.engine.ts`、`open-content.ts`，F `nodeTask.js`、`taskControl.js`、`aiEditorContract.ts`、`aiNodeProperties.ts`、`NodeTaskDialog.vue`、`TaskManagementDialog.vue` | 六状态、九档优先级、上海与 UTC 日历边界、父子约束、取消单列与空分母。九项样本非取消 8，完成率 1/8，左闭右开查询恰好一项，统计与明细一致。无账户时区偏好，缺省 UTC，新日期查询须传时区。 |
+| 03C | 03-03 隔离通过，M/S/F、L | S `open-edit.service.ts`、`open-history.service.ts`、`open-patch.ts`、`private-store.ts`，F `mind.api.ts`、`HistoryVersionModal.vue` | 撤销重命名保留另一用户新备注，同字段冲突返回 UNDO_CONFLICT，任务撤销追加历史。11 次快照后仅保留 10 份，AI 补丁仍可用。比较快照并恢复三画布副本。真实 30 天清理和大于 1 MiB 的补丁跨机存储未验，需在目标私有存储复核。 |
+| 03D | 03-04 隔离通过，M/S、L | S `compose.ts`、`open-history.service.ts`、`open-request.service.ts` | Jest 检查跨图同 ID 链接、范围缺失和重排。实测任务根拆分、重放、源版本过期、回执插入故障，目标不存在，同键重试成功，源版本未变。限本人导图，外部引用需补齐或明确 omit。 |
+| 03E | 03-05 隔离通过，M/S/F、L | S `main.ts`、`open-files.controller.ts`、`open-files.service.ts`、`file-conversion.ts`、`puppeteer.util.ts`、`share-log.util.ts`，F `mcp/{index,FileTransfer}.vue`、`export/{index,xmindWorkbook}.js`、`preview-mind-map/{index.vue,conversion.js}` | 本机 Chrome 无头渲染和账号页上传，JWT 分段取前 128 字节一致，跨令牌下载 404。中文 PDF 可读回，图片型 PDF 返回 OCR_REQUIRED。双画布 XMind 读回图片与备注，损坏文件拒绝，取消成功。只测合成文件，未在第三方桌面应用核验。部署前检查本机 PDF.js、字体、浏览器和共享存储。 |
+| 03F | 03-06 隔离通过，M/S/F、L、P、C | M `tests/{isolatedV02,v03Lab,v03Capacity}.mjs`、`v03.test.ts`、`mcpServer.test.ts`、`.github/workflows/ci.yml`、版本清单、双语 README、CHANGELOG、技能和部署说明，S `test/open/{v02Lab.ts,v03.spec.ts}`，F `tests/mcpV03.test.mjs` | 重领过期租约仅提交一次，清空派生索引后分批恢复，下载前撤权和文件过期均拒绝，关闭新功能后 V0.2 继续读写。新进程接管采用人为设置过期租约，未做宿主掉电测试。 |
+
+### 首轮实施自查（阶段记录，以后文终验为准）
+
+- 03A、03B。S `open-index.service.ts`、`open-search.service.ts`、`task.ts`、`open-contract.ts`、`server-mind-op.engine.ts`、`20261231_open_v03.sql`，M `schemas.ts`、`apiClient.ts`、`contracts.ts` 与工具注册，F 任务面板、编辑器定位。S tsc 与 Jest 102/102，M check 76/76。修正首批 UTC 领取和更新列歧义，双实例通过共享检索、无权过滤、统计及任务更新。百万样本、重建和日期矩阵待验。
+- 03C、03D。S `open-history.service.ts`、`open-edit.service.ts`、`open-patch.ts`、`compose.ts` 与请求回执。M `node tests/isolatedV02.mjs --v03` 运行记录在 `node_modules/lab03/d.log`。已核实 Stdio 发起任务更新，HTTP 回读及撤销，追加历史，拆分任务根并重放。待补冲突及事务中途失败。
+- 03E。S `open-files.*`、`private-store.ts`、`file-conversion.ts`，F `FileTransfer.vue`、`xmindWorkbook.js`、`conversion.js` 与预览页。相同命令的 e.log 实测导出 XMind 2218 字节、中文 PDF 62177 字节，授权分块上传并提交新图，读回阻塞任务及 PDF 中文。待补取消、扫描件和下载撤权。F SSR 通过，ESLint 发现 no-void，已修正待全量复跑。
+
+### 三仓终验与复跑
+
+按 [公共约定第 5 节](mcpContracts.md#5-每版完成条件) 在各自仓库执行。Node 22.12.0，npm 10.9.0，MySQL 8.0.41，utf8mb4_0900_ai_ci，Redis 3.0.504，Chrome 159.0.8154.113，PDF.js 5.6.205。全量回归无失败，无需豁免基线。旧 SDK 依赖保持原锁定版本。M `tests/fixtures/v03.json`、S `test/open/v03.json`、F `tests/mcpV03.json` 三份文件 SHA-256 一致，CI 上传夹具流程只做本地配置检查，未运行远端工作流。
+
+- M 执行 `npm run check`，7 个文件 79/79 通过，构建成功。`npm pack --dry-run` 通过，0.3.0 共 12 个文件。日志在 M `node_modules/lab03/{mfinal,pack}.log`。
+- S 执行 `node node_modules/typescript/bin/tsc --noEmit --incremental false` 和 `node node_modules/jest/bin/jest.js --runInBand`，类型检查通过，11 套 108/108 通过。日志在 S `node_modules/{v03ts,v03j}.log`。
+- F 执行 `node .\node_modules\eslint\bin\eslint.js src --ext .vue`、`node --test --test-concurrency=1 (Get-ChildItem tests/*.test.mjs).FullName`、`npm run build:ssr`。ESLint、175/175、客户端和 SSR 构建均通过。日志在 F `node_modules/{v03lint,v03tests,v03ssr}.log`。已去掉构建产生的无关自动导入差异。
+- L 和 P 变量按[部署文档](../../deploy/v03.md#隔离复跑)设置。每次新建独立数据库目录，双 Nest 实例、回环 HTTP MCP 和 Stdio、账号 JWT、浏览器使用同一份混合文档。角色包括所有者、编辑者、只读、无权和被撤销令牌。测试遵守真实限流，跨窗口等待 61 秒。
+- P 设 `LAB_MILLION=1` 执行 `node tests/isolatedV02.mjs --v03 "$lab/million3" @paths` 后清除该变量。合成 1000 份导图各 1000 节点，真实写入到双 worker 建完索引 37171 ms。10 并发经 S 鉴权 HTTP 首屏每次 20 条，“退款”80 次 p95 283.73 ms，响应长度 p95 7973 字符，“项目”30 次 p95 66.90 ms。20 次编辑从发起到队列 revision 一致，25 ms 轮询，p95 224 ms、最大 225 ms。均低于 1000 ms 和 10000 ms 目标。仅反映本机热索引、特定合成数据，未计外网或 MCP 宿主延时。原始记录 `million3.log`。
+- L 执行 `node tests/isolatedV02.mjs --v03 "$lab/l" @paths`，退出 0。V0.2 两份迁移分别 27 和 44 ms，V0.3 增量 68 ms，含首项校验合计 141 ms。清空三张派生表，50 份一批，中断后从检查点续跑，新进程领取过期作业，第 2 次领取只创建 1 份文档。回填及恢复 3981 ms，共 69 张画布，缺失、陈旧、待处理、重试、重复撤销均为 0。单画布重建通过。关闭 03C 并启用 HISTORY_READ 时历史可查且不可撤销，随后关闭所有新版功能，V0.2 混合文档仍能读改回读。日志 `l.log` 和截图 `l/task.png`。
+- C 执行 `node tests/isolatedV02.mjs "$lab/legacy2" @paths "D:/projects/gmind-map-server/node_modules/v02ReviewLegacy"`，旧 M 使用本机 `node_modules/v02Baseline`。退出 0。旧 S 仅收到两次能力 GET，零写入。旧 M 0.1.0 八工具实际调用，新旧客户端核对三资源三提示词。编辑器协作冲突、重新读取后提交、双实例中继故障、回执失败回滚、旧写路径与 PNG 通过。日志 `legacy2.log`。
+
+### G3 结论与边界
+
+**本地隔离通过。** Stdio 按上海时区 [2027-03-15, 2027-03-22) 搜索“退款”阻塞任务，从 70% 更新到 81%，优先级改为 9，HTTP 回读，预演后撤销回 70%，检查追加历史。导出 XMind 2242 字节、PDF 69074 字节，下载后重新上传，读取转换预览及损失再创建新文档。XMind 读回阻塞、70%、优先级 2、截止日和撤销记录。PDF 生成带页号的中文文本草稿。损失包括专用扩展、隐藏分支和 PDF 布局。完整运行的脱敏摘录和原日志摘要见[验收证据](evidence/v03Acceptance.json)。原始日志位于 M 的 `node_modules/lab03`，不随包分发。已核对 17 次隔离运行的 MySQL 停机记录并清理对应临时数据库，保留日志、样本和截图。复跑时使用新目录。
+
+联调修正了 UTC 租约领取、更新列歧义、日期占位符、回填排序规则与回退期历史读取。日志中的 401、404、409、主动注入回执故障及测试环境关闭普通封面生成产生的 disabled-in-test 均为预期场景。文件转换使用独立真实 Chrome。文件过期通过推进测试数据过期时间验证，未连续等待 24 小时。未验证普通封面后台生成、生产规模迁移锁时长、多机共享存储、真实第三方客户端或外部服务。部署前按[升级与回退](../../deploy/v03.md)在目标环境复核。无本版隔离验收阻塞，未部署、发布、提交、推送或开始下一版。
+
+## 2026-12-31 V0.3 独立审查与修复
+
+**G3 在本机隔离范围内满足，当前无验收阻塞项。** 03A–03F 和 03-01–03-06 的独立核对、修复前反例与复测详见[审查记录](mcpV03Review.md)和[日志摘录](evidence/v03Review.json)。前文为首次实施时的阶段结论。
+
+- 修复撤权后取消作业回执仍可读、回收恢复与索引清理死锁、任务历史追加及 Yjs 空集合导致的撤销误冲突、富概要引用残留、含空格标签误拒和重复工作表未前置校验。补齐 XMind 批注及画布名往返。未放宽权限、限流或验收断言。
+- M 80/80、打包预演 12 文件，S 类型检查及 112/112，F ESLint、176/176、客户端和 SSR 构建通过。主线 releaseCheck、旧版 legacy、百万节点 million、撤权 receiptGreen、400 轮回收恢复 recycleGreen、大补丁 patch、概要 compose 均退出 0。日志在 M `node_modules/v03Independent/`。
+- 10 并发热索引“退款”首屏 p95 245.08 ms，写入可见 p95 323 ms。过期租约由新进程领取，仅创建一份文档。恢复 69 张画布，检查项均为零。关闭新功能后 V0.2 仍可读写。
+- 一次 PDF 预演等待触发 429，退避轮询后两次完整联调通过，偶发慢作业原因待观察。未实测多机存储、断电、长期到期清理、生产迁移或外部客户端。仅本地合成数据，无发布、提交、推送或后续版本工作。

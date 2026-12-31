@@ -1,0 +1,105 @@
+{
+  "request": {
+    "q": "退款",
+    "task": {
+      "statuses": [
+        "blocked"
+      ],
+      "dueFrom": "2027-03-15",
+      "dueBefore": "2027-03-22"
+    },
+    "timeZone": "Asia/Shanghai"
+  },
+  "invalidRequest": {
+    "q": "退款",
+    "task": {
+      "statuses": [
+        "wrong"
+      ]
+    }
+  },
+  "response": {
+    "items": [],
+    "complete": true,
+    "indexLagMs": 0,
+    "asOf": "2027-03-15T00:00:00Z",
+    "timeZone": "Asia/Shanghai",
+    "nextCursor": null
+  },
+  "invalidResponse": {
+    "items": [],
+    "complete": 1
+  },
+  "error": {
+    "errorCode": "TASK_STATE_CONFLICT",
+    "fieldPath": "operations.0.properties"
+  },
+  "invalidError": {
+    "errorCode": 0
+  },
+  "tasks": [
+    {
+      "isTask": true,
+      "taskPriority": 1,
+      "taskStatus": "pending",
+      "taskProgress": 0,
+      "taskValue": false
+    },
+    {
+      "isTask": true,
+      "taskPriority": 2,
+      "taskStatus": "active",
+      "taskProgress": 50,
+      "taskValue": false
+    },
+    {
+      "isTask": true,
+      "taskPriority": 3,
+      "taskStatus": "blocked",
+      "taskProgress": 50,
+      "taskValue": false
+    },
+    {
+      "isTask": true,
+      "taskPriority": 4,
+      "taskStatus": "review",
+      "taskProgress": 50,
+      "taskValue": false
+    },
+    {
+      "isTask": true,
+      "taskPriority": 5,
+      "taskStatus": "completed",
+      "taskProgress": 100,
+      "taskValue": true
+    },
+    {
+      "isTask": true,
+      "taskPriority": 6,
+      "taskStatus": "cancelled",
+      "taskProgress": 50,
+      "taskValue": false
+    },
+    {
+      "isTask": true,
+      "taskPriority": 7,
+      "taskStatus": "pending",
+      "taskProgress": 0,
+      "taskValue": false
+    },
+    {
+      "isTask": true,
+      "taskPriority": 8,
+      "taskStatus": "active",
+      "taskProgress": 50,
+      "taskValue": false
+    },
+    {
+      "isTask": true,
+      "taskPriority": 9,
+      "taskStatus": "blocked",
+      "taskProgress": 50,
+      "taskValue": false
+    }
+  ]
+}

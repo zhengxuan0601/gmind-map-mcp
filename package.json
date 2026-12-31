@@ -1,6 +1,6 @@
 {
   "name": "@gimimind/mcp-server",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "mcpName": "io.github.zhengxuan0601/gimimind",
   "description": "Official GimiMind MCP Server (Remote Streamable HTTP + OAuth 2.1 & Local Stdio CLI) for creating, editing, sharing, and exporting mind maps and cross-department swimlane flowcharts.",
   "author": "GimiMind",
@@ -34,6 +34,7 @@
     "!dist/**/*.map",
     "skill",
     "deploy/v02.md",
+    "deploy/v03.md",
     "README.md",
     "README.zh-CN.md",
     "LICENSE",

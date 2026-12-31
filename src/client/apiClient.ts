@@ -403,7 +403,7 @@ export class GimiMindApiClient {
 			bodyPayload = JSON.stringify(options.body)
 		}
 
-		logger.debug(`HTTP ${options.method} ${options.path.replace(/(\/(?:minds|flowcharts|requests))\/[^/]+/, '$1/:id')}`)
+		logger.debug(`HTTP ${options.method} ${options.path.replace(/(\/(?:minds|flowcharts|files|jobs|requests))\/[^/]+/, '$1/:id')}`)
 		const { response, rawText } = await this.executeFetch(
 			url,
 			{
@@ -549,9 +549,10 @@ export class GimiMindApiClient {
 		const get = async (key: Tool, path: string, query?: Record<string, any>) => validate(key, await this.request({ method: 'GET', path: '/open/' + path, query }))
 		const { mindId, ...body } = args
 		const target = 'minds/' + encodeURIComponent(mindId)
-		if (tool === 'export_diagram') return this.exportDiagram(mindId, { mapId: args.mapId, format: args.format })
+		const binary = tool === 'export_diagram' && ['pdf', 'xmind'].includes(args.format)
+		if (tool === 'export_diagram' && !binary) return this.exportDiagram(mindId, { mapId: args.mapId, format: args.format })
 
-		const partial = ['rootId', 'fields', 'cursor', 'limit', 'nodeIds', 'hops', 'direction'].some(key => key in args) || args.maxDepth > 12
+		const partial = ['rootId', 'includeTasks', 'includeRelations', 'historyOffset', 'fields', 'cursor', 'limit', 'nodeIds', 'hops', 'direction'].some(key => key in args) || args.maxDepth > 12
 		if (tool === 'get_diagram' && !partial) return this.getDiagramOutline(mindId, body)
 		if (tool === 'list_diagrams' && !('scope' in args || 'matchAnyMap' in args)) return validate(tool, await this.listDiagrams(args))
 
@@ -566,7 +567,33 @@ export class GimiMindApiClient {
 			requireResult(receipt.requestId === requestId, '请求查询')
 			return receipt
 		}
-		const feature = tool.includes('share') ? '02D' : /^(create|edit)_/.test(tool) ? '02B' : '02C'
+		const paths: Partial<Record<Tool, [string, string]>> = {
+			search_nodes: ['03A', 'search/nodes'], query_tasks: ['03B', 'search/tasks'],
+			list_history: ['historyRead', target + '/history'], compare_history: ['historyRead', target + '/history/compare'],
+			restore_history: ['03C', target + '/history/restore'], compose_mindmaps: ['03D', 'minds/compose'],
+			prepare_file: ['03E', 'files'], import_diagram: ['03E', 'imports'], export_diagram: ['03E', target + '/export'],
+			get_job: ['jobs', 'jobs/' + encodeURIComponent(args.jobId)], cancel_job: ['jobs', 'jobs/' + encodeURIComponent(args.jobId) + '/cancel']
+		}
+		const route = paths[tool]
+		if (route) {
+			const enabled = caps.features[route[0]] ?? (route[0] === 'historyRead' && caps.features['03C'])
+			if (!enabled || (args.format && !caps.features[args.format])) throw unavailable()
+			if (tool === 'list_history') return get(tool, route[1], body)
+			if (tool === 'get_job') {
+				const result = await get(tool, route[1])
+				requireResult(result.jobId === args.jobId, '作业')
+				return result
+			}
+			if (['search_nodes', 'query_tasks', 'compare_history'].includes(tool)) {
+				const data = validate(tool, await this.request({ method: 'POST', path: '/open/' + route[1], body }))
+				if (args.mode === 'stats') requireResult(Number.isInteger(data.stats?.denominator), '任务统计')
+				return data
+			}
+		}
+		if (['create_mindmap', 'edit_mindmap', 'get_diagram'].includes(tool) &&
+			(args.includeTasks || args.timeZone || args.tree && /"taskDueAt"\s*:/.test(JSON.stringify(args.tree)) ||
+				args.fields?.some((field: string) => ['taskPriority', 'taskStartAt'].includes(field)) || /"(taskStartAt|taskPriority|taskProgress|taskStatus)"\s*:/.test(JSON.stringify(body))) && !caps.features['03B']) throw unavailable()
+		const feature = route ? route[0] : tool.includes('share') ? '02D' : /^(create|edit)_/.test(tool) ? '02B' : '02C'
 		if (tool.startsWith('edit_') && caps.features.edit !== true) throw unavailable()
 		if (!caps.features[feature] || (args.createPublicShare && !caps.features['02D'])) throw unavailable()
 		const listMaps = async () => {
@@ -610,6 +637,8 @@ export class GimiMindApiClient {
 		if (tool === 'share_diagram') path = target + '/share'
 		if (tool === 'manage_diagram') path = target + '/manage'
 		if (tool === 'manage_folder') path = 'folders/operations'
+		if (route) path = route[1]
+		if (tool === 'cancel_job') delete body.jobId
 		if (body.swimlane?.direction) {
 			body.swimlane.orientation = body.swimlane.direction
 			delete body.swimlane.direction
@@ -617,6 +646,11 @@ export class GimiMindApiClient {
 		try {
 			const data = validate(tool, await this.request({ method: 'POST', path: '/open/v2/' + path, body: { ...body, contractVersion: OPEN_CONTRACT_VERSION, requestId } }))
 			requireResult(data.requestId === requestId, '请求标识')
+			if (route) {
+				if (binary || tool === 'import_diagram' || tool === 'cancel_job') requireResult(nonEmpty(data.jobId) && nonEmpty(data.state) && (!args.jobId || data.jobId === args.jobId), '作业')
+				else if (tool !== 'prepare_file') requireResult(data.dryRun === args.dryRun && (args.dryRun ? nonEmpty(data.planId) : !!data.changeId || !!data.documents?.length), '预演或提交')
+				return data
+			}
 			if (tool === 'share_diagram') {
 				const withUrl = data.status === 'active' && !data.replayed
 				requireResult(data.mindId === mindId && !['token', 'password', 'passwordHash'].some(key => key in data) &&

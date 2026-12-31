@@ -34,7 +34,7 @@ export function success(tool: Tool, args: Record<string, any>, data: Record<stri
 				content: [{ type: 'image', mimeType, data: data.data }, { type: 'text', text: `已成功导出高清 PNG 图片（mindId: ${args.mindId}，mimeType: ${mimeType}，base64 长度: ${data.data.length}）。` }]
 			}
 		}
-		summary = `已导出 ${args.format} 格式（mindId: ${args.mindId}）：`
+		summary = data.jobId ? '已受理导出，请用 get_job 查询。' : `已导出 ${args.format} 格式（mindId: ${args.mindId}）：`
 	}
 	const text = summary + '\n\n' + (tool === 'export_diagram' && typeof data.content === 'string' ? data.content : JSON.stringify(data, null, 2))
 	return { structuredContent: data, content: [{ type: 'text', text }] }

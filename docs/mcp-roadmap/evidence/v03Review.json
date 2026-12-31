@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-31",
+  "environment": "isolated loopback, synthetic fixtures",
+  "samples": {
+    "mred.log": {
+      "sha256": "a8043f0f1991a87c7b0528f623f5cff34780191e74c4d27b436c4aab08d60fcf"
+    },
+    "sred.log": {
+      "sha256": "bb7ac5a573d584ddea019e85f093f68c3e1c88e8be01b07248e6fe5b4c08841d",
+      "excerpts": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       3 failed, 7 passed, 10 total"
+      ]
+    },
+    "fred.log": {
+      "sha256": "397a24f3ea3fcb8b12394cf535d8aa581b606c88729d71481baff12296871002",
+      "excerpts": [
+        "# pass 0",
+        "# fail 1"
+      ]
+    },
+    "rangeRed.log": {
+      "sha256": "3f139e3a33b2b185da87126befba02b852051867e57a5f17a9dbcbbd57e44190",
+      "excerpts": [
+        "Test Suites: 1 failed, 1 total",
+        "Tests:       1 failed, 9 passed, 10 total"
+      ]
+    },
+    "receiptRed.log": {
+      "sha256": "6790ff388b3d12590478c969729fc4a13ba4632bdfdc2013dbd89a56d0b88007",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 29",
+        "20261230_open_v02_map_ids.sql migration ms 44",
+        "20261231_open_v03.sql migration ms 63",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 138",
+        "Error: requests/cancelShared 200 undefined success"
+      ]
+    },
+    "integration.log": {
+      "sha256": "77e2739288b5c031fc3d88f789973453b0a780ff0258182bcdf58143710ee87e",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 28",
+        "20261230_open_v02_map_ids.sql migration ms 44",
+        "20261231_open_v03.sql migration ms 58",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 132",
+        "03-01 exact Chinese and multiword tags, partial tag rejected, plain comment verified",
+        "03-01 / 02 isolated search and stats {",
+        "03-02 task refresh OK",
+        "03-03 task undo verified",
+        "03-04 split and replay verified",
+        "03-05 roundtrip xmind",
+        "03-05 roundtrip pdf",
+        "G3 task search, edit, undo, loss review and both formats",
+        "03-05 browser locate and authenticated upload",
+        "03-05 multi-sheet image and comment verified",
+        "03-05 OCR, corrupt input, cancel OK",
+        "03-03 independent priority and append-only history preserved, second undo refused",
+        "03-02 exact calendar boundaries, all priorities, statuses, summary vs list",
+        "03-03 preserved comment, refused conflict, retained patches past 11 snapshots",
+        "03-04 merge rollback, retry, source stale rejection and isolation",
+        "03-06 revoked task list/stats 1 -> 0, job and export receipt denied",
+        "Error: Deadlock found when trying to get lock; try restarting transaction"
+      ]
+    },
+    "recycleRed.log": {
+      "sha256": "958d332cafafe768d34d03eea0810bdf8c0a2fb69ca6ec3b53d98ee02289726a",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 28",
+        "20261230_open_v02_map_ids.sql migration ms 52",
+        "20261231_open_v03.sql migration ms 70",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 151",
+        "AssertionError [ERR_ASSERTION]: no InnoDB deadlocks during worker contention"
+      ]
+    },
+    "joint.log": {
+      "sha256": "830b54d354288e614f36311d40e8e2f63912185aa17e3d6fafd8a0ea1d57ec1b",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 27",
+        "20261230_open_v02_map_ids.sql migration ms 43",
+        "20261231_open_v03.sql migration ms 63",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 135",
+        "03-01 exact Chinese and multiword tags, partial tag rejected, plain comment verified",
+        "03-01 / 02 isolated search and stats {",
+        "03-02 task refresh OK",
+        "03-03 task undo verified",
+        "03-04 split and replay verified",
+        "03-05 roundtrip xmind",
+        "03-05 roundtrip pdf",
+        "G3 task search, edit, undo, loss review and both formats",
+        "03-05 browser locate and authenticated upload",
+        "03-05 multi-sheet image and comment verified",
+        "03-05 OCR, corrupt input, cancel OK",
+        "03-03 independent priority and append-only history preserved, second undo refused"
+      ]
+    },
+    "finalJoint.log": {
+      "sha256": "e328e66ed9ead40d0a45084651d0d779afe21f0323953601f2500c262623d85c",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 28",
+        "20261230_open_v02_map_ids.sql migration ms 48",
+        "20261231_open_v03.sql migration ms 59",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 137",
+        "03-01 exact Chinese and multiword tags, partial tag rejected, plain comment verified",
+        "03-01 / 02 isolated search and stats {",
+        "03-02 task refresh OK",
+        "03-03 task undo verified",
+        "03-04 split and replay verified",
+        "03-05 roundtrip xmind"
+      ]
+    },
+    "mcheck.log": {
+      "sha256": "29bdf50cfea03ae0e48638416c8a9e197a5e28302044ca6b993e37f9212fb323",
+      "excerpts": [
+        "      Tests  80 passed (80)"
+      ]
+    },
+    "mpack.log": {
+      "sha256": "f5b9fb4ba9c91959f53c4bce348fd75ea065552908f0ae821f9569c0a6e0e473",
+      "excerpts": [
+        "npm notice total files: 12"
+      ]
+    },
+    "stscReady.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sjestReady.log": {
+      "sha256": "cea28ddceeb2976d282b7917eaebaf669bd2f20e07a33ca5240d0020297e3f3c",
+      "excerpts": [
+        "Test Suites: 11 passed, 11 total",
+        "Tests:       112 passed, 112 total"
+      ]
+    },
+    "flint3.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ftests3.log": {
+      "sha256": "06cc07a1cc37734e5316c66da41b023e69d20c33e7f067872fe6b1cd04ff7d09",
+      "excerpts": [
+        "# pass 176",
+        "# fail 0"
+      ]
+    },
+    "fssr3.log": {
+      "sha256": "bc7aeb1f3f309cfd2c3f475297a90bcd7c5ee4bde6fbbb38b6b36ac2e9add2eb",
+      "excerpts": [
+        "✓ built in 13.09s",
+        "✓ built in 5.35s"
+      ]
+    },
+    "acceptance.log": {
+      "sha256": "fc469503591e1b21fb70c1895a68f9a03085b1fc3f53446d895adf09858098b7",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 29",
+        "20261230_open_v02_map_ids.sql migration ms 45",
+        "20261231_open_v03.sql migration ms 61",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 136",
+        "03-01 exact Chinese and multiword tags, partial tag rejected, plain comment verified",
+        "03-01 / 02 isolated search and stats {",
+        "03-02 task refresh OK",
+        "03-03 task undo verified",
+        "03-04 split and replay verified",
+        "03-05 roundtrip xmind",
+        "03-05 roundtrip pdf",
+        "G3 task search, edit, undo, loss review and both formats",
+        "03-05 browser locate and authenticated upload",
+        "03-05 multi-sheet image and comment verified",
+        "03-05 OCR, corrupt input, cancel OK",
+        "03-03 independent priority and append-only history preserved, second undo refused",
+        "03-03 Yjs relation removal and restoration, exact revisions on both instances",
+        "03-02 exact calendar boundaries, all priorities, statuses, summary vs list",
+        "03-03 preserved comment, refused conflict, retained patches past 11 snapshots",
+        "03-04 merge rollback, retry, source stale rejection and isolation",
+        "03-06 revoked task list/stats 1 -> 0, job and export receipt denied",
+        "03-01 / 06 revoked before download, recycle bin and restore",
+        "03-06 fresh worker reclaimed expired lease, exactly one commit",
+        "03-06 recovery and backfill ms 4255",
+        "03-06 rebuild checkpoint { sheets: 69, dirty: '0', retrying: '0' }",
+        "03-06 history readable during rollback, restore disabled",
+        "03-06 all V0.3 gates off, V0.2 document remains writable"
+      ]
+    },
+    "releaseCheck.log": {
+      "sha256": "31097c61bafc4ec7d13fd18604b0716dbae3bbe6fc26632f09121b7a891e0d7f",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 31",
+        "20261230_open_v02_map_ids.sql migration ms 46",
+        "20261231_open_v03.sql migration ms 63",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 141",
+        "03-01 exact Chinese and multiword tags, partial tag rejected, plain comment verified",
+        "03-01 / 02 isolated search and stats {",
+        "03-02 task refresh OK",
+        "03-03 task undo verified",
+        "03-04 split and replay verified",
+        "03-05 roundtrip xmind",
+        "03-05 roundtrip pdf",
+        "G3 task search, edit, undo, loss review and both formats",
+        "03-05 browser locate and authenticated upload",
+        "03-05 multi-sheet image and comment verified",
+        "03-05 OCR, corrupt input, cancel OK",
+        "03-03 independent priority and append-only history preserved, second undo refused",
+        "03-03 Yjs relation removal and restoration, exact revisions on both instances",
+        "03-02 exact calendar boundaries, all priorities, statuses, summary vs list",
+        "03-03 preserved comment, refused conflict, retained patches past 11 snapshots",
+        "03-04 merge rollback, retry, source stale rejection and isolation",
+        "03-06 revoked task list/stats 1 -> 0, job and export receipt denied",
+        "03-01 / 06 revoked before download, recycle bin and restore",
+        "03-06 fresh worker reclaimed expired lease, exactly one commit",
+        "03-06 recovery and backfill ms 4282",
+        "03-06 rebuild checkpoint { sheets: 69, dirty: '0', retrying: '0' }",
+        "03-06 history readable during rollback, restore disabled",
+        "03-06 all V0.3 gates off, V0.2 document remains writable"
+      ]
+    },
+    "receiptGreen.log": {
+      "sha256": "11e49a050ea828deb5293fc4675aa8060e888c95be464114cac41c837e2aac35",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 28",
+        "20261230_open_v02_map_ids.sql migration ms 47",
+        "20261231_open_v03.sql migration ms 65",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 141",
+        "03-06 shared export cancellation and replay denied after revocation"
+      ]
+    },
+    "recycleGreen.log": {
+      "sha256": "a7204e3ccceaf0340f9043506f3b2f377c795eda51c6a26262a761bed65b849c",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 27",
+        "20261230_open_v02_map_ids.sql migration ms 46",
+        "20261231_open_v03.sql migration ms 62",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 137",
+        "03-06 recycle/restore 400 cycles, fresh task stats verified"
+      ]
+    },
+    "compose.log": {
+      "sha256": "2676934e9f8c8315b63d5f08e38c105901aef49f60226c214f7db0e3597909f9",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 32",
+        "20261230_open_v02_map_ids.sql migration ms 57",
+        "20261231_open_v03.sql migration ms 80",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 171",
+        "03-04 same-title rich summary roundtrip, blocked partial range, explicit omit, unchanged source"
+      ]
+    },
+    "patch.log": {
+      "sha256": "a52cd434f26eacf7d34158f148441cee9a8f8c5c06961cec98155aa38715ccd5",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 28",
+        "20261230_open_v02_map_ids.sql migration ms 49",
+        "20261231_open_v03.sql migration ms 63",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 141",
+        "03-03 large patch bytes 1283400 3000 history items, exact restoration and expiry"
+      ]
+    },
+    "legacy.log": {
+      "sha256": "aa1fe6c38b99c074c8ff50cba92ec477cb31101810f874fd3ac453c20c9d07cf",
+      "excerpts": [
+        "Two isolated Nest processes. Initial DDL and first backfill ms 83",
+        "02-01 legacy server: two discovery GETs, zero writes",
+        "02-01 input and authorization",
+        "02-02 cold previews: snapshots, sequences, generations, history, receipts, changes, content, covers and broadcasts unchanged",
+        "02-02 mind preview and 02-07 no-op",
+        "02-02 flow preview, 02-03 reset, 02-04 race",
+        "02-05 mixed, BFS, depth and large edit",
+        "02-07 folder, copy, create",
+        "02-06 expiry, password, rotate, revoke, cross-instance session",
+        "02-04 relay loss: authorized socket rejoined on peer, exactly one committed node",
+        "02-04 async relay failure recorded against committed change",
+        "Original M 0.1.0 eight calls, resources and prompts via old and new clients",
+        "02-04 failed log insert rolled back receipt, change, generation and content before same-key retry",
+        "02-03/04/05 exact map IDs and request keys: first and FIRST isolated across instances",
+        "02-06 web JWT change invalidated earlier Open API share revision",
+        "02-04 post-commit loss, access revoked, flags off, legacy mutation, migration checks"
+      ]
+    },
+    "million.log": {
+      "sha256": "c9fb3f3dc656258f3f0bd244840f441e89b6a45a97f1bd0ea023b89cd86ade95",
+      "excerpts": [
+        "20261230_open_v02.sql migration ms 31",
+        "20261230_open_v02_map_ids.sql migration ms 58",
+        "20261231_open_v03.sql migration ms 62",
+        "Two isolated Nest processes. Initial DDL and first backfill ms 152",
+        "indexed ms 38767 { nodes: 1000000 }",
+        "hot search {",
+        "  concurrency: 10,",
+        "  n: 80,",
+        "  p95: 245.07610000000568,",
+        "  charsP95: 7973,",
+        "  max: 253.9426999999996",
+        "common search {",
+        "  concurrency: 10,",
+        "  n: 30,",
+        "  p95: 59.56109999999899,",
+        "  max: 62.95309999999881",
+        "index lag ms { n: 20, p95: 323, max: 324 }"
+      ]
+    }
+  }
+}

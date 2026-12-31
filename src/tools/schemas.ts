@@ -14,6 +14,13 @@ const mindNodeStyleSchema = z.strictObject({
 	shape: z.enum(AI_MIND_NODE_SHAPES).nullable().optional()
 })
 
+const status = z.enum(['pending', 'active', 'blocked', 'review', 'completed', 'cancelled'])
+const priority = z.number().int().min(1).max(9)
+const timestamp = z.number().int().positive().max(8640000000000000).nullable().optional()
+const taskFields = {
+	taskStatus: status.optional(), taskPriority: priority.optional(), taskProgress: z.number().int().min(0).max(100).optional(),
+	taskStartAt: timestamp, taskDueAt: timestamp
+}
 const mindNodePropertiesSchema = z.strictObject({
 	expand: z.boolean().optional(),
 	annotation: z.strictObject({ text: z.string().regex(/\S/).min(1).max(200) }).nullable().optional(),
@@ -24,7 +31,7 @@ const mindNodePropertiesSchema = z.strictObject({
 	customStyle: mindNodeStyleSchema.nullable().optional(),
 	isTask: z.boolean().optional(),
 	taskValue: z.boolean().nullable().optional(),
-	taskDueAt: z.number().int().positive().nullable().optional(),
+	...taskFields,
 	topiclink: z.strictObject({ mapId: z.string().regex(/\S/).min(1), topicId: z.string().regex(/\S/).min(1) }).nullable().optional()
 })
 
@@ -33,6 +40,11 @@ export interface MindMapTreeNodeInput {
 	children?: MindMapTreeNodeInput[]
 	isTask?: boolean
 	taskValue?: boolean
+	taskProgress?: number
+	taskStatus?: z.infer<typeof status>
+	taskPriority?: number
+	taskStartAt?: number | null
+	taskDueAt?: number | null
 	tag?: string
 	comment?: string
 	annotation?: { text: string }
@@ -44,6 +56,7 @@ export const mindMapTreeNodeSchema: z.ZodType<MindMapTreeNodeInput> = z.lazy(() 
 	z.strictObject({
 		text: z.string().regex(/\S/).min(1).max(200).describe('节点标题（1-200 字符，建议 4-16 字精炼短语）'),
 		children: z.array(mindMapTreeNodeSchema).optional().describe('子节点列表'),
+		...taskFields,
 		isTask: z.boolean().optional().describe('是否作为待办任务节点'),
 		taskValue: z.boolean().optional().describe('任务完成状态（true 表示已完成）'),
 		tag: z.string().max(104).optional().describe('节点标签，多个用 `;` 分隔'),
@@ -287,27 +300,59 @@ const manage = {
 	...write, name: z.string().trim().min(1).max(64).optional(),
 	parentId: id.nullable().optional(), expectedMetadataRevision: id.optional()
 }
+const timeZone = z.string().max(64).refine(zone => {
+	try { new Intl.DateTimeFormat('en', { timeZone: zone }); return !/^[+-]/.test(zone) } catch { return false }
+}).optional()
+const date = z.string().regex(/^\d{4}-\d\d-\d\d$/).refine(v => !isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v)).optional()
+const page = { cursor: z.string().max(2048).optional(), limit: z.number().int().min(1).max(100).optional() }
+const search = {
+	...page, timeZone, q: z.string().trim().min(1).max(160).optional(),
+	fields: z.array(z.enum(['text', 'tag', 'comment'])).min(1).max(3).optional(),
+	scope: z.enum(['owned', 'shared', 'all']).optional(), folderId: id.optional(),
+	mindIds: z.array(id).min(1).max(100).optional(), mapIds: z.array(id).min(1).max(100).optional(),
+	kind: z.enum(['flowchart', 'mindmap']).optional(), tags: z.array(z.string().trim().min(1).max(128)).min(1).max(10).optional(),
+	live: z.boolean().optional(), task: z.strictObject({
+		statuses: z.array(status).min(1).max(6).optional(), priorities: z.array(priority).min(1).max(9).optional(),
+		dueFrom: date, dueBefore: date, startFrom: date, startBefore: date, overdue: z.boolean().optional()
+	}).optional()
+}
+const history = { mindId: id, snapshotId: id.optional(), changeId: id.optional(), mapId: id.optional() }
+const plan = { ...write, dryRun: z.boolean(), planId: id.optional() }
+const format = z.enum(['pdf', 'xmind'])
 export const toolInputs = {
-	create_mindmap: z.strictObject({ ...createMindmapInputShape, ...write }),
+	create_mindmap: z.strictObject({ ...createMindmapInputShape, ...write, timeZone }),
 	create_flowchart: z.strictObject({ ...createFlowchartInputShape, ...write }),
-	edit_mindmap: z.strictObject({ ...editMindmapInputShape, ...edit }),
+	edit_mindmap: z.strictObject({ ...editMindmapInputShape, ...edit, timeZone }),
 	edit_flowchart: z.strictObject({ ...editFlowchartInputShape, ...edit }),
 	get_diagram: z.strictObject({
-		...getDiagramInputShape, rootId: id.optional(), cursor: z.string().max(2048).optional(),
-		fields: z.array(z.enum(['text', 'comment', 'annotation', 'tag', 'isTask', 'taskValue', 'taskProgress', 'taskStatus', 'taskDueAt', 'link', 'shape', 'laneId', 'customStyle'])).min(1).optional(),
+		...getDiagramInputShape, includeTasks: z.boolean().optional(), includeRelations: z.boolean().optional(),
+		historyOffset: z.number().int().nonnegative().optional(), rootId: id.optional(), cursor: z.string().max(2048).optional(),
+		fields: z.array(z.enum(['text', 'comment', 'annotation', 'tag', 'isTask', 'taskValue', 'taskProgress', 'taskStatus', 'taskPriority', 'taskStartAt', 'taskDueAt', 'link', 'shape', 'laneId', 'customStyle'])).min(1).optional(),
 		limit: z.number().int().min(1).max(200).optional(), nodeIds: z.array(id).min(1).max(200).optional(),
 		hops: z.number().int().min(0).max(3).optional(), direction: z.enum(['in', 'out', 'both']).optional()
 	}),
 	list_diagrams: z.strictObject({ ...listDiagramsInputShape, scope: z.enum(['owned', 'shared', 'all']).optional(), matchAnyMap: z.boolean().optional() }),
 	share_diagram: z.strictObject({ ...shareDiagramInputShape, ...write, action: z.enum(['ensure', 'update', 'rotate', 'revoke']).optional(), expectedShareRevision: id.optional() }),
-	export_diagram: z.strictObject(exportDiagramInputShape),
+	export_diagram: z.strictObject({ ...exportDiagramInputShape, format: z.enum(['markdown', 'mermaid', 'json', 'png', 'pdf', 'xmind']), revision: id.optional(), ...write }),
 	get_capabilities: z.strictObject({}),
 	get_request_result: z.strictObject({ requestId }),
 	list_maps: z.strictObject({ mindId: id }),
 	list_folders: z.strictObject({ parentId: id.optional(), cursor: z.string().max(2048).optional(), limit: z.number().int().min(1).max(100).optional() }),
 	manage_folder: z.strictObject({ ...manage, name: manage.name.unwrap().max(24).optional(), action: z.enum(['create', 'rename', 'move']), folderId: id.optional() }),
 	manage_diagram: z.strictObject({ ...manage, action: z.enum(['rename', 'move', 'copy']), mindId: id }),
-	get_share: z.strictObject({ mindId: id, includeUrl: z.boolean().optional() })
+	get_share: z.strictObject({ mindId: id, includeUrl: z.boolean().optional() }),
+	search_nodes: z.strictObject(search),
+	query_tasks: z.strictObject({ ...search, mode: z.enum(['list', 'stats']).optional(), groupBy: z.enum(['status', 'priority', 'mindId']).optional() }),
+	list_history: z.strictObject({ mindId: id, source: z.enum(['snapshot', 'change']), ...page }),
+	compare_history: z.strictObject({ ...history, ...page, revision: id }),
+	restore_history: z.strictObject({ ...history, ...plan, mode: z.enum(['undoChange', 'copySnapshot']), expectedRevision: id.optional(), folderId: id.optional(), name: manage.name, timeZone }),
+	compose_mindmaps: z.strictObject({ ...plan, mode: z.enum(['merge', 'split']), sources: z.array(z.strictObject({
+		mindId: id, mapId: id, rootIds: z.array(id).min(1).max(300), revision: id
+	})).min(1).max(10), targetFolderId: id.optional(), name: manage.name.unwrap(), externalRefsPolicy: z.enum(['reject', 'omit']).optional(), timeZone }),
+	prepare_file: z.strictObject({ ...write, format, purpose: z.literal('import'), size: z.number().int().positive().max(16777216), digest: z.string().regex(/^[a-f0-9]{64}$/).optional() }),
+	import_diagram: z.strictObject({ ...plan, fileId: id, format, sheetIds: z.array(id).min(1).max(20).optional(), folderId: id.optional(), name: manage.name }),
+	get_job: z.strictObject({ jobId: id }),
+	cancel_job: z.strictObject({ ...write, jobId: id })
 }
 export type Tool = keyof typeof toolInputs
 
@@ -350,7 +395,28 @@ export function validateIntent(tool: Tool, input: Record<string, any>) {
 		if (fields[op.type]?.every(key => op[key] === undefined) ||
 			(op.properties && !Object.keys(op.properties).length) || (op.properties?.customStyle && !Object.keys(op.properties.customStyle).length)) fail('operations.' + i, '更新内容不能为空')
 	})
-	if (input.planId && (input.dryRun || !input.expectedRevision)) fail('planId', '提交计划须携带基准版本')
+	if (tool === 'search_nodes' && !['q', 'mindIds', 'mapIds', 'tags', 'folderId', 'kind', 'task'].some(k => input[k])) fail('q', '请指定检索条件')
+	if (input.live && (input.mindIds?.length !== 1 || input.mapIds?.length !== 1)) fail('live', '实时检索须指定单一画布')
+	if (input.historyOffset !== undefined && !input.includeTasks) fail('historyOffset', '任务历史分页需要 includeTasks')
+	if (input.mode === 'stats' && (input.cursor || input.limit)) fail('mode', '统计不接受分页参数')
+	if (input.task) for (const key of ['due', 'start']) {
+		if (input.task[key + 'From'] >= input.task[key + 'Before']) fail('task.' + key + 'Before', '日期上限必须晚于下限')
+	}
+	if (input.groupBy && input.mode !== 'stats') fail('groupBy', '仅统计支持分组')
+	if (input.task && Object.keys(input.task).some(k => /From|Before|overdue/.test(k)) && !input.timeZone) fail('timeZone', '日期筛选须提供时区')
+	if (tool === 'compare_history' || tool === 'restore_history') {
+		if (!!input.snapshotId === !!input.changeId || (input.mode && (input.mode === 'undoChange') !== !!input.changeId)) fail('source', '请指定对应的历史来源')
+		if (tool === 'compare_history' && input.snapshotId && !input.mapId) fail('mapId', '比较快照请指定画布')
+		if (input.mode === 'copySnapshot' && (input.mapId || input.expectedRevision)) fail('snapshotId', '副本包含整个文档快照')
+		if (input.changeId && (input.folderId || input.name)) fail('folderId', '撤销不创建文档')
+	}
+	if (tool === 'export_diagram') {
+		if (['pdf', 'xmind'].includes(input.format) ? !input.mapId || !input.revision : !!input.revision || !!input.requestId) fail('revision', '异步格式须指定画布及版本，旧格式不接受提交参数')
+	}
+	if (tool === 'import_diagram' && input.format === 'pdf' && input.sheetIds) fail('sheetIds', 'PDF 不支持工作表选择')
+	if (input.sheetIds && new Set(input.sheetIds).size !== input.sheetIds.length) fail('sheetIds', '工作表 ID 重复')
+	if (['compose_mindmaps', 'restore_history', 'import_diagram'].includes(tool) && !!input.planId === input.dryRun) fail('planId', '须先预演，提交携带计划')
+	if (tool.startsWith('edit_') && input.planId && (input.dryRun || !input.expectedRevision)) fail('planId', '提交计划须携带基准版本')
 	if (tool === 'share_diagram') {
 		const action = input.action ?? 'ensure'
 		if (input.expiresAt !== undefined && input.expiresInDays !== undefined) fail('expiresAt', 'expiresAt 和 expiresInDays 只能指定其一')

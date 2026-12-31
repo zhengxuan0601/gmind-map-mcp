@@ -13,7 +13,7 @@ export interface ToolRegistryDependencies {
 	getClient: (signal?: AbortSignal) => Promise<GimiMindApiClient | null>
 }
 
-const writable = (tool: Tool) => /^(create|edit|manage|share)_/.test(tool)
+const writable = (tool: Tool) => /^(create|edit|manage|share|restore|compose|prepare|cancel|import|export)_/.test(tool)
 
 // Own the SDK request boundary so validation failures also have structured text and a correlation ID.
 export function registerTools(server: McpServer, deps: ToolRegistryDependencies): void {
@@ -28,7 +28,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 		const tool = params.name.slice('gimimind_'.length) as Tool
 		if (!params.name.startsWith('gimimind_') || !Object.hasOwn(toolInputs, tool)) return errorResult(new Error('未知工具'))
 		const raw = params.arguments ?? {}
-		const requestId = typeof raw.requestId === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(raw.requestId) ? raw.requestId : writable(tool) ? randomUUID() : undefined
+		const requestId = typeof raw.requestId === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(raw.requestId) ? raw.requestId : writable(tool) && (tool !== 'export_diagram' || ['pdf', 'xmind'].includes(String(raw.format))) ? randomUUID() : undefined
 		try {
 			const args = toolInputs[tool].parse(raw)
 			validateIntent(tool, args)

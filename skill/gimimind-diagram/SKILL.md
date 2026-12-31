@@ -100,3 +100,7 @@ GimiMind 提供 24 套主题家族（每套含 `0`~`5` 六个配色变体，完�
 4. **按需分享与导出**：
    - 先用 gimimind_get_share 查询配置，ensure 不改变已有权限。更新、轮换和撤销必须确认整份文档和所有旧链接持有者的影响，提交 expectedShareRevision。需要嵌入飞书/Notion/博客/文档时，调用 `gimimind_share_diagram` 返回 `shareUrl`、`embedUrl` 与 `embedHtml`。
    - 需要聊天窗口直接看图或归档文本时，调用 `gimimind_export_diagram`（支持 `png` / `markdown` / `mermaid` / `json`）。
+
+### V0.3
+
+升级本地包到 0.3.0，按能力开关选择工具。用 gimimind_query_tasks 或 gimimind_search_nodes 定位，在指定画布用 gimimind_get_diagram 复核后再编辑。统计须说明条件、时区、分母和 complete 状态。单次误改先比较 changeId，预演 undoChange。恢复快照或拆分合并仅创建副本。用户确认影响与损失清单后再提交计划。文件只用 fileId，上传下载在账号页完成。用 gimimind_get_job 轮询，扫描件需要 OCR，禁止承诺恢复 PDF 原图。

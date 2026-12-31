@@ -5,6 +5,13 @@ All notable changes to `@gimimind/mcp-server` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - Unreleased
+
+- Added permission-filtered node search, task filters, statistics and task-aware outlines.
+- Added change and snapshot comparison, conditional undo and previewed composition into new documents.
+- Added private file sessions, cancellable conversion jobs, PDF text drafts and XMind workbook exchange.
+- See [deployment, verification and rollback](deploy/v03.md) before enabling any new features.
+
 ## [0.2.1] - 2026-12-31
 
 - Added reproducible capacity, long-running mixed read/write and recovery acceptance evidence for V0.2.

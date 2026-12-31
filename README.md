@@ -105,9 +105,15 @@ args = ["-y", "@gimimind/mcp-server"]
 
 ## Capabilities
 
+### V0.3 search, history and files
+
+Check features 03A–03E with `gimimind_get_capabilities`. Use `search_nodes` or `query_tasks`, then read the specific canvas and revision with `get_diagram`. For incomplete results, specify one mind and one map with live=true. Date filters use a named time zone and an exclusive upper bound.
+
+Use `list_history` and `compare_history` before `restore_history`. Preview conditional undo or a snapshot copy. Preview `compose_mindmaps` and confirm unresolved references before creating new documents. Use `prepare_file` and the authenticated upload page, preview `import_diagram`, poll `get_job`, review losses and submit the plan. PDF and XMind exports require mapId and revision. Use `cancel_job` for unfinished jobs. PDF import extracts text only. All tool names use the gimimind_ prefix. See [deployment and rollback](deploy/v03.md).
+
 ### V0.2 upgrade
 
-**Upgrade local clients and restart the host first. Older clients can silently drop dryRun and write to a flowchart.** Legacy servers preview mind maps only. Check `gimimind_get_capabilities` before using new semantics. V0.2 writes exclusively use /open/v2. Unknown fields, unsupported coordinates and task progress are rejected.
+**Upgrade local clients and restart the host first. Older clients can silently drop dryRun and write to a flowchart.** Legacy servers preview mind maps only. Check `gimimind_get_capabilities` before using new semantics. V0.2 writes exclusively use /open/v2. Unknown fields, unsupported coordinates and task progress without 03B are rejected.
 
 Use `scope: "all"` and `matchAnyMap: true` to find shared documents, then confirm the map ID with `gimimind_list_maps`. Read the revision with get_diagram. Pass rootId for subtrees or nodeIds and hops for flow neighborhoods. Cursors expire after five minutes.
 

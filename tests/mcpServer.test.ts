@@ -613,7 +613,7 @@ describe('V0.2 boundary', () => {
 				['edit_flowchart', fixture.invalidRequest],
 				['edit_flowchart', { ...fixture.request, force: true }],
 				['edit_flowchart', { mindId: 'm', operations: [{ type: 'updateEdge', from: 'a', edgeId: 'e' }] }],
-				['edit_mindmap', { mindId: 'm', operations: [{ type: 'update', id: 'a', properties: { taskProgress: 70 } }] }],
+				['edit_mindmap', { mindId: 'm', operations: [{ type: 'update', id: 'a', properties: { taskProgress: 101 } }] }],
 				['create_mindmap', { tree: { text: 'a', children: [{ text: 'b', customStyle: { x: 1 } }] } }],
 				['create_flowchart', { nodes: [{ id: 'a', text: 'a' }], groups: [{ nodeIds: ['a'], x: 1 }] }],
 				['create_flowchart', { nodes: [{ id: 'a', text: 'a' }], swimlane: { lanes: [{ id: 'l', title: 'a' }], orientation: 'vertical', direction: 'horizontal' } }],

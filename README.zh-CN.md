@@ -97,9 +97,17 @@ args = ["-y", "@gimimind/mcp-server"]
 
 ---
 
+## V0.3 检索、历史和文件
+
+先用 `gimimind_get_capabilities` 核对 03A 至 03E。用 `query_tasks` 按关键词、状态和时区查任务，`search_nodes` 查正文、标签和备注。日期上限不含当天。结果不完整时指定 mindIds、mapIds 各一个并设 live=true，写入前用 `get_diagram` 读取版本。
+
+`list_history` 区分快照和单次变更。用 `compare_history` 核对差异，`restore_history` 的 undoChange 仅撤销无冲突的变更，copySnapshot 只创建副本。`compose_mindmaps` 同样先预演，展示未解析引用并确认后提交。
+
+`prepare_file` 申请会话，登录文件页上传。用 `import_diagram` 预演并轮询 `get_job`，确认损失后携带 planId 提交。`export_diagram` 的 PDF 与 XMind 格式须指定 mapId 和 revision，完成后登录下载。可用 `cancel_job` 取消未完成作业。PDF 导入仅提取文字。以上工具均有 gimimind_ 前缀。参见[部署与回退](deploy/v03.md)。
+
 ## V0.2 安全升级
 
-**请先升级本地包并重启宿主。旧 MCP 可能在请求前丢掉 dryRun，导致流程图被直接修改。** 旧服务只支持导图预演。先调用 `gimimind_get_capabilities` 确认当前令牌的能力。新版写请求只进入 /open/v2，探测失败不会回退写入。未知字段、空更新、未支持的坐标和任务进度都会报错。
+**请先升级本地包并重启宿主。旧 MCP 可能在请求前丢掉 dryRun，导致流程图被直接修改。** 旧服务只支持导图预演。先调用 `gimimind_get_capabilities` 确认当前令牌的能力。新版写请求只进入 /open/v2，探测失败不会回退写入。未知字段、空更新、未支持的坐标以及未启用 03B 时的任务进度都会报错。
 
 1. 用 `gimimind_list_diagrams` 指定 `scope: "all", kind: "flowchart", matchAnyMap: true`，再用 `gimimind_list_maps` 核对第二画布。使用 get_diagram 读取 mapId 和 revision。子树用 rootId，邻域用 nodeIds 和 hops。分页游标有效 5 分钟。
 2. 对 edit_flowchart 或 edit_mindmap 传入原图 ID、mapId、expectedRevision 和 dryRun=true。缺版本时只预演。向用户展示 changes、warnings 和截断提示。确认后保持操作、画布、布局和版本完全一致，带 planId、dryRun=false 和提交用的新 requestId。计划保留 10 分钟。冲突后重读并重新预演。

@@ -11,7 +11,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { startHttpServer } from '../dist/server/http.js'
 
-const mode = process.argv.slice(2).find(arg => ['--capacity', '--matrix', '--soak', '--recovery'].includes(arg))
+const mode = process.argv.slice(2).find(arg => ['--v03', '--capacity', '--matrix', '--soak', '--recovery'].includes(arg))
 const capacity = mode === '--capacity'
 const [lab, server, web, mysqlBin, redisBin, chrome, legacyServer, legacyMcp] = process.argv.slice(2).filter(arg => arg !== mode)
 if (!lab || !server || !web || !mysqlBin || !redisBin) throw Error('Supply isolated lab, S and F client paths and database binaries')
@@ -35,7 +35,12 @@ async function instance(init, source = server) {
 		cwd: lab, windowsHide: true, stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
 		env: { ...process.env, TS_NODE_PROJECT: join(source, 'tsconfig.json'), LAB_LEGACY: source === server ? '0' : '1', LAB_INIT: init ? '1' : '0', LAB_DB: database,
 			LAB_CAPACITY: capacity ? '1' : '0',
-			LAB_MODE: mode || '',
+			LAB_MODE: mode === '--v03' ? '' : mode || '',
+			...(mode === '--v03' ? {
+				LAB_V03: '1', MCP_03A: '1', MCP_03B: '1', MCP_03C: '1', MCP_03D: '1', MCP_03E: '1',
+				MCP_INDEX_WORKER: '1', MCP_INDEX_READ: '1', MCP_INDEX_READY: '1', MCP_STORE: join(lab, 'private'),
+				MCP_JOB_WORKER: '1', MCP_CHROME: chrome, MCP_XMIND: '1', MCP_PDF: '1'
+			} : {}),
 			LAB_MYSQL: String(port), LAB_REDIS: String(port + 1), LAB_WEB: web, LAB_CHROME: chrome, LAB_SECRET: secret, MIND_FRONT_URL: 'http://127.0.0.1',
 			MCP_02B: '1', MCP_02C: '1', MCP_02D: '1', MCP_LARGE_EDIT: '1' }
 	})
@@ -93,7 +98,7 @@ async function run() {
 		if (![expected].flat().some(code => (code === 200 && response.ok) || response.status === code)) throw Error(path + ' ' + response.status + ' ' + json.errorCode + ' ' + json.message)
 		return response.ok ? json.data : json
 	}
-	if (mode && !capacity) {
+	if (mode && mode !== '--v03' && !capacity) {
 		const { exercise } = await import('./v02Stress.mjs')
 		return exercise(mode, { a, b, api, query, instance, cache, startCache, web, requireS })
 	}
@@ -123,6 +128,10 @@ async function run() {
 	}))
 	const httpEdit = await remote(editor)
 	const own = await remote(owner)
+	if (mode === '--v03') {
+		const { exercise } = await import('./v03Lab.mjs')
+		return exercise({ a, b, api, query, instance, remote, stdio, httpEdit, own, requireS, chrome, lab, server, web })
+	}
 	const target = { mindId: 'mixed', mapId: 'refund' }
 	console.log('Transport contracts', (await stdio('get_capabilities')).contractVersion, (await httpEdit('get_capabilities')).contractVersion)
 	const mind = { mindId: 'mixed', mapId: 'first' }
@@ -589,6 +598,13 @@ try {
 	await browser?.close()
 	for (const client of clients) await client.close().catch(() => {})
 	http?.close()
+	if (mode === '--v03') {
+		await Promise.all(processes.filter(child => child.connected).map(async child => {
+			const done = once(child, 'exit')
+			child.send('close')
+			await Promise.race([done,delay(3000)])
+		}))
+	}
 	if (conn) {
 		if (isolated) await conn.query('SHUTDOWN').catch(() => {})
 		await conn.end().catch(() => {})
