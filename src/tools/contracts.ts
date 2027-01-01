@@ -47,7 +47,7 @@ export const descriptions: Record<Tool, string> = {
 	compare_history: '按画布与节点比较快照或单次变更，提供当前 revision。',
 	restore_history: '先 dryRun=true 预演，再携带 planId 提交。同字段冲突须重读，文档快照仅恢复为副本。',
 	compose_mindmaps: '合并或拆分本人导图到新文档。先预演，确认引用与损失后保持来源和版本提交。',
-	prepare_file: '申请本人短期 PDF 或 XMind 上传会话，在登录页上传后使用 fileId。',
+	prepare_file: '申请本人短期 PDF/XMind 导入或本地图片（png/jpeg/webp/gif，最大 5 MiB）上传会话。',
 	import_diagram: '先预演，轮询 get_job 展示转换损失，再按 planId 导入新文档。',
 	get_job: '查询作业阶段、转换损失、计划或文件链接。',
 	cancel_job: '取消未完成的转换作业，提交成功后不能取消。',

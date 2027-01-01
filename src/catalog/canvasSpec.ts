@@ -35,6 +35,22 @@ export interface CanvasSpecMarkerItem {
 	name: string
 }
 
+export interface CanvasSpecAssetCategory {
+	category: string
+	label: string
+	count: number
+}
+
+export interface CanvasSpecAssetItem {
+	assetKey: string
+	category: string
+	categoryLabel: string
+	label: string
+	url: string
+	width: number
+	height: number
+}
+
 export interface CanvasSpec {
 	specVersion: string
 	sha256: string
@@ -57,8 +73,8 @@ export interface CanvasSpec {
 		items: CanvasSpecMarkerItem[]
 	}
 	assets: {
-		stickers: { categories: Array<{ category: string; label: string; count: number }>; items: Array<Record<string, unknown>> }
-		illustrations: { categories: Array<{ category: string; label: string; count: number }>; items: Array<Record<string, unknown>> }
+		stickers: { categories: CanvasSpecAssetCategory[]; items: CanvasSpecAssetItem[] }
+		illustrations: { categories: CanvasSpecAssetCategory[]; items: CanvasSpecAssetItem[] }
 	}
 	styles: {
 		fontFamilies: Array<{ label: string; value: string }>
@@ -75,6 +91,7 @@ export interface CanvasSpec {
 		taperedLineWidths: string[]
 		lineEndJoins: string[]
 		relationLineShapes: string[]
+		relationPointShapes: string[]
 		summaryLineShapes: string[]
 		canvasAreaRadii: number[]
 		backgroundTextures: {

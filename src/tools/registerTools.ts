@@ -38,7 +38,7 @@ export function registerTools(server: McpServer, deps: ToolRegistryDependencies)
 			return success(tool, args, data)
 		} catch (error) {
 			logger.error('Tool ' + tool + ' failed', error)
-			return errorResult(error, requestId)
+			return errorResult(error, requestId, { tool, raw })
 		}
 	})
 }

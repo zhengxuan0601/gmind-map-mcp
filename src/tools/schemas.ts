@@ -80,6 +80,100 @@ const c1NodeFields = {
 	taskNote: z.string().regex(/\S/).min(1).max(1000).optional()
 }
 
+const textRunStyleSchema = z.strictObject({
+	fontWeight: z.enum(['bold', 'normal']).optional(),
+	fontStyle: z.enum(['italic', 'normal']).optional(),
+	underline: z.boolean().optional(),
+	strikethrough: z.boolean().optional(),
+	color: hexColor.optional(),
+	textBackgroundColor: hexColor.optional(),
+	fontSize: z.number().int().min(8).max(64).optional(),
+	fontFamily: nonEmptyShort.optional()
+})
+
+const textRunSchema = z.strictObject({
+	text: z.string().min(1).max(200),
+	style: textRunStyleSchema.optional()
+})
+
+const imagePositionEnum = z.enum(['top', 'right', 'bottom', 'left'])
+const nodeImageSchema = z.discriminatedUnion('source', [
+	z.strictObject({
+		source: z.literal('sticker'),
+		assetKey: nonEmptyShort,
+		position: imagePositionEnum.optional(),
+		width: z.number().int().min(16).max(1600).optional(),
+		height: z.number().int().min(16).max(1600).optional()
+	}),
+	z.strictObject({
+		source: z.literal('illustration'),
+		assetKey: nonEmptyShort,
+		position: imagePositionEnum.optional(),
+		width: z.number().int().min(16).max(1600).optional(),
+		height: z.number().int().min(16).max(1600).optional()
+	}),
+	z.strictObject({
+		source: z.literal('upload'),
+		assetId: nonEmptyShort,
+		position: imagePositionEnum.optional(),
+		width: z.number().int().min(16).max(1600).optional(),
+		height: z.number().int().min(16).max(1600).optional()
+	})
+])
+
+const c2NodeFields = {
+	textRuns: z.array(textRunSchema).min(1).max(64).nullable().optional(),
+	commentMarkdown: z.string().regex(/\S/).min(1).max(4000).nullable().optional(),
+	image: nodeImageSchema.nullable().optional()
+}
+
+const annotationStyleSchema = z.strictObject({
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	backgroundColor: hexColor.nullable().optional()
+})
+
+const summaryStyleSchema = z.strictObject({
+	lineShape: nonEmptyShort.nullable().optional(),
+	lineColor: hexColor.nullable().optional(),
+	topicShape: nonEmptyShort.nullable().optional(),
+	width: z.number().int().min(10).max(1200).nullable().optional(),
+	topicFill: hexColor.nullable().optional(),
+	topicStrokeColor: hexColor.nullable().optional(),
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	textDecoration: nonEmptyShort.nullable().optional(),
+	fontWeight: z.enum(['normal', 'bold']).nullable().optional(),
+	fontStyle: z.enum(['normal', 'italic']).nullable().optional(),
+	align: z.enum(['flex-start', 'center', 'flex-end']).nullable().optional(),
+	isRough: z.boolean().nullable().optional()
+})
+
+const outBorderStyleSchema = z.strictObject({
+	backgroundColor: hexColor.nullable().optional(),
+	lineStyle: nonEmptyShort.nullable().optional(),
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	isRough: z.boolean().nullable().optional()
+})
+
+const relationStyleSchema = z.strictObject({
+	lineShape: nonEmptyShort.nullable().optional(),
+	lineWidth: z.number().int().min(1).max(8).nullable().optional(),
+	startPointShape: nonEmptyShort.nullable().optional(),
+	endPointShape: nonEmptyShort.nullable().optional(),
+	lineColor: hexColor.nullable().optional(),
+	lineStyle: nonEmptyShort.nullable().optional(),
+	isRough: z.boolean().nullable().optional(),
+	isAnimated: z.boolean().nullable().optional(),
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	textColor: hexColor.nullable().optional()
+})
+
 const mindNodePropertiesSchema = z.strictObject({
 	expand: z.boolean().optional(),
 	annotation: z.strictObject({ text: z.string().regex(/\S/).min(1).max(200) }).nullable().optional(),
@@ -92,6 +186,7 @@ const mindNodePropertiesSchema = z.strictObject({
 	taskValue: z.boolean().nullable().optional(),
 	...taskFields,
 	...c1NodeFields,
+	...c2NodeFields,
 	topiclink: z.strictObject({ mapId: z.string().regex(/\S/).min(1), topicId: z.string().regex(/\S/).min(1) }).nullable().optional()
 })
 
@@ -119,6 +214,9 @@ export interface MindMapTreeNodeInput {
 	latex?: string | null
 	showTaskDetails?: boolean | null
 	taskNote?: string
+	textRuns?: Array<z.infer<typeof textRunSchema>> | null
+	commentMarkdown?: string | null
+	image?: z.infer<typeof nodeImageSchema> | null
 }
 
 export const mindMapTreeNodeSchema: z.ZodType<MindMapTreeNodeInput> = z.lazy(() =>
@@ -134,7 +232,8 @@ export const mindMapTreeNodeSchema: z.ZodType<MindMapTreeNodeInput> = z.lazy(() 
 		link: z.string().optional().describe('节点超链接，仅支持 http/https'),
 		marks: z.array(markerRefSchema).max(4).nullable().optional(),
 		customStyle: mindNodeStyleSchema.optional(),
-		...c1NodeFields
+		...c1NodeFields,
+		...c2NodeFields
 	}).strict()
 )
 
@@ -204,12 +303,14 @@ export const mindmapOperationSchema = z.discriminatedUnion('type', [
 		type: z.literal('move'),
 		id: nonEmptyShort,
 		parentId: nonEmptyShort,
-		index: z.number().int().min(0)
+		index: z.number().int().min(0),
+		rangePolicy: z.enum(['reject', 'adjust']).optional()
 	}),
 	z.strictObject({
 		type: z.literal('delete'),
 		id: nonEmptyShort,
-		mode: z.enum(['subtree', 'onlySelf']).optional()
+		mode: z.enum(['subtree', 'onlySelf']).optional(),
+		rangePolicy: z.enum(['reject', 'adjust']).optional()
 	}),
 	z.strictObject({
 		type: z.literal('duplicate'),
@@ -267,6 +368,56 @@ export const mindmapOperationSchema = z.discriminatedUnion('type', [
 		id: nonEmptyShort.describe('源节点 ID'),
 		targetId: nonEmptyShort.describe('目标节点 ID'),
 		text: z.string().regex(/\S/).min(1).max(200).nullable().describe('关联线文案，null 表示删除')
+	}),
+	z.strictObject({
+		type: z.literal('updateAnnotation'),
+		id: nonEmptyShort,
+		text: z.string().regex(/\S/).min(1).max(200).nullable().optional(),
+		style: annotationStyleSchema.optional(),
+		resetStyle: z.boolean().optional()
+	}),
+	z.strictObject({
+		type: z.literal('upsertSummary'),
+		summaryId: nonEmptyShort.optional(),
+		startTopicId: nonEmptyShort.optional(),
+		endTopicId: nonEmptyShort.optional(),
+		text: z.string().regex(/\S/).min(1).max(200).optional(),
+		style: summaryStyleSchema.optional(),
+		resetStyle: z.boolean().optional()
+	}),
+	z.strictObject({
+		type: z.literal('deleteSummary'),
+		summaryId: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('upsertOutBorder'),
+		outBorderId: nonEmptyShort.optional(),
+		startTopicId: nonEmptyShort.optional(),
+		endTopicId: nonEmptyShort.optional(),
+		text: z.string().max(200).nullable().optional(),
+		style: outBorderStyleSchema.optional(),
+		resetStyle: z.boolean().optional()
+	}),
+	z.strictObject({
+		type: z.literal('deleteOutBorder'),
+		outBorderId: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('upsertRelation'),
+		relationId: nonEmptyShort.optional(),
+		sourceId: nonEmptyShort.optional(),
+		targetId: nonEmptyShort.optional(),
+		text: z.string().max(200).nullable().optional(),
+		style: relationStyleSchema.optional(),
+		resetStyle: z.boolean().optional()
+	}),
+	z.strictObject({
+		type: z.literal('reverseRelation'),
+		relationId: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('deleteRelation'),
+		relationId: nonEmptyShort
 	})
 ])
 
@@ -422,6 +573,7 @@ const search = {
 const history = { mindId: id, snapshotId: id.optional(), changeId: id.optional(), mapId: id.optional() }
 const plan = { ...write, dryRun: z.boolean(), planId: id.optional() }
 const format = z.enum(['pdf', 'xmind'])
+const prepareFormat = z.enum(['pdf', 'xmind', 'png', 'jpeg', 'webp', 'gif'])
 export const toolInputs = {
 	create_mindmap: z.strictObject({ ...createMindmapInputShape, ...write, timeZone }),
 	create_flowchart: z.strictObject({ ...createFlowchartInputShape, ...write }),
@@ -429,7 +581,7 @@ export const toolInputs = {
 	edit_flowchart: z.strictObject({ ...editFlowchartInputShape, ...edit }),
 	get_diagram: z.strictObject({
 		...getDiagramInputShape, includeTasks: z.boolean().optional(), includeRelations: z.boolean().optional(),
-		include: z.array(z.enum(['base', 'style', 'canvasConfig'])).min(1).max(3).optional(),
+		include: z.array(z.enum(['base', 'style', 'canvasConfig', 'richText', 'media', 'overlays'])).min(1).max(6).optional(),
 		historyOffset: z.number().int().nonnegative().optional(), rootId: id.optional(), cursor: z.string().max(2048).optional(),
 		fields: z.array(z.enum(['text', 'comment', 'annotation', 'tag', 'isTask', 'taskValue', 'taskProgress', 'taskStatus', 'taskPriority', 'taskStartAt', 'taskDueAt', 'link', 'shape', 'laneId', 'customStyle'])).min(1).optional(),
 		limit: z.number().int().min(1).max(200).optional(), nodeIds: z.array(id).min(1).max(200).optional(),
@@ -470,7 +622,7 @@ export const toolInputs = {
 	compose_mindmaps: z.strictObject({ ...plan, mode: z.enum(['merge', 'split']), sources: z.array(z.strictObject({
 		mindId: id, mapId: id, rootIds: z.array(id).min(1).max(300), revision: id
 	})).min(1).max(10), targetFolderId: id.optional(), name: manage.name.unwrap(), externalRefsPolicy: z.enum(['reject', 'omit']).optional(), timeZone }),
-	prepare_file: z.strictObject({ ...write, format, purpose: z.literal('import'), size: z.number().int().positive().max(16777216), digest: z.string().regex(/^[a-f0-9]{64}$/).optional() }),
+	prepare_file: z.strictObject({ ...write, format: prepareFormat, purpose: z.enum(['import', 'image']), size: z.number().int().positive().max(16777216), digest: z.string().regex(/^[a-f0-9]{64}$/).optional() }),
 	import_diagram: z.strictObject({ ...plan, fileId: id, format, sheetIds: z.array(id).min(1).max(20).optional(), folderId: id.optional(), name: manage.name }),
 	get_job: z.strictObject({ jobId: id }),
 	cancel_job: z.strictObject({ ...write, jobId: id })
@@ -488,6 +640,18 @@ export function validateIntent(tool: Tool, input: Record<string, any>) {
 	}
 	if (input.mindId === '.' || input.mindId === '..') fail('mindId', '无效 ID')
 	if (tool === 'create_mindmap' && !!input.tree === !!input.markdown) fail('tree', 'tree 与 markdown 必须二选一')
+	if (tool === 'create_mindmap' && input.tree) {
+		const checkTreeNode = (node: any, path: string) => {
+			if (!node || typeof node !== 'object') return
+			if (node.comment !== undefined && node.commentMarkdown !== undefined) fail(`${path}.commentMarkdown`, 'comment 与 commentMarkdown 互斥')
+			if (Array.isArray(node.children)) node.children.forEach((child: any, idx: number) => checkTreeNode(child, `${path}.children.${idx}`))
+		}
+		checkTreeNode(input.tree, 'tree')
+	}
+	if (tool === 'prepare_file') {
+		if (input.purpose === 'import' && !['pdf', 'xmind'].includes(input.format)) fail('format', '导入仅支持 pdf 或 xmind 格式')
+		if (input.purpose === 'image' && !['png', 'jpeg', 'webp', 'gif'].includes(input.format)) fail('format', '图片上传仅支持 png、jpeg、webp 或 gif 格式')
+	}
 	if (tool === 'create_flowchart') {
 		if (!!input.nodes === !!input.mermaid || (input.mermaid && input.edges)) fail('nodes', 'nodes/edges 与 mermaid 必须二选一')
 		const pool = input.swimlane
@@ -524,6 +688,29 @@ export function validateIntent(tool: Tool, input: Record<string, any>) {
 		}
 		if (op.properties?.marks !== undefined && op.properties?.marksPatch !== undefined) {
 			fail(`operations.${i}.properties.marksPatch`, 'marks 与 marksPatch 互斥')
+		}
+		if (op.properties?.comment !== undefined && op.properties?.commentMarkdown !== undefined) {
+			fail(`operations.${i}.properties.commentMarkdown`, 'comment 与 commentMarkdown 互斥')
+		}
+		if (op.type === 'updateAnnotation') {
+			const hasStyle = op.style && Object.keys(op.style).length > 0
+			if (op.style && !Object.keys(op.style).length) fail(`operations.${i}.style`, 'style 不能为空')
+			if (op.text === undefined && !hasStyle && op.resetStyle !== true) fail(`operations.${i}`, 'updateAnnotation 更新内容不能为空')
+		}
+		if (op.type === 'upsertSummary') {
+			if (op.style && !Object.keys(op.style).length) fail(`operations.${i}.style`, 'style 不能为空')
+			if (!op.summaryId && (!op.startTopicId || !op.endTopicId)) fail(`operations.${i}`, '新建概要须同时提供 startTopicId 与 endTopicId')
+			if ((op.startTopicId !== undefined) !== (op.endTopicId !== undefined)) fail(`operations.${i}`, 'startTopicId 与 endTopicId 须成对提供')
+		}
+		if (op.type === 'upsertOutBorder') {
+			if (op.style && !Object.keys(op.style).length) fail(`operations.${i}.style`, 'style 不能为空')
+			if (!op.outBorderId && (!op.startTopicId || !op.endTopicId)) fail(`operations.${i}`, '新建外框须同时提供 startTopicId 与 endTopicId')
+			if ((op.startTopicId !== undefined) !== (op.endTopicId !== undefined)) fail(`operations.${i}`, 'startTopicId 与 endTopicId 须成对提供')
+		}
+		if (op.type === 'upsertRelation') {
+			if (op.style && !Object.keys(op.style).length) fail(`operations.${i}.style`, 'style 不能为空')
+			if (!op.relationId && (!op.sourceId || !op.targetId)) fail(`operations.${i}`, '新建关联线须同时提供 sourceId 与 targetId')
+			if ((op.sourceId !== undefined) !== (op.targetId !== undefined)) fail(`operations.${i}`, 'sourceId 与 targetId 须成对提供')
 		}
 	})
 	if (tool === 'search_nodes' && !['q', 'mindIds', 'mapIds', 'tags', 'folderId', 'kind', 'task'].some(k => input[k])) fail('q', '请指定检索条件')

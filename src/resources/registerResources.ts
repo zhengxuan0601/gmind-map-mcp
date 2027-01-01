@@ -1,5 +1,5 @@
-import type { McpServer, ReadResourceCallback } from '@modelcontextprotocol/sdk/server/mcp.js'
-import { ListResourcesRequestSchema } from '@modelcontextprotocol/sdk/types.js'
+import { ResourceTemplate, type McpServer, type ReadResourceCallback } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { ListResourcesRequestSchema, ListResourceTemplatesRequestSchema } from '@modelcontextprotocol/sdk/types.js'
 import {
 	ALL_THEMES,
 	FLOWCHART_DIRECTIONS,
@@ -78,28 +78,61 @@ function buildStructureFamilyEntries(remoteStructures?: string[]) {
 	})
 }
 
+async function fetchRemoteCatalogAssetsCategory(
+	deps: ResourceRegistryDependencies,
+	kind: string,
+	category: string,
+	page: number,
+	pageSize: number,
+	signal: AbortSignal
+): Promise<OpenCatalogSectionResponse | null> {
+	try {
+		const client = await deps.getClient(signal)
+		if (!client) {
+			return null
+		}
+		return await client.getCatalogAssetsCategory(kind, category, page, pageSize)
+	} catch (error) {
+		if (error instanceof GimiMindApiError && (error.errorCode === 'FEATURE_UNAVAILABLE' || error.errorCode === 'INVALID_ENUM' || error.status === 400)) {
+			throw error
+		}
+		logger.warn(`Failed to fetch remote catalog assets "${kind}/${category}", falling back to built-in Canvas Spec`, error)
+		return null
+	}
+}
+
 const C1_RESOURCE_URIS = new Set([
 	'gimimind://catalog/mindmap-shapes',
 	'gimimind://catalog/markers',
 	'gimimind://catalog/styles'
 ])
 
-async function isCanvasSpecEnabled(deps: ResourceRegistryDependencies, signal?: AbortSignal): Promise<boolean> {
+const C2_MEDIA_RESOURCE_URIS = new Set([
+	'gimimind://catalog/assets'
+])
+
+async function getCatalogFeatureFlags(
+	deps: ResourceRegistryDependencies,
+	signal?: AbortSignal
+): Promise<{ canvasSpec: boolean; canvasC2Media: boolean }> {
 	try {
 		const client = await deps.getClient(signal)
 		if (!client) {
-			return true
+			return { canvasSpec: true, canvasC2Media: true }
 		}
 		const caps = await client.getCapabilities()
 		if (caps?.features && typeof caps.features === 'object') {
-			return caps.features.canvasSpec === true
+			return {
+				canvasSpec: caps.features.canvasSpec === true,
+				canvasC2Media: caps.features.canvasC2Media === true
+			}
 		}
-		return false
+		return { canvasSpec: false, canvasC2Media: false }
 	} catch (error) {
 		if (error instanceof GimiMindApiError && error.status === 404) {
-			return false
+			return { canvasSpec: false, canvasC2Media: false }
 		}
-		return true
+		return { canvasSpec: true, canvasC2Media: true }
 	}
 }
 
@@ -343,12 +376,132 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 		}
 	)
 
+	addResource(
+		'gimimind-catalog-assets',
+		'gimimind://catalog/assets',
+		{
+			title: 'GimiMind 贴纸与插画资产分类摘要',
+			description: '返回内置贴纸与插画的分类列表与数量，具体分页条目请按模板 gimimind://catalog/assets/{kind}/{category} 读取。',
+			mimeType: 'application/json'
+		},
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalogSection(deps, 'assets', signal)
+			const payload = remote
+				? { source: 'server', ...remote }
+				: {
+					source: 'fallback',
+					specVersion: CANVAS_SPEC.specVersion,
+					sha256: CANVAS_SPEC.sha256,
+					section: 'assets',
+					uriTemplate: 'gimimind://catalog/assets/{kind}/{category}',
+					stickers: {
+						total: CANVAS_SPEC.assets.stickers.items.length,
+						categories: CANVAS_SPEC.assets.stickers.categories
+					},
+					illustrations: {
+						total: CANVAS_SPEC.assets.illustrations.items.length,
+						categories: CANVAS_SPEC.assets.illustrations.categories
+					}
+				}
+			return {
+				contents: [
+					{
+						uri: uri.href,
+						mimeType: 'application/json',
+						text: JSON.stringify(payload, null, 2)
+					}
+				]
+			}
+		}
+	)
+
+	const assetsTemplateMeta = {
+		uriTemplate: 'gimimind://catalog/assets/{kind}/{category}',
+		name: 'gimimind-catalog-assets-category',
+		title: 'GimiMind 贴纸与插画分类分页目录',
+		description: '按 kind（sticker | illustration）和 category 分页返回合法 assetKey、中文标签与默认尺寸，支持 ?page=&pageSize= 分页参数。',
+		mimeType: 'application/json'
+	}
+
+	server.registerResource(
+		assetsTemplateMeta.name,
+		new ResourceTemplate(assetsTemplateMeta.uriTemplate, { list: undefined }),
+		{
+			title: assetsTemplateMeta.title,
+			description: assetsTemplateMeta.description,
+			mimeType: assetsTemplateMeta.mimeType
+		},
+		async (uri, variables, { signal }) => {
+			const kind = String(variables.kind ?? '').trim()
+			const rawCategory = String(variables.category ?? '').trim()
+			const category = rawCategory.split('?')[0]
+			const pageParam = uri.searchParams.get('page')
+			const pageSizeParam = uri.searchParams.get('pageSize')
+			const page = pageParam && /^\d+$/.test(pageParam) ? Math.max(1, Number(pageParam)) : 1
+			const pageSize = pageSizeParam && /^\d+$/.test(pageSizeParam) ? Math.min(100, Math.max(1, Number(pageSizeParam))) : 50
+			const remote = await fetchRemoteCatalogAssetsCategory(deps, kind, category, page, pageSize, signal)
+			let payload: Record<string, unknown>
+			if (remote) {
+				payload = { source: 'server', ...remote }
+			} else {
+				if (kind !== 'sticker' && kind !== 'illustration') {
+					throw new GimiMindApiError({ status: 400, errorCode: 'INVALID_ENUM', message: `不支持的资产类别：${kind}` })
+				}
+				const group = kind === 'sticker' ? CANVAS_SPEC.assets.stickers : CANVAS_SPEC.assets.illustrations
+				const catMeta = group.categories.find(item => item.category === category)
+				if (!catMeta) {
+					throw new GimiMindApiError({ status: 400, errorCode: 'INVALID_ENUM', message: `不支持的资产分类：${category}` })
+				}
+				const filtered = group.items.filter(item => item.category === category)
+				const start = (page - 1) * pageSize
+				const slice = filtered.slice(start, start + pageSize)
+				payload = {
+					source: 'fallback',
+					specVersion: CANVAS_SPEC.specVersion,
+					sha256: CANVAS_SPEC.sha256,
+					kind,
+					category,
+					label: catMeta.label,
+					total: filtered.length,
+					page,
+					pageSize,
+					hasMore: start + slice.length < filtered.length,
+					items: slice.map(item => ({
+						assetKey: item.assetKey,
+						label: item.label,
+						categoryLabel: item.categoryLabel,
+						width: item.width,
+						height: item.height
+					}))
+				}
+			}
+			return {
+				contents: [
+					{
+						uri: uri.href,
+						mimeType: 'application/json',
+						text: JSON.stringify(payload, null, 2)
+					}
+				]
+			}
+		}
+	)
+
 	server.server.setRequestHandler(ListResourcesRequestSchema, async (_request, extra) => {
-		const includeC1 = await isCanvasSpecEnabled(deps, extra?.signal)
+		const flags = await getCatalogFeatureFlags(deps, extra?.signal)
 		return {
-			resources: includeC1
-				? registeredList
-				: registeredList.filter(item => !C1_RESOURCE_URIS.has(item.uri))
+			resources: registeredList.filter(item => {
+				if (C1_RESOURCE_URIS.has(item.uri)) return flags.canvasSpec
+				if (C2_MEDIA_RESOURCE_URIS.has(item.uri)) return flags.canvasC2Media
+				return true
+			})
+		}
+	})
+
+	server.server.setRequestHandler(ListResourceTemplatesRequestSchema, async (_request, extra) => {
+		const flags = await getCatalogFeatureFlags(deps, extra?.signal)
+		return {
+			resourceTemplates: flags.canvasC2Media ? [assetsTemplateMeta] : []
 		}
 	})
 }

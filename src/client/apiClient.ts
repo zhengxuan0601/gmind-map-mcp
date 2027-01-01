@@ -363,6 +363,72 @@ function detectClientC1Usage(tool: Tool, args: Record<string, any>): { needsC1No
 	return { needsC1Node, needsC1Canvas }
 }
 
+const C2_RICH_TEXT_PROP_KEYS = new Set(['textRuns', 'commentMarkdown'])
+const C2_MEDIA_PROP_KEYS = new Set(['image'])
+const C2_OVERLAY_OPS = new Set([
+	'updateAnnotation',
+	'upsertSummary',
+	'deleteSummary',
+	'upsertOutBorder',
+	'deleteOutBorder',
+	'upsertRelation',
+	'reverseRelation',
+	'deleteRelation'
+])
+
+function inspectC2Props(props: Record<string, unknown> | undefined): { needsC2RichText: boolean; needsC2Media: boolean } {
+	let needsC2RichText = false
+	let needsC2Media = false
+	if (!props || typeof props !== 'object') return { needsC2RichText, needsC2Media }
+	for (const key of Object.keys(props)) {
+		if (C2_RICH_TEXT_PROP_KEYS.has(key)) needsC2RichText = true
+		if (C2_MEDIA_PROP_KEYS.has(key)) needsC2Media = true
+	}
+	return { needsC2RichText, needsC2Media }
+}
+
+function inspectC2Tree(node: Record<string, unknown> | undefined): { needsC2RichText: boolean; needsC2Media: boolean } {
+	let needsC2RichText = false
+	let needsC2Media = false
+	if (!node || typeof node !== 'object') return { needsC2RichText, needsC2Media }
+	const self = inspectC2Props(node)
+	needsC2RichText ||= self.needsC2RichText
+	needsC2Media ||= self.needsC2Media
+	if (Array.isArray(node.children)) {
+		for (const child of node.children as Array<Record<string, unknown>>) {
+			const hit = inspectC2Tree(child)
+			needsC2RichText ||= hit.needsC2RichText
+			needsC2Media ||= hit.needsC2Media
+		}
+	}
+	return { needsC2RichText, needsC2Media }
+}
+
+function detectClientC2Usage(tool: Tool, args: Record<string, any>): { needsC2RichText: boolean; needsC2Media: boolean; needsC2Overlay: boolean } {
+	let needsC2RichText = false
+	let needsC2Media = false
+	let needsC2Overlay = false
+	if (tool === 'create_mindmap' && args.tree) {
+		const hit = inspectC2Tree(args.tree)
+		needsC2RichText = hit.needsC2RichText
+		needsC2Media = hit.needsC2Media
+	} else if (tool === 'prepare_file' && args.purpose === 'image') {
+		needsC2Media = true
+	} else if (tool === 'edit_mindmap') {
+		for (const op of (args.operations || []) as Array<Record<string, any>>) {
+			if (!op || typeof op !== 'object') continue
+			if (C2_OVERLAY_OPS.has(op.type)) needsC2Overlay = true
+			if ((op.type === 'move' || op.type === 'delete') && op.rangePolicy !== undefined) needsC2Media = true
+			if ((op.type === 'add' || op.type === 'update') && op.properties) {
+				const hit = inspectC2Props(op.properties)
+				needsC2RichText ||= hit.needsC2RichText
+				needsC2Media ||= hit.needsC2Media
+			}
+		}
+	}
+	return { needsC2RichText, needsC2Media, needsC2Overlay }
+}
+
 function validateCreated(result: CreatedDiagramResponse): CreatedDiagramResponse {
 	requireResult([result.mindId, result.mapId, result.editUrl].every(nonEmpty) &&
 		Number.isSafeInteger(result.nodeCount) && result.nodeCount > 0, '创建')
@@ -671,10 +737,12 @@ export class GimiMindApiClient {
 			prepare_file: ['03E', 'files'], import_diagram: ['03E', 'imports'], export_diagram: ['03E', target + '/export'],
 			get_job: ['jobs', 'jobs/' + encodeURIComponent(args.jobId)], cancel_job: ['jobs', 'jobs/' + encodeURIComponent(args.jobId) + '/cancel']
 		}
-		const route = paths[tool]
+		const route = tool === 'prepare_file' && args.purpose === 'image'
+			? ['canvasC2Media', 'files'] as [string, string]
+			: paths[tool]
 		if (route) {
 			const enabled = caps.features[route[0]] ?? (route[0] === 'historyRead' && caps.features['03C'])
-			if (!enabled || (args.format && !caps.features[args.format])) throw unavailable()
+			if (!enabled || (args.format && args.purpose !== 'image' && !caps.features[args.format])) throw unavailable()
 			if (tool === 'list_history') return get(tool, route[1], body)
 			if (tool === 'get_job') {
 				const result = await get(tool, route[1])
@@ -690,11 +758,25 @@ export class GimiMindApiClient {
 		if (['create_mindmap', 'edit_mindmap', 'get_diagram'].includes(tool) &&
 			(args.includeTasks || args.timeZone || args.tree && /"taskDueAt"\s*:/.test(JSON.stringify(args.tree)) ||
 				args.fields?.some((field: string) => ['taskPriority', 'taskStartAt'].includes(field)) || /"(taskStartAt|taskPriority|taskProgress|taskStatus)"\s*:/.test(JSON.stringify(body))) && !caps.features['03B']) throw unavailable()
-		if (tool === 'get_diagram' && args.include?.length && !(caps.features.canvasSpec || caps.features.canvasC1Node || caps.features.canvasC1Canvas)) throw unavailable()
+		if (tool === 'get_diagram' && args.include?.length) {
+			const c1Enabled = Boolean(caps.features.canvasSpec || caps.features.canvasC1Node || caps.features.canvasC1Canvas)
+			const anyProj = c1Enabled || Boolean(caps.features.canvasC2RichText || caps.features.canvasC2Media || caps.features.canvasC2Overlay)
+			if (args.include.includes('base') && !anyProj) throw unavailable()
+			if ((args.include.includes('style') || args.include.includes('canvasConfig')) && !c1Enabled) throw unavailable()
+			if (args.include.includes('richText') && !caps.features.canvasC2RichText) throw unavailable()
+			if (args.include.includes('media') && !caps.features.canvasC2Media) throw unavailable()
+			if (args.include.includes('overlays') && !caps.features.canvasC2Overlay) throw unavailable()
+		}
 		if (['create_mindmap', 'create_flowchart', 'edit_mindmap', 'edit_flowchart', 'manage_sheet'].includes(tool)) {
 			const c1 = detectClientC1Usage(tool, args)
 			if (c1.needsC1Node && !caps.features.canvasC1Node) throw unavailable()
 			if (c1.needsC1Canvas && !caps.features.canvasC1Canvas) throw unavailable()
+		}
+		if (['create_mindmap', 'edit_mindmap', 'prepare_file'].includes(tool)) {
+			const c2 = detectClientC2Usage(tool, args)
+			if (c2.needsC2RichText && !caps.features.canvasC2RichText) throw unavailable()
+			if (c2.needsC2Media && !caps.features.canvasC2Media) throw unavailable()
+			if (c2.needsC2Overlay && !caps.features.canvasC2Overlay) throw unavailable()
 		}
 		const feature = route ? route[0] : tool === 'manage_sheet' ? 'canvasC1Sheet' : tool.includes('share') ? '02D' : /^(create|edit)_/.test(tool) ? '02B' : '02C'
 		if (tool.startsWith('edit_') && caps.features.edit !== true) throw unavailable()
@@ -808,6 +890,17 @@ export class GimiMindApiClient {
 			auth: true
 		})
 		requireResult(isPlainObject(result), '目录分段')
+		return result
+	}
+
+	async getCatalogAssetsCategory(kind: string, category: string, page?: number, pageSize?: number): Promise<OpenCatalogSectionResponse> {
+		const result = await this.request<OpenCatalogSectionResponse>({
+			method: 'GET',
+			path: `/open/catalog/assets/${encodeURIComponent(kind)}/${encodeURIComponent(category)}`,
+			query: { page, pageSize },
+			auth: true
+		})
+		requireResult(isPlainObject(result), '资产分类目录')
 		return result
 	}
 

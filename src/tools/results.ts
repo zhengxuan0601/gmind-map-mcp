@@ -4,14 +4,35 @@ import { GimiMindApiError, formatApiErrorForUser } from '../client/errors.js'
 import type { Tool } from './schemas.js'
 import { descriptions } from './contracts.js'
 
-export function errorResult(error: unknown, requestId?: string): CallToolResult {
+export function errorResult(
+	error: unknown,
+	requestId?: string,
+	context?: { tool?: Tool; raw?: Record<string, any> }
+): CallToolResult {
 	let info: Record<string, unknown>
 	if (error instanceof ZodError) {
 		const issue = error.issues[0]
 		const unknown = issue.code === 'unrecognized_keys'
 		const fieldPath = [...issue.path, ...(unknown ? [issue.keys[0]] : [])].join('.')
 		const index = /^operations\.(\d+)/.exec(fieldPath)
-		info = { operationIndex: index ? Number(index[1]) : undefined, errorCode: unknown ? 'UNSUPPORTED_FIELD' : 'INVALID_ARGUMENT', fieldPath, message: issue.message }
+		const isUnsafeImage = /(?:^|\.)image(?:\.|$)/.test(fieldPath) && (
+			issue.code === 'invalid_union_discriminator' ||
+			(/(?:^|\.)image$/.test(fieldPath) && issue.code === 'invalid_type') ||
+			(unknown && issue.keys.includes('url'))
+		)
+		const isInvalidImageUpload = context?.tool === 'prepare_file' &&
+			context.raw?.purpose === 'image' &&
+			(fieldPath === 'size' || fieldPath === 'format')
+		info = {
+			operationIndex: index ? Number(index[1]) : undefined,
+			errorCode: (isUnsafeImage || isInvalidImageUpload) ? 'INVALID_ASSET' : unknown ? 'UNSUPPORTED_FIELD' : 'INVALID_ARGUMENT',
+			fieldPath,
+			message: isUnsafeImage
+				? '禁止传入外部图片 URL，请使用贴纸/插画 assetKey 或经 prepare_file 上传后的 assetId'
+				: isInvalidImageUpload
+					? (fieldPath === 'size' ? '图片大小不能超过 5 MiB' : '图片上传仅支持 png、jpeg、webp 或 gif 格式')
+					: issue.message
+		}
 	} else {
 		const api = error instanceof GimiMindApiError ? error : undefined
 		info = { errorCode: api?.errorCode ?? 'REQUEST_FAILED', message: formatApiErrorForUser(error), retryAfter: api?.retryAfter, ...api?.details }

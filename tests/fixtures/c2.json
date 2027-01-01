@@ -1,0 +1,144 @@
+{
+  "specSha256": "12d78351fba659480c88a4c1ae8855d5d21f10ff9cf961db3a6e4d6c4baa2e21",
+  "textRunsSample": [
+    { "text": "核心指标：" },
+    {
+      "text": "转化率 ",
+      "style": {
+        "fontWeight": "bold",
+        "fontStyle": "italic",
+        "underline": true,
+        "strikethrough": false,
+        "color": "#E53935",
+        "textBackgroundColor": "#FFF3CD",
+        "fontSize": 18,
+        "fontFamily": "微软雅黑, 'Microsoft YaHei'"
+      }
+    },
+    {
+      "text": "+18%",
+      "style": {
+        "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+        "fontSize": 18,
+        "textBackgroundColor": "#fff3cd",
+        "color": "#e53935",
+        "strikethrough": false,
+        "underline": true,
+        "fontStyle": "italic",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "text": "（已达标）",
+      "style": {
+        "strikethrough": true,
+        "textBackgroundColor": "#ffffff00"
+      }
+    }
+  ],
+  "textRunsRenameCase": {
+    "initialText": "项目A：核心交付",
+    "initialRuns": [
+      { "text": "项目A：" },
+      {
+        "text": "核心",
+        "style": {
+          "fontWeight": "bold",
+          "color": "#e53935",
+          "textBackgroundColor": "#fff3cd"
+        }
+      },
+      { "text": "交付" }
+    ],
+    "renamedText": "项目A：核心里程碑"
+  },
+  "commentMarkdownValid": "本季度核心进展：**转化率提升**，*留存稳定*，__重点关注__。\n\n- 完成接口联调\n- 通过安全审计\n\n1. 发布灰度版本\n2. 观察监控指标",
+  "commentMarkdownExpectedHtml": "<p>本季度核心进展：<strong>转化率提升</strong>，<em>留存稳定</em>，<u>重点关注</u>。</p><ul><li>完成接口联调</li><li>通过安全审计</li></ul><ol><li>发布灰度版本</li><li>观察监控指标</li></ol>",
+  "commentXssPayloads": [
+    "<script>alert(1)</script>",
+    "<img src=x onerror=alert(1)>",
+    "<p style=\"color:red\">hi</p>",
+    "[x](javascript:alert(1))",
+    "<svg onload=alert(1)>",
+    "<u onclick=alert(1)>hi</u>"
+  ],
+  "legacyCommentHtml": "<div><span style=\"color:#333\">旧版备注正文</span></div><p>保留段落</p>",
+  "stickerAsset": {
+    "source": "sticker",
+    "assetKey": "sticker:business/target",
+    "position": "left",
+    "width": 48,
+    "height": 48
+  },
+  "illustrationAsset": {
+    "source": "illustration",
+    "assetKey": "illustration:productivity/computer",
+    "position": "bottom"
+  },
+  "invalidAssets": {
+    "externalUrlAsKey": {
+      "source": "sticker",
+      "assetKey": "https://evil.example.com/a.png"
+    },
+    "unknownKey": {
+      "source": "sticker",
+      "assetKey": "sticker:business/not-exist"
+    }
+  },
+  "annotationStyle": {
+    "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+    "fontSize": 16,
+    "textColor": "#1f2329",
+    "backgroundColor": "#fff3cdcc"
+  },
+  "summaryStyle": {
+    "lineShape": "curve",
+    "lineColor": "#2563eb",
+    "topicShape": "circleRect",
+    "width": 180,
+    "topicFill": "#eff6ff",
+    "topicStrokeColor": "#2563eb",
+    "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+    "fontSize": 14,
+    "textColor": "#1e3a8a",
+    "textDecoration": "underline",
+    "fontWeight": "bold",
+    "fontStyle": "italic",
+    "align": "center",
+    "isRough": true
+  },
+  "outBorderStyle": {
+    "backgroundColor": "#10b981",
+    "lineStyle": "long-dashed-dot",
+    "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+    "fontSize": 14,
+    "textColor": "#ffffff",
+    "isRough": true
+  },
+  "relationStyle1": {
+    "lineShape": "curved",
+    "lineWidth": 3,
+    "startPointShape": "arrow-end-dot",
+    "endPointShape": "arrow-end-triangle",
+    "lineColor": "#e53935",
+    "lineStyle": "dashed",
+    "isRough": false,
+    "isAnimated": true,
+    "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+    "fontSize": 14,
+    "textColor": "#e53935"
+  },
+  "relationStyle2": {
+    "lineShape": "rounded-zigzag",
+    "lineWidth": 2,
+    "startPointShape": "arrow-none",
+    "endPointShape": "arrow-end-diamond",
+    "lineColor": "#2563eb",
+    "lineStyle": "solid",
+    "isRough": true,
+    "isAnimated": false,
+    "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+    "fontSize": 12,
+    "textColor": "#1f2329"
+  }
+}

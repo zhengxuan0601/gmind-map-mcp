@@ -1,9 +1,13 @@
-# GimiMind MCP 画布全能力覆盖 — 第一期（C1）实施进展与验收报告
+# GimiMind MCP 画布全能力覆盖 — 实施进展与验收报告（第一期 C1 / 第二期 C2）
 
-- **实施日期**：2026-12-31
-- **实施范围**：第一期（C1），涵盖 **C1A ～ C1F**（跨 `gmind-map-front` / `gmind-map-server` / `gmind-map-mcp` 三仓开发、单测与隔离联调）
-- **当前状态**：**Phase 1（C1）全部完成，G-C1 门禁全部通过（已停止于第一期，未启动第二期）**
+- **最新更新日期**：2027-01-01
+- **当前实施范围**：第一期（C1，已完成） + **第二期（C2，涵盖 C2A ～ C2F 跨 `gmind-map-front` / `gmind-map-server` / `gmind-map-mcp` 三仓开发、单测与隔离联调）**
+- **当前状态**：**Phase 1（C1）与 Phase 2（C2）全部完成，G-C1 / G-C2 门禁全部通过（已停止于第二期，未启动第三期 C3）**
 - **生产 / 发布 / Git 状态**：未操作生产环境、未发布包、未提交或推送 Git
+
+---
+
+# 第一期（C1）实施进展与验收报告（2026-12-31 · G-C1 PASS）
 
 ---
 
@@ -163,4 +167,175 @@
   - S：`tsc --noEmit` + `jest --runInBand`（13/13 套件，133/133 通过）退出 `0`；
   - F：`eslint` + `exportCanvasSpec.mjs --sync --check` + `node --test`（183/183 通过）+ `npm run build:ssr` 均退出 `0`；
   - 隔离双实例 + Chrome 实测：`isolatedV02.mjs`（C1 开关全关，1m16s，exit `0`）与升级后 `isolatedCanvasLab.mjs`（含实时 Yjs 编辑/撤销与 `pageErrors: 0, consoleErrors: 0`，21s，exit `0`）全部通过。
-- **G-C1 结论**：**通过（PASS）**。第一期（C1A ～ C1F）达到准出标准，停留在第一期，未启动第二期（C2），未操作生产环境、未发布、未提交或推送 Git。
+- **G-C1 结论**：**通过（PASS）**。第一期（C1A ～ C1F）通过独立审查与关口验收，作为第二期（C2）前置基准。
+
+---
+
+# 第二期（C2）实施进展与验收报告（2027-01-01 · G-C2 PASS）
+
+- **实施日期**：2027-01-01
+- **前置门禁核验**：已核对 G-C1 为 **PASS** 后再启动第二期（C2A ～ C2F）。
+- **范围与红线边界**：仅实施 C2A ～ C2F；完成后停在第二期，未启动第三期（C3）；未操作生产环境、未发布包、未提交或推送 Git。
+
+---
+
+## 一、核心红线核查结果（C2）
+
+| 红线要求 | 验证结果 | 证据 |
+| --- | --- | --- |
+| 1. C2 独立开关（`canvasC2RichText`、`canvasC2Media`、`canvasC2Overlay`）默认全 `false`，开关关闭时 V0.1/V0.2/V0.3 与 C1 零变化 | **通过** | `S/src/environments/index.ts` 与 `open-contract.ts` 新增三组独立开关且默认全 `false`。开关全关时 `isolatedV02.mjs`（V0.1/V0.2 + 0.1.0 旧客户端，exit `0`）与 `isolatedCanvasLab.mjs`（C1 ON / C2 OFF，exit `0`）100% 通过；C2 全量新字段/操作/资源模板/图片上传入口在开关关闭时均显式返回 `400 FEATURE_UNAVAILABLE` 且零写入。 |
+| 2. 严禁任意原始 HTML 与外部不可信图片 URL | **通过** | `S/src/module/open/spec/rich-comment.codec.ts` 仅接受受限 Markdown 并编译为零属性 WangEditor 白名单 HTML（`p/br/strong/em/u/ul/ol/li`），XSS/危险标签/`javascript:` 协议/原始 HTML 均返回 `400 UNSAFE_RICH_TEXT`；贴纸/插画仅接受 Canvas Spec `assetKey`，拒绝任意 `http(s)://`/`data:` URL（`400 INVALID_ASSET`）；本地图片经 `prepare_file(purpose='image')` 魔数校验（PNG/JPEG/WebP/GIF）、≤5 MiB、≤4096×4096、归属权隔离，并由 `/api/v1/open/assets/:assetId` 附 `X-Content-Type-Options: nosniff` 与 `Content-Security-Policy: default-src 'none'; sandbox` 受控提供。 |
+| 3. 既有 `comment`、`summary`、`outBorder`、`relate` 旧操作 100% 向后兼容；不污染网页端 AI 聊天契约 | **通过** | `TC-REG-06` / `TC-REG-07` 与 S/M 单测及隔离联调证实旧语法与 C2 一等覆盖物操作可混用，老文档无幽灵 diff 并正确投影 `legacy:` ID；`git diff` 核验 `S/src/module/ai/ai-editor-contract.ts` 与 `F/src/pages/mind-map/utils/ai/aiEditorContract.ts` 零改动。 |
+
+---
+
+## 二、模块实施状态（C2A ～ C2F）
+
+| 模块 | 状态 | 核心实现摘要 |
+| --- | --- | --- |
+| **C2A** 节点局部富文本 `textRuns` 与 `reconcileTopicRuns` | **完成** | 在 `S/src/module/open/spec/canvas-c2-validator.ts` 实现 `validateAndNormalizeTextRuns`（相邻同样式自动合并、空段丢弃、白名单样式字段与 6/8 位 hex 校验、总长度 ≤200）及 100% 对齐前端 `F/src/pages/mind-map/utils/topicTextRuns.js` 的 `reconcileTopicRuns`（`rename` 时按首尾公共前后缀保留局部样式）；`server-mind-op.engine.ts` 支持 `properties.textRuns` 写入、`textRuns: null` 清空局部样式及与 `text` 同步；扩展 `get_diagram(include=['richText'])` 返回 `textRuns`、`commentMarkdown`、`commentHasUnsupportedHtml` 与 `latex`。 |
+| **C2B** 受限 Markdown ↔ WangEditor 白名单 HTML 双向转换与安全拦截 | **完成** | 新增 `S/src/module/open/spec/rich-comment.codec.ts`，确定性实现受限 Markdown（段落、软换行、`**加粗**`、`*斜体*`、`__下划线__`、嵌套样式、无序/有序列表）与零属性 WangEditor 白名单 HTML 双向编译；拦截所有原始 HTML、脚本、内联事件、危险协议与链接注入（`400 UNSAFE_RICH_TEXT`）；禁止同条混用 `comment` 与 `commentMarkdown`；`open-index.service.ts` 接入 `extractRichCommentPlainText` 确保纯文本搜索命中语义正文而非 HTML 标签；历史含非白名单标签的旧备注保持无损读取并标记 `commentHasUnsupportedHtml: true`。 |
+| **C2C** Canvas Spec 资产目录、分页 Resources 模板与本地图片上传 | **完成** | 更新 `F/scripts/exportCanvasSpec.mjs` 补齐全部贴纸分类英文映射（`emotion`/`daily`/`food`/`gesture`）、资产 `label` 及 `styles.relationPointShapes`（9 种关联线端点），三仓重新同步 `canvasSpec.json`；S 新增 `GET /open/catalog?section=assets` 与 `GET /open/catalog/assets/:kind/:category?page=&pageSize=`，M 注册 `gimimind://catalog/assets` 与模板 `gimimind://catalog/assets/{kind}/{category}`（均受 `canvasC2Media` 门控）；新增 `S/src/module/open/spec/image-inspector.ts`（纯 Buffer 魔数与像素尺寸解析）与 `open-image-assets.ts`，扩展 `prepare_file` 支持 `purpose='image'`（单张 ≤5 MiB、≤4096×4096、归属隔离、完成后临时分块清理）及 `OpenAssetsController` 受控输出；实现 `properties.image`（`sticker`/`illustration`/`upload`/`null`）读写、非空节点保护与 `get_diagram(include=['media'])`。 |
+| **C2D** 含媒体节点移动/删除放开与 `rangePolicy` 预演撤销 | **完成** | `canvasC2Media=true` 下允许对含图片/公式分支执行 `move` 与 `delete`（删除含图片或公式分支强制走 `dryRun + planId` 预演，并在 `warnings` 明确统计受影响图片/公式数量）；支持 `rangePolicy: 'reject' | 'adjust'`（默认 `reject` 保持兼容，`adjust` 强制预演、自动收缩概要/外框起止边界并记录 `adjustedRanges`）；通过 `open-patch` 完整可逆恢复节点、媒体与原范围边界；`canvasC2Media` 切回 `false` 后立即恢复原有媒体移动/删除拦截。 |
+| **C2E** 标注/概要/外框/关联线一等 ID 与完整样式操作 | **完成** | F 补齐 `summaryControl.js` 与 `outBorderControl.js` 对 `summaryId` / `outBorderId` 的保留；S/M 新增 `updateAnnotation`（写入 `annotation.customStyle`、支持 `resetStyle`、`text: null` 强制预演）、`upsertSummary` / `deleteSummary`、`upsertOutBorder` / `deleteOutBorder`、`upsertRelation` / `reverseRelation` / `deleteRelation`；校验 `lineShape`、`lineStyle`、`topicShape`、`startPointShape`、`endPointShape`、`isRough`、`isAnimated`、`width`、文字/填充/描边全样式；支持两点多条关联线按 `relationId` 精确操作（旧 `relate` 命中多条返回 `409 OVERLAY_AMBIGUOUS`）及 `reverseRelation` 跨节点迁移与起止点互换；`duplicate` 自动再生新 `summaryId`/`outBorderId`；扩展 `get_diagram(include=['overlays'])` 输出顶层 `overlays` 与 `legacy:` 兜底 ID。 |
+| **C2F** Yjs 协同核对、撤销兼容、安全反例与 L3 浏览器验收 | **完成** | 核对前后端 `yjsSheet.js` / `yjs-collaboration.service.ts` 对 `textRuns`、`comment`、`imageInfo`、`annotation.customStyle`、`summaryId`/`outBorderId` 及反转 `relations` 的双向往返；扩展 `compareMaps` 覆盖 C2 节点字段及 `summaries`/`outBorders`/`relations` 样式差异；新增 S 安全/功能单测、M C2 单测与隔离双实例 + 真实 Chrome 验收脚本 `isolatedCanvasC2Lab.mjs`、F C2 渲染与 Yjs 单测，并三仓同步完全一致的 `c2.json` 基准夹具。 |
+
+---
+
+## 三、变更与新增文件清单（C2）
+
+### 1. 前端仓 `D:\projects\gmind-map-front`（F）
+- 新增：`tests/c2.json`
+- 新增：`tests/canvasC2RichAndOverlay.test.mjs`
+- 修改：`scripts/exportCanvasSpec.mjs`
+- 修改：`src/pages/mind-map/config/canvasSpec.json`
+- 修改：`src/pages/mind-map/plugins/outBorderControl.js`
+- 修改：`src/pages/mind-map/plugins/summaryControl.js`
+- 修改：`tests/c1.json`（同步更新 `specSha256`）
+- 核对零改动：`src/pages/mind-map/utils/ai/aiEditorContract.ts`、`src/components.d.ts`
+
+### 2. 服务端仓 `D:\projects\gmind-map-server`（S）
+- 新增：`src/module/open/spec/canvas-c2-validator.ts`
+- 新增：`src/module/open/spec/image-inspector.ts`
+- 新增：`src/module/open/spec/open-image-assets.ts`
+- 新增：`src/module/open/spec/rich-comment.codec.ts`
+- 新增：`test/open/c2.json`
+- 新增：`test/open/canvas-c2.spec.ts`
+- 新增：`test/open/rich-comment-security.spec.ts`
+- 修改：`src/environments/index.ts`
+- 修改：`src/module/open/dto/tool-inputs.ts`
+- 修改：`src/module/open/engines/server-mind-op.engine.ts`
+- 修改：`src/module/open/open-content.ts`
+- 修改：`src/module/open/open-contract.ts`
+- 修改：`src/module/open/open-edit.service.ts`
+- 修改：`src/module/open/open-files.controller.ts`
+- 修改：`src/module/open/open-files.service.ts`
+- 修改：`src/module/open/open-index.service.ts`
+- 修改：`src/module/open/open-mind.controller.ts`
+- 修改：`src/module/open/open-workspace.service.ts`
+- 修改：`src/module/open/open.module.ts`
+- 修改：`src/module/open/spec/canvas-spec.service.ts`
+- 修改：`src/module/open/spec/canvasSpec.json`
+- 修改：`test/open/c1.json`
+- 修改：`test/open/v02Lab.ts`
+- 核对零改动：`src/module/ai/ai-editor-contract.ts`
+
+### 3. MCP 仓 `D:\projects\gmind-map-mcp`（M）
+- 新增：`tests/fixtures/c2.json`
+- 新增：`tests/canvasC2.test.ts`
+- 新增：`tests/isolatedCanvasC2Lab.mjs`
+- 新增：`docs/mcp-canvas-full-capability/phase2Review.md`
+- 修改：`src/catalog/canvasSpec.json`
+- 修改：`src/catalog/canvasSpec.ts`
+- 修改：`src/client/apiClient.ts`
+- 修改：`src/resources/registerResources.ts`
+- 修改：`src/tools/contracts.ts`
+- 修改：`src/tools/registerTools.ts`
+- 修改：`src/tools/results.ts`
+- 修改：`src/tools/schemas.ts`
+- 修改：`tests/fixtures/c1.json`
+- 修改：`docs/mcp-canvas-full-capability/progress.md`
+
+---
+
+## 四、三仓产物一致性哈希证据（C2）
+
+| 产物 | SHA-256 校验值 | 涉及路径 |
+| --- | --- | --- |
+| `canvasSpec.json`（文件 SHA-256） | `9BDDBDBAD628D416FFE80CD9FB2A9743F7F966BA6C4ED3626526F66CEAD99521` | F `src/pages/mind-map/config/canvasSpec.json`、S `src/module/open/spec/canvasSpec.json`、M `src/catalog/canvasSpec.json`（三仓完全一致） |
+| `canvasSpec.json`（内部载荷 `sha256`） | `12d78351fba659480c88a4c1ae8855d5d21f10ff9cf961db3a6e4d6c4baa2e21` | 含全量贴纸英文分类映射、资产 `label` 与 9 种 `relationPointShapes` |
+| `c1.json`（三仓测试夹具 SHA-256） | `AE681711B8A999B350A5EAB4FAEA5A7CF6557C3263A6CE49ADC22AB33FE7A387` | M `tests/fixtures/c1.json`、S `test/open/c1.json`、F `tests/c1.json`（三仓完全一致） |
+| `c2.json`（三仓测试夹具 SHA-256） | `8C90770EF23359319A74D3F65431F7399A99F2C991A142745D6410BDA63CDDA7` | M `tests/fixtures/c2.json`、S `test/open/c2.json`、F `tests/c2.json`（三仓完全一致） |
+
+---
+
+## 五、执行命令与实测结果（C2）
+
+### 1. 三仓回归与构建（`contracts.md` §7）
+
+| 仓库 | 执行命令 | 退出码 | 实际结果 |
+| --- | --- | --- | --- |
+| **M** | `npm run check`（`tsc --noEmit` + `vitest run` + `tsup`） | `0` | 10 个测试文件、**92/92 用例通过**；`dist/index.js`（432.20 KB）、`dist/server/http.js`（371.80 KB）构建成功 |
+| **M** | `npm pack --dry-run` | `0` | 打包校验通过（12 个文件，压缩包 148.5 kB） |
+| **S** | `node node_modules/typescript/bin/tsc --noEmit --incremental false` | `0` | 零类型错误 |
+| **S** | `node node_modules/jest/bin/jest.js --runInBand` | `0` | 15 个测试套件、**144/144 用例通过** |
+| **F** | `node .\node_modules\eslint\bin\eslint.js src --ext .vue` | `0` | 零错误、零告警 |
+| **F** | `node scripts/exportCanvasSpec.mjs --sync --check` | `0` | `canvasSpec.json verified (3 files, sha256=12d78351fba659480c88a4c1ae8855d5d21f10ff9cf961db3a6e4d6c4baa2e21)` |
+| **F** | `node --test --test-concurrency=1 (Get-ChildItem tests/*.test.mjs).FullName` | `0` | **186/186 用例通过**（0 fail，0 skipped） |
+| **F** | `npm run build:ssr` | `0` | `dist/client` 与 `dist/server` 构建成功（已恢复 Vite 自动改动的 `src/components.d.ts` 至零 diff） |
+| **三仓** | UTF-8 无 BOM / LF / `git diff --check` / `docs/` 根目录核查 | `0` | F（7 变更）、S（23 变更）、M（12 变更）均 `badEncoding: []`、`DOCS_ROOT_OK`、`git diff --check` 无输出 |
+
+### 2. 三仓隔离环境 E2E 与 L3 浏览器实测
+
+| 套件 | 执行命令 | 退出码 | 实际结果摘要 |
+| --- | --- | --- | --- |
+| **V0.1/V0.2 既有全量回归（C1/C2 开关全关）** | `node tests/isolatedV02.mjs <lab> D:\projects\gmind-map-server D:\projects\gmind-map-front\dist\client <mysqld> <redis> <chrome>` | `0` | 双 Nest 实例 + Stdio/HTTP MCP + 旧版 0.1.0 客户端 + Chrome 实时协作 + PNG 导出 + 回滚校验 **全部通过** |
+| **C1 全能力隔离回归（C1 开 / C2 关）** | `node tests/isolatedCanvasLab.mjs <lab> D:\projects\gmind-map-server D:\projects\gmind-map-front\dist\client <mysqld> <redis> <chrome>` | `0` | `TC-REG-01` ～ `TC-REG-05`、`TC-REG-10`、`TC-C1-01` ～ `TC-C1-12` 及 L3 真实 Chrome 渲染（`pageErrors: 0, consoleErrors: 0`）**全部通过** |
+| **C2 全能力隔离联调 + L3 真实 Chrome 渲染** | `node tests/isolatedCanvasC2Lab.mjs <lab> D:\projects\gmind-map-server D:\projects\gmind-map-front\dist\client <mysqld> <redis> <chrome>` | `0`（18s） | `TC-REG-01` ～ `TC-REG-03`、`TC-REG-05` ～ `TC-REG-08`、`TC-REG-10`、`TC-C2-01` ～ `TC-C2-12` 与 L3 浏览器渲染及双向实时协作 **全部通过** |
+
+---
+
+## 六、第二期验收用例追踪矩阵（`TC-C2-01` ～ `TC-C2-12` & `TC-REG`）
+
+| 用例编号 | 覆盖层级 | 结果 | 实测证据 |
+| --- | --- | --- | --- |
+| `TC-REG-01` | L1 / L2 | **PASS** | `capabilities.features` 三个 C2 开关默认均为 `false`；`isolatedV02.mjs` 与 `isolatedCanvasLab.mjs` 全量零回归通过 |
+| `TC-REG-02` | L1 / L2 | **PASS** | C2 开关关闭时 `catalog?section=assets`、`catalog/assets/sticker/business`、`include=['richText'|'media'|'overlays']`、`prepare_file(image)`、`textRuns`、`commentMarkdown`、`image`、`rangePolicy='adjust'`、`updateAnnotation`、`upsertRelation` 全部返回 `400 FEATURE_UNAVAILABLE` 且零写入 |
+| `TC-REG-03` | L2 | **PASS** | 旧路径 `/api/v1/open/*` 保持既有契约并拦截 C2 字段（`FEATURE_UNAVAILABLE`） |
+| `TC-REG-04` | L1 | **PASS** | `S/src/module/ai/ai-editor-contract.ts` 与 `F/src/pages/mind-map/utils/ai/aiEditorContract.ts` `git diff` 为空，既有 `TC-REG-04` 断言继续通过 |
+| `TC-REG-05` | L1 / L2 | **PASS** | 实跑 `tools/list` JSON Schema 体积 **79,373 bytes（< 120 KiB）**，不含 478 贴纸/40 插画/72 标记/40+ 形状大枚举 |
+| `TC-REG-06` | L1 / L2 | **PASS** | 无 `summaryId`/`outBorderId` 且含旧 WangEditor HTML 的老文档局部 `rename` 零幽灵 diff，`get_diagram(include=['overlays'])` 准确返回 `legacy:task:task` 与 `legacy:task` |
+| `TC-REG-07` | L1 / L2 | **PASS** | V0.2 原生 `comment`、`summary`、`outBorder`、`relate` 语法 100% 兼容且可与 C2 一等操作混用；旧 `relate` 命中多条关联线时返回 `409 OVERLAY_AMBIGUOUS` |
+| `TC-REG-08` | L2 | **PASS** | 运行时将 `canvasC2Media` 切回 `false` 后，对含媒体节点执行 `move` 与 `delete` 立即恢复原有 `400 INVALID_OPERATION` 保护拦截 |
+| `TC-REG-10` | L2 | **PASS** | C2 写操作与 `prepare_file(image)` 权限矩阵实测：Outsider `404`、Viewer `404/403`、ShareOnly `403`、Revoked `401`、Editor 经 HTTP MCP（实例 B）`200` |
+| `TC-C2-01` | L1 / L2 / L3 | **PASS** | 4 段 `textRuns` 相邻同样式自动合并、`node.text` 与拼接一致、`get_diagram(include=['richText'])` 完整读回、浏览器粗体样式精确渲染；传 `textRuns: null` 清空局部样式仅保留纯文本 |
+| `TC-C2-02` | L1 / L2 | **PASS** | 对含 `textRuns` 节点执行纯文本 `rename` 后，`reconcileTopicRuns` 精确保留未改动首尾片段的原有样式（与前端 `topicTextRuns.js` 行为一致） |
+| `TC-C2-03` | L1 / L2 / L3 | **PASS** | `commentMarkdown` 编译为零属性白名单 HTML；真实 Chrome 打开 WangEditor 正确渲染 `strong`/`em`/`u`/无序列表（`•`）/有序列表（`1.`）且支持浏览器内继续编辑后通过 Yjs 回写并由 MCP 读回等价 Markdown；搜索接口按纯文本命中正文关键字而非 HTML 标签 |
+| `TC-C2-04` | L1 / L2 | **PASS** | `<script>`、`<img onerror>`、`<p style>`、`[x](javascript:...)` 等危险载荷与同条混用 `comment` + `commentMarkdown` 全部返回 `400 UNSAFE_RICH_TEXT` / `INVALID_ARGUMENT` 且零落库 |
+| `TC-C2-05` | L1 / L2 / L3 | **PASS** | `gimimind://catalog/assets` 与 `gimimind://catalog/assets/sticker/business?page=1&pageSize=10` 分页读取正常；贴纸（`position: "left"`）与插画（`position: "bottom"`）写入并经 `include=['media']` 读回；外部 URL 与非法 `assetKey` 返回 `400 INVALID_ASSET` |
+| `TC-C2-06` | L2 / L3 | **PASS** | `prepare_file(purpose='image', format='png')` → 分块 `PUT` → `finish` 返回 `assetId` 及解析尺寸 → 挂入节点并经 `/api/v1/open/assets/:assetId`（HTTP `200`、`nosniff` + `sandbox` CSP）由浏览器正常加载渲染；`image: null` 成功清除 |
+| `TC-C2-07` | L2 | **PASS** | 伪造 PNG 魔数与 >5 MiB 上传返回 `400 INVALID_ASSET`；其他账号跨账号引用 `assetId` 返回 `404/403`；仅含图片无标题节点清空 `image: null` 拒绝形成空节点 |
+| `TC-C2-08` | L2 / L3 | **PASS** | 含图片+公式分支 `move` 成功且媒体零丢失；直接 `delete` 返回 `409 PREVIEW_REQUIRED`；`dryRun + planId` 预演返回媒体删除 `warnings` 并提交删除；`restore_history(undoChange)` 100% 恢复节点、图片与公式并在浏览器正常渲染 |
+| `TC-C2-09` | L1 / L2 | **PASS** | 概要范围内节点删除默认 `rangePolicy='reject'` 被拒；`rangePolicy='adjust'` 强制预演并返回 `adjustedRanges`，提交后概要起止边界自动收缩，撤销后节点与原概要边界完整恢复 |
+| `TC-C2-10` | L1 / L2 / L3 | **PASS** | `updateAnnotation`、`upsertSummary`、`upsertOutBorder` 完整样式落盘、浏览器实时渲染（`.gimimind-node-annotation`、`#summary-path-*`、`#outborder-*`）、`resetStyle` 清空、按 ID 删除与单次撤销全部通过 |
+| `TC-C2-11` | L1 / L2 / L3 | **PASS** | 同两点创建 2 条不同样式关联线；按 `relationId` 独立改色、`reverseRelation` 跨节点迁移并交换起止点、按 ID 删除第 1 条及撤销恢复全部通过，浏览器实时渲染 ≥2 条关联线 |
+| `TC-C2-12` | L2 / L3 | **PASS** | 真实 Chrome 打开画布：浏览器双击修改节点 A 文本为 `NodeA-BrowserEdit` 经 Yjs 同步后，MCP 在最新 revision 下调用 `updateAnnotation` 改节点 A 气泡色 `#dbeafe` 并给节点 C 加贴纸，双方零覆盖、浏览器 **44ms（< 2s）** 内实时同步渲染，全程 **`pageErrors: 0, consoleErrors: 0`**（`svgCount: 103, hasStyledRuns: true, hasUploadedImageEl: true, hasAnnotationBubble: true, hasSummaryPath: true, hasOutBorder: true, hasRelations: true, hasLatex: true, assetImageResponses: 1`） |
+
+---
+
+## 七、独立审查与 G-C2 门禁最终结论
+
+- **独立审查报告**：详见 [phase2Review.md](phase2Review.md)（2027-01-01 完成独立安全反例核验、最小修复与三仓复测）。
+- **独立审查发现与闭环修复**：
+  1. **备注 XSS 混淆协议与非法 `<u>` 加固（P0）**：修复 `S/src/module/open/spec/rich-comment.codec.ts` 对制表符/换行/无分号与双层实体混淆的 `javascript:`/`vbscript:`/`data:` 绕过及跨行/空 `<u>` 漏检，全部统一返回 `400 UNSAFE_RICH_TEXT` 且数据库零落库（覆盖 `edit_mindmap` 与 `create_mindmap`）。
+  2. **图片安全错误码对齐、上传门控与头校验加固（P0）**：修复 M `src/tools/registerTools.ts` / `results.ts` 与 S `open-contract.ts` 对 `prepare_file(purpose='image')` 超限/非法格式及字符串外链 `image` 误报 `INVALID_ARGUMENT`（统一返回 `INVALID_ASSET`）；在 `S/src/module/open/open-files.service.ts` 的 `transfer()` 为 `purpose='image'` 补齐 `canvasC2Media` 开关门控；在 `image-inspector.ts` 补齐 PNG `IHDR` 块长度（`=== 13`）、WebP 25 字节 `VP8L` 与 JPEG `SOS` 边界校验。
+  3. **`rangePolicy='adjust'` 同起始节点双概要碰撞防丢数与防 `UNDO_CONFLICT`（P0）**：修复 `S/src/module/open/engines/server-mind-op.engine.ts` 的 `adjustRangesForRemoval` 遗漏 `nextStart === owner` 分支重名概要碰撞检测，避免 Yjs 静默覆盖丢数据并确保 `restore_history(mode='undoChange')` 100% 可逆还原。
+  4. **导入型 XMind 概要孤儿节点清理与覆盖物 404 对齐（P1）**：`deleteSummary` 与范围收缩移除概要时同步清理 `summary.topicId` 对应的 `xmindSummary` 主题节点（支持无损撤销）；`upsertSummary`/`upsertOutBorder`/`upsertRelation` 仅传不存在 ID 时显式返回 `404 RESOURCE_NOT_FOUND`。
+  5. **隔离实测覆盖补强（P2）**：在 `S/test/open/v02Lab.ts` 与 `M/tests/isolatedCanvasC2Lab.mjs` 补齐 14 组 XSS 零落库、含本地上传 PNG + 公式分支删除撤销及 Chrome 渲染、真实入库历史 WangEditor/旧 `.id` 文档兼容、`ReadOnlyToken`（`403` 写 / `200` 读）及三组 C2 开关运行时全关（含进行中图片上传 `finish` 拦截）实测。
+- **修复后复测结果**：
+  - M：`npm run check`（10/10 文件，92/92 通过）+ `npm pack --dry-run`（12 文件，148.8 kB）均退出 `0`；
+  - S：`tsc --noEmit --incremental false` + `jest --runInBand`（15/15 套件，144/144 通过）退出 `0`；
+  - F：`eslint` + `exportCanvasSpec.mjs --sync --check` + `node --test`（186/186 通过）+ `npm run build:ssr`（已还原 `src/components.d.ts`）均退出 `0`；
+  - 隔离双实例 + 真实 Chrome 实测：`isolatedV02.mjs`（C1/C2 全关，1m16s，exit `0`）、`isolatedCanvasLab.mjs`（C1 开 / C2 关，19s，exit `0`）与升级后 `isolatedCanvasC2Lab.mjs`（C1/C2 全开 + 运行时全关回退，19s，exit `0`，`syncElapsedMs: 42, assetImageResponses: 1, pageErrors: 0, consoleErrors: 0`）全部通过。
+- **G-C2 结论**：**通过（PASS）**。
+- **状态说明**：第二期（C2A ～ C2F）通过独立审查与关口验收，准予封板第二期，已停止于第二期，**未启动第三期（C3）**，未操作生产环境、未发布包、未提交或推送 Git。

@@ -34,6 +34,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - calendar planning",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/calendar_planning.svg?v=0.3.7",
           "width": 100
         },
@@ -42,6 +43,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - computer",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/computer.svg?v=0.3.7",
           "width": 100
         },
@@ -50,6 +52,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - presentation",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/presentation.svg?v=0.3.7",
           "width": 100
         },
@@ -58,6 +61,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - briefcase",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/briefcase.svg?v=0.3.7",
           "width": 100
         },
@@ -66,6 +70,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - finance",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/finance.svg?v=0.3.7",
           "width": 100
         },
@@ -74,6 +79,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - inspiration",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/inspiration.svg?v=0.3.7",
           "width": 100
         },
@@ -82,6 +88,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - painting",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/painting.svg?v=0.3.7",
           "width": 100
         },
@@ -90,6 +97,7 @@
           "category": "productivity",
           "categoryLabel": "生产力",
           "height": 100,
+          "label": "生产力 - sketch",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/sketch.svg?v=0.3.7",
           "width": 100
         },
@@ -98,6 +106,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - beach",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/beach.svg?v=0.3.7",
           "width": 100
         },
@@ -106,6 +115,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - forest",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/forest.svg?v=0.3.7",
           "width": 100
         },
@@ -114,6 +124,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - space",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/space.svg?v=0.3.7",
           "width": 100
         },
@@ -122,6 +133,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - travel",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/travel.svg?v=0.3.7",
           "width": 100
         },
@@ -130,6 +142,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - steamship",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/steamship.svg?v=0.3.7",
           "width": 100
         },
@@ -138,6 +151,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - plane",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/plane.svg?v=0.3.7",
           "width": 100
         },
@@ -146,6 +160,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - taxi",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/taxi.svg?v=0.3.7",
           "width": 100
         },
@@ -154,6 +169,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - bus",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/bus.svg?v=0.3.7",
           "width": 100
         },
@@ -162,6 +178,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - hotair ballon",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/hotair_ballon.svg?v=0.3.7",
           "width": 100
         },
@@ -170,6 +187,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 100,
+          "label": "旅行 - helicopter",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/helicopter.svg?v=0.3.7",
           "width": 100
         },
@@ -178,6 +196,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - happy birthday",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/happy_birthday.svg?v=0.3.7",
           "width": 100
         },
@@ -186,6 +205,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - moon",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/moon.svg?v=0.3.7",
           "width": 100
         },
@@ -194,6 +214,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - halloween",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/halloween.svg?v=0.3.7",
           "width": 100
         },
@@ -202,6 +223,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - christmas",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/christmas.svg?v=0.3.7",
           "width": 100
         },
@@ -210,6 +232,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - spring festival",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/spring_festival.svg?v=0.3.7",
           "width": 100
         },
@@ -218,6 +241,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - confetti",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/confetti.svg?v=0.3.7",
           "width": 100
         },
@@ -226,6 +250,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - magic",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/magic.svg?v=0.3.7",
           "width": 100
         },
@@ -234,6 +259,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - movies",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/movies.svg?v=0.3.7",
           "width": 100
         },
@@ -242,6 +268,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 100,
+          "label": "假期 - open air",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/open_air.svg?v=0.3.7",
           "width": 100
         },
@@ -250,6 +277,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - fastfood",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/fastfood.svg?v=0.3.7",
           "width": 100
         },
@@ -258,6 +286,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - meat",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/meat.svg?v=0.3.7",
           "width": 100
         },
@@ -266,6 +295,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - dim sum",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/dim_sum.svg?v=0.3.7",
           "width": 100
         },
@@ -274,6 +304,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - vegetable",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/vegetable.svg?v=0.3.7",
           "width": 100
         },
@@ -282,6 +313,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - fruit",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/fruit.svg?v=0.3.7",
           "width": 100
         },
@@ -290,6 +322,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - dessert",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/dessert.svg?v=0.3.7",
           "width": 100
         },
@@ -298,6 +331,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - coffee",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/coffee.svg?v=0.3.7",
           "width": 100
         },
@@ -306,6 +340,7 @@
           "category": "food-drink",
           "categoryLabel": "食品与饮料",
           "height": 100,
+          "label": "食品与饮料 - beers",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/beers.svg?v=0.3.7",
           "width": 100
         },
@@ -314,6 +349,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 100,
+          "label": "其他 - social",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/social.svg?v=0.3.7",
           "width": 100
         },
@@ -322,6 +358,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 100,
+          "label": "其他 - clothes",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/clothes.svg?v=0.3.7",
           "width": 100
         },
@@ -330,6 +367,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 100,
+          "label": "其他 - yes",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/yes.svg?v=0.3.7",
           "width": 100
         },
@@ -338,6 +376,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 100,
+          "label": "其他 - boom",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/boom.svg?v=0.3.7",
           "width": 100
         },
@@ -346,6 +385,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 100,
+          "label": "其他 - wow",
           "url": "https://image.zdxblog.cn/mindsvg/illustrations/wow.svg?v=0.3.7",
           "width": 100
         }
@@ -374,7 +414,7 @@
           "label": "科技"
         },
         {
-          "category": "cat-5",
+          "category": "emotion",
           "count": 33,
           "label": "情绪"
         },
@@ -389,7 +429,7 @@
           "label": "假期"
         },
         {
-          "category": "cat-8",
+          "category": "daily",
           "count": 52,
           "label": "日常用品"
         },
@@ -409,12 +449,12 @@
           "label": "运动"
         },
         {
-          "category": "cat-12",
+          "category": "food",
           "count": 55,
           "label": "食物"
         },
         {
-          "category": "cat-13",
+          "category": "gesture",
           "count": 14,
           "label": "手势"
         },
@@ -430,6 +470,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-1.svg?v=0.3.7",
           "width": 50
         },
@@ -438,6 +479,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 2",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-2.svg?v=0.3.7",
           "width": 50
         },
@@ -446,6 +488,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 3",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-3.svg?v=0.3.7",
           "width": 50
         },
@@ -454,6 +497,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 4",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-4.svg?v=0.3.7",
           "width": 50
         },
@@ -462,6 +506,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 5",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-5.svg?v=0.3.7",
           "width": 50
         },
@@ -470,6 +515,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 6",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-6.svg?v=0.3.7",
           "width": 50
         },
@@ -478,6 +524,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 7",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-7.svg?v=0.3.7",
           "width": 50
         },
@@ -486,6 +533,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 8",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-8.svg?v=0.3.7",
           "width": 50
         },
@@ -494,6 +542,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 9",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-9.svg?v=0.3.7",
           "width": 50
         },
@@ -502,6 +551,7 @@
           "category": "series",
           "categoryLabel": "序号",
           "height": 50,
+          "label": "序号 - series 10",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/series-10.svg?v=0.3.7",
           "width": 50
         },
@@ -510,6 +560,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - cash",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cash.svg?v=0.3.7",
           "width": 50
         },
@@ -518,6 +569,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - briefcase",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/briefcase.svg?v=0.3.7",
           "width": 50
         },
@@ -526,6 +578,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - calculator",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/calculator.svg?v=0.3.7",
           "width": 50
         },
@@ -534,6 +587,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - discuss",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/discuss.svg?v=0.3.7",
           "width": 50
         },
@@ -542,6 +596,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - coffee",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/coffee.svg?v=0.3.7",
           "width": 50
         },
@@ -550,6 +605,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - contact",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/contact.svg?v=0.3.7",
           "width": 50
         },
@@ -558,6 +614,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - clock",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/clock.svg?v=0.3.7",
           "width": 50
         },
@@ -566,6 +623,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - envelope",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/envelope.svg?v=0.3.7",
           "width": 50
         },
@@ -574,6 +632,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - file search",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/file_search.svg?v=0.3.7",
           "width": 50
         },
@@ -582,6 +641,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - file",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/file.svg?v=0.3.7",
           "width": 50
         },
@@ -590,6 +650,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - presentation mindmaps",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/presentation_mindmaps.svg?v=0.3.7",
           "width": 50
         },
@@ -598,6 +659,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - mailbox",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/mailbox.svg?v=0.3.7",
           "width": 50
         },
@@ -606,6 +668,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - newpaper",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/newpaper.svg?v=0.3.7",
           "width": 50
         },
@@ -614,6 +677,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - notebook",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/notebook.svg?v=0.3.7",
           "width": 50
         },
@@ -622,6 +686,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - paper with words",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/paper_with_words.svg?v=0.3.7",
           "width": 50
         },
@@ -630,6 +695,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - printer",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/printer.svg?v=0.3.7",
           "width": 50
         },
@@ -638,6 +704,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - todolist",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/todolist.svg?v=0.3.7",
           "width": 50
         },
@@ -646,6 +713,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - file encrypt",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/file_encrypt.svg?v=0.3.7",
           "width": 50
         },
@@ -654,6 +722,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - memo",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/memo.svg?v=0.3.7",
           "width": 50
         },
@@ -662,6 +731,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - resume",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/resume.svg?v=0.3.7",
           "width": 50
         },
@@ -670,6 +740,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - imgae",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/imgae.svg?v=0.3.7",
           "width": 50
         },
@@ -678,6 +749,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - magnifier",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/magnifier.svg?v=0.3.7",
           "width": 50
         },
@@ -686,6 +758,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - target",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/target.svg?v=0.3.7",
           "width": 50
         },
@@ -694,6 +767,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - coin dollar",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/coin_dollar.svg?v=0.3.7",
           "width": 50
         },
@@ -702,6 +776,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - microphone",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/microphone.svg?v=0.3.7",
           "width": 50
         },
@@ -710,6 +785,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - work card",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/work_card.svg?v=0.3.7",
           "width": 50
         },
@@ -718,6 +794,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - approve",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/approve.svg?v=0.3.7",
           "width": 50
         },
@@ -726,6 +803,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - stamp",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/stamp.svg?v=0.3.7",
           "width": 50
         },
@@ -734,6 +812,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - video meeting",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/video_meeting.svg?v=0.3.7",
           "width": 50
         },
@@ -742,6 +821,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - meeting",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/meeting.svg?v=0.3.7",
           "width": 50
         },
@@ -750,6 +830,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - support",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/support.svg?v=0.3.7",
           "width": 50
         },
@@ -758,6 +839,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - team",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/team.svg?v=0.3.7",
           "width": 50
         },
@@ -766,6 +848,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - phone call",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/phone_call.svg?v=0.3.7",
           "width": 50
         },
@@ -774,6 +857,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - email",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/email.svg?v=0.3.7",
           "width": 50
         },
@@ -782,6 +866,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - chart up",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/chart_up.svg?v=0.3.7",
           "width": 50
         },
@@ -790,6 +875,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - chart down",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/chart_down.svg?v=0.3.7",
           "width": 50
         },
@@ -798,6 +884,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - calendar",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/calendar.svg?v=0.3.7",
           "width": 50
         },
@@ -806,6 +893,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - winner",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/winner.svg?v=0.3.7",
           "width": 50
         },
@@ -814,6 +902,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - faq",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/faq.svg?v=0.3.7",
           "width": 50
         },
@@ -822,6 +911,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - account",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/account.svg?v=0.3.7",
           "width": 50
         },
@@ -830,6 +920,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - infomation",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/infomation.svg?v=0.3.7",
           "width": 50
         },
@@ -838,6 +929,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - question",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/question.svg?v=0.3.7",
           "width": 50
         },
@@ -846,6 +938,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - trash",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/trash.svg?v=0.3.7",
           "width": 50
         },
@@ -854,6 +947,7 @@
           "category": "business",
           "categoryLabel": "商务",
           "height": 50,
+          "label": "商务 - global",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/global.svg?v=0.3.7",
           "width": 50
         },
@@ -862,6 +956,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - science",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/science.svg?v=0.3.7",
           "width": 50
         },
@@ -870,6 +965,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - law",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/law.svg?v=0.3.7",
           "width": 50
         },
@@ -878,6 +974,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - law1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/law1.svg?v=0.3.7",
           "width": 50
         },
@@ -886,6 +983,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - pendulum",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pendulum.svg?v=0.3.7",
           "width": 50
         },
@@ -894,6 +992,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - blackboard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/blackboard.svg?v=0.3.7",
           "width": 50
         },
@@ -902,6 +1001,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - book",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/book.svg?v=0.3.7",
           "width": 50
         },
@@ -910,6 +1010,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - biology",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/biology.svg?v=0.3.7",
           "width": 50
         },
@@ -918,6 +1019,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - graduate hat",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/graduate_hat.svg?v=0.3.7",
           "width": 50
         },
@@ -926,6 +1028,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - flag",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/flag.svg?v=0.3.7",
           "width": 50
         },
@@ -934,6 +1037,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - badge",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/badge.svg?v=0.3.7",
           "width": 50
         },
@@ -942,6 +1046,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - hourglass",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hourglass.svg?v=0.3.7",
           "width": 50
         },
@@ -950,6 +1055,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - paper boat",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/paper_boat.svg?v=0.3.7",
           "width": 50
         },
@@ -958,6 +1064,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - reading note",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/reading_note.svg?v=0.3.7",
           "width": 50
         },
@@ -966,6 +1073,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - bag",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bag.svg?v=0.3.7",
           "width": 50
         },
@@ -974,6 +1082,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - telescope",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/telescope.svg?v=0.3.7",
           "width": 50
         },
@@ -982,6 +1091,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - dividers",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/dividers.svg?v=0.3.7",
           "width": 50
         },
@@ -990,6 +1100,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - beakerflask",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/beakerflask.svg?v=0.3.7",
           "width": 50
         },
@@ -998,6 +1109,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - filter",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/filter.svg?v=0.3.7",
           "width": 50
         },
@@ -1006,6 +1118,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - fill color",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fill_color.svg?v=0.3.7",
           "width": 50
         },
@@ -1014,6 +1127,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - scissors",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/scissors.svg?v=0.3.7",
           "width": 50
         },
@@ -1022,6 +1136,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - sketch",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sketch.svg?v=0.3.7",
           "width": 50
         },
@@ -1030,6 +1145,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - semicircle ruler",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/semicircle_ruler.svg?v=0.3.7",
           "width": 50
         },
@@ -1038,6 +1154,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - ruler",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ruler.svg?v=0.3.7",
           "width": 50
         },
@@ -1046,6 +1163,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - triangle ruler",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/triangle_ruler.svg?v=0.3.7",
           "width": 50
         },
@@ -1054,6 +1172,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - pen",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pen.svg?v=0.3.7",
           "width": 50
         },
@@ -1062,6 +1181,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - highlighter",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/highlighter.svg?v=0.3.7",
           "width": 50
         },
@@ -1070,6 +1190,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - crayon",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/crayon.svg?v=0.3.7",
           "width": 50
         },
@@ -1078,6 +1199,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - paintbrush",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/paintbrush.svg?v=0.3.7",
           "width": 50
         },
@@ -1086,6 +1208,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - pencil",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pencil.svg?v=0.3.7",
           "width": 50
         },
@@ -1094,6 +1217,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - fountain pen",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fountain_pen.svg?v=0.3.7",
           "width": 50
         },
@@ -1102,6 +1226,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - eraser",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/eraser.svg?v=0.3.7",
           "width": 50
         },
@@ -1110,6 +1235,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - colorboard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/colorboard.svg?v=0.3.7",
           "width": 50
         },
@@ -1118,6 +1244,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - puzzle",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/puzzle.svg?v=0.3.7",
           "width": 50
         },
@@ -1126,6 +1253,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - teaching",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/teaching.svg?v=0.3.7",
           "width": 50
         },
@@ -1134,6 +1262,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - translate",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/translate.svg?v=0.3.7",
           "width": 50
         },
@@ -1142,6 +1271,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - math",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/math.svg?v=0.3.7",
           "width": 50
         },
@@ -1150,6 +1280,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - lightbulb",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lightbulb.svg?v=0.3.7",
           "width": 50
         },
@@ -1158,6 +1289,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - yes",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/yes.svg?v=0.3.7",
           "width": 50
         },
@@ -1166,6 +1298,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - no",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/no.svg?v=0.3.7",
           "width": 50
         },
@@ -1174,6 +1307,7 @@
           "category": "education",
           "categoryLabel": "教育",
           "height": 50,
+          "label": "教育 - yes and no",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/yes_and_no.svg?v=0.3.7",
           "width": 50
         },
@@ -1182,6 +1316,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - service",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/service.svg?v=0.3.7",
           "width": 50
         },
@@ -1190,6 +1325,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - service inter",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/service_inter.svg?v=0.3.7",
           "width": 50
         },
@@ -1198,6 +1334,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - processor",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/processor.svg?v=0.3.7",
           "width": 50
         },
@@ -1206,6 +1343,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - window",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/window.svg?v=0.3.7",
           "width": 50
         },
@@ -1214,6 +1352,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - code",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/code.svg?v=0.3.7",
           "width": 50
         },
@@ -1222,6 +1361,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - terminal",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/terminal.svg?v=0.3.7",
           "width": 50
         },
@@ -1230,6 +1370,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - modem",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/modem.svg?v=0.3.7",
           "width": 50
         },
@@ -1238,6 +1379,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - click",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/click.svg?v=0.3.7",
           "width": 50
         },
@@ -1246,6 +1388,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - file sharing",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/file_sharing.svg?v=0.3.7",
           "width": 50
         },
@@ -1254,6 +1397,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - adjustment",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/adjustment.svg?v=0.3.7",
           "width": 50
         },
@@ -1262,6 +1406,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - data transfer",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/data_transfer.svg?v=0.3.7",
           "width": 50
         },
@@ -1270,6 +1415,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - cloud transfer",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cloud_transfer.svg?v=0.3.7",
           "width": 50
         },
@@ -1278,6 +1424,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - cloud",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cloud.svg?v=0.3.7",
           "width": 50
         },
@@ -1286,6 +1433,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - rss",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rss.svg?v=0.3.7",
           "width": 50
         },
@@ -1294,6 +1442,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - message",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/message.svg?v=0.3.7",
           "width": 50
         },
@@ -1302,6 +1451,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - wireless",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/wireless.svg?v=0.3.7",
           "width": 50
         },
@@ -1310,6 +1460,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - rounter",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rounter.svg?v=0.3.7",
           "width": 50
         },
@@ -1318,6 +1469,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - adaptor",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/adaptor.svg?v=0.3.7",
           "width": 50
         },
@@ -1326,6 +1478,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - internet",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/internet.svg?v=0.3.7",
           "width": 50
         },
@@ -1334,6 +1487,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - sdcard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sdcard.svg?v=0.3.7",
           "width": 50
         },
@@ -1342,6 +1496,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - save",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/save.svg?v=0.3.7",
           "width": 50
         },
@@ -1350,6 +1505,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - ssd",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ssd.svg?v=0.3.7",
           "width": 50
         },
@@ -1358,6 +1514,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - sim",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sim.svg?v=0.3.7",
           "width": 50
         },
@@ -1366,6 +1523,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - mobile",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/mobile.svg?v=0.3.7",
           "width": 50
         },
@@ -1374,6 +1532,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - laptop",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/laptop.svg?v=0.3.7",
           "width": 50
         },
@@ -1382,6 +1541,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - display screen",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/display_screen.svg?v=0.3.7",
           "width": 50
         },
@@ -1390,6 +1550,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - pad",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pad.svg?v=0.3.7",
           "width": 50
         },
@@ -1398,6 +1559,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - device",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/device.svg?v=0.3.7",
           "width": 50
         },
@@ -1406,6 +1568,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - mouse",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/mouse.svg?v=0.3.7",
           "width": 50
         },
@@ -1414,6 +1577,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - keyboard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/keyboard.svg?v=0.3.7",
           "width": 50
         },
@@ -1422,6 +1586,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - visual reality",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/visual_reality.svg?v=0.3.7",
           "width": 50
         },
@@ -1430,6 +1595,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - smart watch",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/smart_watch.svg?v=0.3.7",
           "width": 50
         },
@@ -1438,6 +1604,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - headphone",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/headphone.svg?v=0.3.7",
           "width": 50
         },
@@ -1446,6 +1613,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - online support",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/online_support.svg?v=0.3.7",
           "width": 50
         },
@@ -1454,6 +1622,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - earphone",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/earphone.svg?v=0.3.7",
           "width": 50
         },
@@ -1462,6 +1631,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - louder",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/louder.svg?v=0.3.7",
           "width": 50
         },
@@ -1470,6 +1640,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - radio",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/radio.svg?v=0.3.7",
           "width": 50
         },
@@ -1478,6 +1649,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - cd",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cd.svg?v=0.3.7",
           "width": 50
         },
@@ -1486,6 +1658,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - music player",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/music_player.svg?v=0.3.7",
           "width": 50
         },
@@ -1494,6 +1667,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - polaroid",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/polaroid.svg?v=0.3.7",
           "width": 50
         },
@@ -1502,6 +1676,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - projector",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/projector.svg?v=0.3.7",
           "width": 50
         },
@@ -1510,6 +1685,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - pc",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pc.svg?v=0.3.7",
           "width": 50
         },
@@ -1518,6 +1694,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - action camera",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/action_camera.svg?v=0.3.7",
           "width": 50
         },
@@ -1526,6 +1703,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - video camera",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/video_camera.svg?v=0.3.7",
           "width": 50
         },
@@ -1534,6 +1712,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - cctv camera",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cctv_camera.svg?v=0.3.7",
           "width": 50
         },
@@ -1542,6 +1721,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - old video camera",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/old_video_camera.svg?v=0.3.7",
           "width": 50
         },
@@ -1550,6 +1730,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - clapperboard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/clapperboard.svg?v=0.3.7",
           "width": 50
         },
@@ -1558,6 +1739,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - game",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/game.svg?v=0.3.7",
           "width": 50
         },
@@ -1566,6 +1748,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - game1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/game1.svg?v=0.3.7",
           "width": 50
         },
@@ -1574,6 +1757,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - telephone",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/telephone.svg?v=0.3.7",
           "width": 50
         },
@@ -1582,6 +1766,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - lens",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lens.svg?v=0.3.7",
           "width": 50
         },
@@ -1590,6 +1775,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - television",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/television.svg?v=0.3.7",
           "width": 50
         },
@@ -1598,6 +1784,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - tv",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tv.svg?v=0.3.7",
           "width": 50
         },
@@ -1606,6 +1793,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - battery",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/battery.svg?v=0.3.7",
           "width": 50
         },
@@ -1614,6 +1802,7 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - battery1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/battery1.svg?v=0.3.7",
           "width": 50
         },
@@ -1622,270 +1811,304 @@
           "category": "tech",
           "categoryLabel": "科技",
           "height": 50,
+          "label": "科技 - gauge",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/gauge.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/smile_through_tears",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/smile_through_tears",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - smile through tears",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/smile_through_tears.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/awkard",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/awkard",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - awkard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/awkard.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/cool",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/cool",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - cool",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cool.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/worried",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/worried",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - worried",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/worried.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/like",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/like",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - like",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/like.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/shy",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/shy",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - shy",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shy.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/fall_ill",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/fall_ill",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - fall ill",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fall_ill.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/laugh",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/laugh",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - laugh",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/laugh.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/smile",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/smile",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - smile",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/smile.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/sad",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/sad",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - sad",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sad.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/kiss",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/kiss",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - kiss",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/kiss.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/rolling_eyes",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/rolling_eyes",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - rolling eyes",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rolling_eyes.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/rolling_on_the_floor_laughing",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/rolling_on_the_floor_laughing",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - rolling on the floor laughing",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rolling_on_the_floor_laughing.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/thinking",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/thinking",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - thinking",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/thinking.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/weary",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/weary",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - weary",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/weary.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/boring",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/boring",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - boring",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/boring.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/angry",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/angry",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - angry",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/angry.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/embarrass",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/embarrass",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - embarrass",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/embarrass.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/o",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/o",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - o",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/o.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/ooooo",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/ooooo",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - ooooo",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ooooo.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/speechless",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/speechless",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - speechless",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/speechless.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/piss_off",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/piss_off",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - piss off",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/piss_off.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/pleased",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/pleased",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - pleased",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pleased.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/boom",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/boom",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - boom",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/boom.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/red_heard",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/red_heard",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - red heard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/red_heard.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/blue_heard",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/blue_heard",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - blue heard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/blue_heard.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/purple_heard",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/purple_heard",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - purple heard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/purple_heard.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/brown_heard",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/brown_heard",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - brown heard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/brown_heard.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/two_heards",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/two_heards",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - two heards",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/two_heards.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/one_hundred",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/one_hundred",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - one hundred",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/one_hundred.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/pointing_right",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/pointing_right",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - pointing right",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pointing_right.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/fold_hand",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/fold_hand",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - fold hand",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fold_hand.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-5/look",
-          "category": "cat-5",
+          "assetKey": "sticker:emotion/look",
+          "category": "emotion",
           "categoryLabel": "情绪",
           "height": 50,
+          "label": "情绪 - look",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/look.svg?v=0.3.7",
           "width": 50
         },
@@ -1894,6 +2117,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - big ben",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/big_ben.svg?v=0.3.7",
           "width": 50
         },
@@ -1902,6 +2126,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - statue of liberty",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/statue_of_liberty.svg?v=0.3.7",
           "width": 50
         },
@@ -1910,6 +2135,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - great wall",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/great_wall.svg?v=0.3.7",
           "width": 50
         },
@@ -1918,6 +2144,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - eiffel tower",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/eiffel_tower.svg?v=0.3.7",
           "width": 50
         },
@@ -1926,6 +2153,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - opera house",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/opera_house.svg?v=0.3.7",
           "width": 50
         },
@@ -1934,6 +2162,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - rome",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rome.svg?v=0.3.7",
           "width": 50
         },
@@ -1942,6 +2171,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - motel",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/motel.svg?v=0.3.7",
           "width": 50
         },
@@ -1950,6 +2180,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - enterprise",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/enterprise.svg?v=0.3.7",
           "width": 50
         },
@@ -1958,6 +2189,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - store",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/store.svg?v=0.3.7",
           "width": 50
         },
@@ -1966,6 +2198,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - school",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/school.svg?v=0.3.7",
           "width": 50
         },
@@ -1974,6 +2207,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - building",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/building.svg?v=0.3.7",
           "width": 50
         },
@@ -1982,6 +2216,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - museum",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/museum.svg?v=0.3.7",
           "width": 50
         },
@@ -1990,6 +2225,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - bank",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bank.svg?v=0.3.7",
           "width": 50
         },
@@ -1998,6 +2234,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - park",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/park.svg?v=0.3.7",
           "width": 50
         },
@@ -2006,6 +2243,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - lighthouse",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lighthouse.svg?v=0.3.7",
           "width": 50
         },
@@ -2014,6 +2252,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - oil station",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/oil_station.svg?v=0.3.7",
           "width": 50
         },
@@ -2022,6 +2261,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - bridge",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bridge.svg?v=0.3.7",
           "width": 50
         },
@@ -2030,6 +2270,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - tent",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tent.svg?v=0.3.7",
           "width": 50
         },
@@ -2038,6 +2279,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - mountain",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/mountain.svg?v=0.3.7",
           "width": 50
         },
@@ -2046,6 +2288,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - desert",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/desert.svg?v=0.3.7",
           "width": 50
         },
@@ -2054,6 +2297,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - volcano",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/volcano.svg?v=0.3.7",
           "width": 50
         },
@@ -2062,6 +2306,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - forest",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/forest.svg?v=0.3.7",
           "width": 50
         },
@@ -2070,6 +2315,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - beach",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/beach.svg?v=0.3.7",
           "width": 50
         },
@@ -2078,6 +2324,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - map",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/map.svg?v=0.3.7",
           "width": 50
         },
@@ -2086,6 +2333,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - compass",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/compass.svg?v=0.3.7",
           "width": 50
         },
@@ -2094,6 +2342,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - hotair ballon",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hotair_ballon.svg?v=0.3.7",
           "width": 50
         },
@@ -2102,6 +2351,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - plane",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/plane.svg?v=0.3.7",
           "width": 50
         },
@@ -2110,6 +2360,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - steamship",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/steamship.svg?v=0.3.7",
           "width": 50
         },
@@ -2118,6 +2369,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - bus",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bus.svg?v=0.3.7",
           "width": 50
         },
@@ -2126,6 +2378,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - taxi",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/taxi.svg?v=0.3.7",
           "width": 50
         },
@@ -2134,6 +2387,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - jeep",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/jeep.svg?v=0.3.7",
           "width": 50
         },
@@ -2142,6 +2396,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - emergency car",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/emergency_car.svg?v=0.3.7",
           "width": 50
         },
@@ -2150,6 +2405,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - delivery",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/delivery.svg?v=0.3.7",
           "width": 50
         },
@@ -2158,6 +2414,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - camper",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/camper.svg?v=0.3.7",
           "width": 50
         },
@@ -2166,6 +2423,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - tractor",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tractor.svg?v=0.3.7",
           "width": 50
         },
@@ -2174,6 +2432,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - uavs",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/uavs.svg?v=0.3.7",
           "width": 50
         },
@@ -2182,6 +2441,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - helicopter",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/helicopter.svg?v=0.3.7",
           "width": 50
         },
@@ -2190,6 +2450,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - tank",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tank.svg?v=0.3.7",
           "width": 50
         },
@@ -2198,6 +2459,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - cablecar",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cablecar.svg?v=0.3.7",
           "width": 50
         },
@@ -2206,6 +2468,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - subway",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/subway.svg?v=0.3.7",
           "width": 50
         },
@@ -2214,6 +2477,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - scooter",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/scooter.svg?v=0.3.7",
           "width": 50
         },
@@ -2222,6 +2486,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - segway",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/segway.svg?v=0.3.7",
           "width": 50
         },
@@ -2230,6 +2495,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - scooter1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/scooter1.svg?v=0.3.7",
           "width": 50
         },
@@ -2238,6 +2504,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - passport",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/passport.svg?v=0.3.7",
           "width": 50
         },
@@ -2246,6 +2513,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - id card",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/id_card.svg?v=0.3.7",
           "width": 50
         },
@@ -2254,6 +2522,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - parking",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/parking.svg?v=0.3.7",
           "width": 50
         },
@@ -2262,6 +2531,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - turn sign",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/turn_sign.svg?v=0.3.7",
           "width": 50
         },
@@ -2270,6 +2540,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - traffic light",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/traffic_light.svg?v=0.3.7",
           "width": 50
         },
@@ -2278,6 +2549,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - parking1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/parking1.svg?v=0.3.7",
           "width": 50
         },
@@ -2286,6 +2558,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - barrier",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/barrier.svg?v=0.3.7",
           "width": 50
         },
@@ -2294,6 +2567,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - traffic cone",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/traffic_cone.svg?v=0.3.7",
           "width": 50
         },
@@ -2302,6 +2576,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - credit",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/credit.svg?v=0.3.7",
           "width": 50
         },
@@ -2310,6 +2585,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - luggage",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/luggage.svg?v=0.3.7",
           "width": 50
         },
@@ -2318,6 +2594,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - ticket",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ticket.svg?v=0.3.7",
           "width": 50
         },
@@ -2326,6 +2603,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - wallet",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/wallet.svg?v=0.3.7",
           "width": 50
         },
@@ -2334,6 +2612,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - umbralla",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/umbralla.svg?v=0.3.7",
           "width": 50
         },
@@ -2342,6 +2621,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - soap",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/soap.svg?v=0.3.7",
           "width": 50
         },
@@ -2350,6 +2630,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - toothbrush",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/toothbrush.svg?v=0.3.7",
           "width": 50
         },
@@ -2358,6 +2639,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - adaptor1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/adaptor1.svg?v=0.3.7",
           "width": 50
         },
@@ -2366,6 +2648,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - torch",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/torch.svg?v=0.3.7",
           "width": 50
         },
@@ -2374,6 +2657,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - sign",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sign.svg?v=0.3.7",
           "width": 50
         },
@@ -2382,6 +2666,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - takeoff",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/takeoff.svg?v=0.3.7",
           "width": 50
         },
@@ -2390,6 +2675,7 @@
           "category": "travel",
           "categoryLabel": "旅行",
           "height": 50,
+          "label": "旅行 - camera",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/camera.svg?v=0.3.7",
           "width": 50
         },
@@ -2398,6 +2684,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - magic",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/magic.svg?v=0.3.7",
           "width": 50
         },
@@ -2406,6 +2693,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - magic band",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/magic_band.svg?v=0.3.7",
           "width": 50
         },
@@ -2414,6 +2702,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - ballon",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ballon.svg?v=0.3.7",
           "width": 50
         },
@@ -2422,6 +2711,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - confetti",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/confetti.svg?v=0.3.7",
           "width": 50
         },
@@ -2430,6 +2720,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - framecracker",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/framecracker.svg?v=0.3.7",
           "width": 50
         },
@@ -2438,6 +2729,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - note",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/note.svg?v=0.3.7",
           "width": 50
         },
@@ -2446,6 +2738,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - movie theater",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/movie_theater.svg?v=0.3.7",
           "width": 50
         },
@@ -2454,6 +2747,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - lantern",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lantern.svg?v=0.3.7",
           "width": 50
         },
@@ -2462,6 +2756,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - snowman",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/snowman.svg?v=0.3.7",
           "width": 50
         },
@@ -2470,6 +2765,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - easter egg",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/easter_egg.svg?v=0.3.7",
           "width": 50
         },
@@ -2478,6 +2774,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - ghost",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ghost.svg?v=0.3.7",
           "width": 50
         },
@@ -2486,6 +2783,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - gift",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/gift.svg?v=0.3.7",
           "width": 50
         },
@@ -2494,6 +2792,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - birthday card",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/birthday_card.svg?v=0.3.7",
           "width": 50
         },
@@ -2502,6 +2801,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - cake",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cake.svg?v=0.3.7",
           "width": 50
         },
@@ -2510,6 +2810,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - porker",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/porker.svg?v=0.3.7",
           "width": 50
         },
@@ -2518,6 +2819,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - counter",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/counter.svg?v=0.3.7",
           "width": 50
         },
@@ -2526,6 +2828,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - sing",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sing.svg?v=0.3.7",
           "width": 50
         },
@@ -2534,6 +2837,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - christmas sock",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/christmas_sock.svg?v=0.3.7",
           "width": 50
         },
@@ -2542,6 +2846,7 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - christmas trees",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/christmas_trees.svg?v=0.3.7",
           "width": 50
         },
@@ -2550,422 +2855,475 @@
           "category": "holiday",
           "categoryLabel": "假期",
           "height": 50,
+          "label": "假期 - christmas hats",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/christmas_hats.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/washing_machine",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/washing_machine",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - washing machine",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/washing_machine.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/hair_dryer",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/hair_dryer",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - hair dryer",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hair_dryer.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/fans",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/fans",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - fans",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fans.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/fridge",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/fridge",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - fridge",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fridge.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/microwave",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/microwave",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - microwave",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/microwave.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/desk",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/desk",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - desk",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/desk.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/cabinet",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/cabinet",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - cabinet",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cabinet.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/chair",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/chair",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - chair",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/chair.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/sofa",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/sofa",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - sofa",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sofa.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/bed",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/bed",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - bed",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bed.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/shelf",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/shelf",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - shelf",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shelf.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/bathtube",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/bathtube",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - bathtube",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bathtube.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/frame",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/frame",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - frame",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/frame.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/pan",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/pan",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - pan",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pan.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/fork",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/fork",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - fork",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fork.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/ladder",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/ladder",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - ladder",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ladder.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/besom",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/besom",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - besom",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/besom.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/trash1",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/trash1",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - trash1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/trash1.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/plastic_bag",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/plastic_bag",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - plastic bag",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/plastic_bag.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/weight",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/weight",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - weight",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/weight.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/brush",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/brush",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - brush",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/brush.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/alarm",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/alarm",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - alarm",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/alarm.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/lock",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/lock",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - lock",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lock.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/key",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/key",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - key",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/key.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/shirts",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/shirts",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - shirts",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shirts.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/tshirts",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/tshirts",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - tshirts",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tshirts.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/vest",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/vest",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - vest",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/vest.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/dress",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/dress",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - dress",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/dress.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/skirts",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/skirts",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - skirts",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/skirts.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/pants",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/pants",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - pants",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pants.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/glove",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/glove",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - glove",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/glove.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/scarf",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/scarf",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - scarf",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/scarf.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/fish_hat",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/fish_hat",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - fish hat",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fish_hat.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/cap",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/cap",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - cap",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cap.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/glass",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/glass",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - glass",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/glass.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/sleeper",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/sleeper",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - sleeper",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sleeper.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/sleeper1",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/sleeper1",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - sleeper1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sleeper1.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/socks",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/socks",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - socks",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/socks.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/shoes",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/shoes",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - shoes",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shoes.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/high_heel_shoe",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/high_heel_shoe",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - high heel shoe",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/high_heel_shoe.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/watch",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/watch",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - watch",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/watch.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/cosmetics",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/cosmetics",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - cosmetics",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cosmetics.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/perfume",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/perfume",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - perfume",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/perfume.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/scissor",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/scissor",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - scissor",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/scissor.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/lipstick",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/lipstick",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - lipstick",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lipstick.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/powder_puff",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/powder_puff",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - powder puff",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/powder_puff.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/razor",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/razor",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - razor",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/razor.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/comb",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/comb",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - comb",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/comb.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/suncream",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/suncream",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - suncream",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/suncream.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/cosmetics1",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/cosmetics1",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - cosmetics1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cosmetics1.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/cream",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/cream",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - cream",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cream.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-8/mask",
-          "category": "cat-8",
+          "assetKey": "sticker:daily/mask",
+          "category": "daily",
           "categoryLabel": "日常用品",
           "height": 50,
+          "label": "日常用品 - mask",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/mask.svg?v=0.3.7",
           "width": 50
         },
@@ -2974,6 +3332,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - bird",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bird.svg?v=0.3.7",
           "width": 50
         },
@@ -2982,6 +3341,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - ladybug",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ladybug.svg?v=0.3.7",
           "width": 50
         },
@@ -2990,6 +3350,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - butterfly",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/butterfly.svg?v=0.3.7",
           "width": 50
         },
@@ -2998,6 +3359,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - cat",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cat.svg?v=0.3.7",
           "width": 50
         },
@@ -3006,6 +3368,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - dog",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/dog.svg?v=0.3.7",
           "width": 50
         },
@@ -3014,6 +3377,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - lion",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lion.svg?v=0.3.7",
           "width": 50
         },
@@ -3022,6 +3386,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - monkey",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/monkey.svg?v=0.3.7",
           "width": 50
         },
@@ -3030,6 +3395,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - cow",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cow.svg?v=0.3.7",
           "width": 50
         },
@@ -3038,6 +3404,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - sheep",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sheep.svg?v=0.3.7",
           "width": 50
         },
@@ -3046,6 +3413,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - pig",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pig.svg?v=0.3.7",
           "width": 50
         },
@@ -3054,6 +3422,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - horse",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/horse.svg?v=0.3.7",
           "width": 50
         },
@@ -3062,6 +3431,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - camelo",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/camelo.svg?v=0.3.7",
           "width": 50
         },
@@ -3070,6 +3440,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - hatching chicken",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hatching_chicken.svg?v=0.3.7",
           "width": 50
         },
@@ -3078,6 +3449,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - chicken",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/chicken.svg?v=0.3.7",
           "width": 50
         },
@@ -3086,6 +3458,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - goose",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/goose.svg?v=0.3.7",
           "width": 50
         },
@@ -3094,6 +3467,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - seagull",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/seagull.svg?v=0.3.7",
           "width": 50
         },
@@ -3102,6 +3476,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - snake",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/snake.svg?v=0.3.7",
           "width": 50
         },
@@ -3110,6 +3485,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - bat",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bat.svg?v=0.3.7",
           "width": 50
         },
@@ -3118,6 +3494,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - bee",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bee.svg?v=0.3.7",
           "width": 50
         },
@@ -3126,6 +3503,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - dolphin",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/dolphin.svg?v=0.3.7",
           "width": 50
         },
@@ -3134,6 +3512,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - shark",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shark.svg?v=0.3.7",
           "width": 50
         },
@@ -3142,6 +3521,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - turtle",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/turtle.svg?v=0.3.7",
           "width": 50
         },
@@ -3150,6 +3530,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - octpus",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/octpus.svg?v=0.3.7",
           "width": 50
         },
@@ -3158,6 +3539,7 @@
           "category": "animals",
           "categoryLabel": "动物",
           "height": 50,
+          "label": "动物 - fish",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fish.svg?v=0.3.7",
           "width": 50
         },
@@ -3166,6 +3548,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - cloud1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cloud1.svg?v=0.3.7",
           "width": 50
         },
@@ -3174,6 +3557,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - dust storms",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/dust_storms.svg?v=0.3.7",
           "width": 50
         },
@@ -3182,6 +3566,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - fog",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fog.svg?v=0.3.7",
           "width": 50
         },
@@ -3190,6 +3575,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - tornado",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tornado.svg?v=0.3.7",
           "width": 50
         },
@@ -3198,6 +3584,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - thunder and cloud",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/thunder_and_cloud.svg?v=0.3.7",
           "width": 50
         },
@@ -3206,6 +3593,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - moon",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/moon.svg?v=0.3.7",
           "width": 50
         },
@@ -3214,6 +3602,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - raining",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/raining.svg?v=0.3.7",
           "width": 50
         },
@@ -3222,6 +3611,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - snow",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/snow.svg?v=0.3.7",
           "width": 50
         },
@@ -3230,6 +3620,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - sun and cloud",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sun_and_cloud.svg?v=0.3.7",
           "width": 50
         },
@@ -3238,6 +3629,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - snow1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/snow1.svg?v=0.3.7",
           "width": 50
         },
@@ -3246,6 +3638,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - bolt.cloud",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bolt.cloud.svg?v=0.3.7",
           "width": 50
         },
@@ -3254,6 +3647,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - humidity",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/humidity.svg?v=0.3.7",
           "width": 50
         },
@@ -3262,6 +3656,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - templature down",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/templature_down.svg?v=0.3.7",
           "width": 50
         },
@@ -3270,6 +3665,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - templature up",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/templature_up.svg?v=0.3.7",
           "width": 50
         },
@@ -3278,6 +3674,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - templature.cold",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/templature.cold.svg?v=0.3.7",
           "width": 50
         },
@@ -3286,6 +3683,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - templature.hot",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/templature.hot.svg?v=0.3.7",
           "width": 50
         },
@@ -3294,6 +3692,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - wind",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/wind.svg?v=0.3.7",
           "width": 50
         },
@@ -3302,6 +3701,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - sun",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sun.svg?v=0.3.7",
           "width": 50
         },
@@ -3310,6 +3710,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - thunder",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/thunder.svg?v=0.3.7",
           "width": 50
         },
@@ -3318,6 +3719,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - moon1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/moon1.svg?v=0.3.7",
           "width": 50
         },
@@ -3326,6 +3728,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - sunrise",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sunrise.svg?v=0.3.7",
           "width": 50
         },
@@ -3334,6 +3737,7 @@
           "category": "weather",
           "categoryLabel": "天气",
           "height": 50,
+          "label": "天气 - sunset",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sunset.svg?v=0.3.7",
           "width": 50
         },
@@ -3342,6 +3746,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - barbell",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/barbell.svg?v=0.3.7",
           "width": 50
         },
@@ -3350,6 +3755,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - muscle",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/muscle.svg?v=0.3.7",
           "width": 50
         },
@@ -3358,6 +3764,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - basketball",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/basketball.svg?v=0.3.7",
           "width": 50
         },
@@ -3366,6 +3773,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - football",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/football.svg?v=0.3.7",
           "width": 50
         },
@@ -3374,6 +3782,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - american football",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/american_football.svg?v=0.3.7",
           "width": 50
         },
@@ -3382,6 +3791,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - golf",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/golf.svg?v=0.3.7",
           "width": 50
         },
@@ -3390,6 +3800,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - badminton",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/badminton.svg?v=0.3.7",
           "width": 50
         },
@@ -3398,6 +3809,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - volleyball",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/volleyball.svg?v=0.3.7",
           "width": 50
         },
@@ -3406,6 +3818,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - baseball",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/baseball.svg?v=0.3.7",
           "width": 50
         },
@@ -3414,6 +3827,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - pingpong",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pingpong.svg?v=0.3.7",
           "width": 50
         },
@@ -3422,6 +3836,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - tennis",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tennis.svg?v=0.3.7",
           "width": 50
         },
@@ -3430,6 +3845,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - skateboard",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/skateboard.svg?v=0.3.7",
           "width": 50
         },
@@ -3438,6 +3854,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - hiking",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hiking.svg?v=0.3.7",
           "width": 50
         },
@@ -3446,6 +3863,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - running",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/running.svg?v=0.3.7",
           "width": 50
         },
@@ -3454,6 +3872,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - swimming",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/swimming.svg?v=0.3.7",
           "width": 50
         },
@@ -3462,6 +3881,7 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - swimming pool",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/swimming_pool.svg?v=0.3.7",
           "width": 50
         },
@@ -3470,558 +3890,628 @@
           "category": "sports",
           "categoryLabel": "运动",
           "height": 50,
+          "label": "运动 - stopwatch",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/stopwatch.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/apple",
-          "category": "cat-12",
+          "assetKey": "sticker:food/apple",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - apple",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/apple.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/cheery",
-          "category": "cat-12",
+          "assetKey": "sticker:food/cheery",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - cheery",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cheery.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/grape",
-          "category": "cat-12",
+          "assetKey": "sticker:food/grape",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - grape",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/grape.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/lemon",
-          "category": "cat-12",
+          "assetKey": "sticker:food/lemon",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - lemon",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lemon.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/watermelon",
-          "category": "cat-12",
+          "assetKey": "sticker:food/watermelon",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - watermelon",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/watermelon.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/orange",
-          "category": "cat-12",
+          "assetKey": "sticker:food/orange",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - orange",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/orange.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/banana",
-          "category": "cat-12",
+          "assetKey": "sticker:food/banana",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - banana",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/banana.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/tomato",
-          "category": "cat-12",
+          "assetKey": "sticker:food/tomato",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - tomato",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tomato.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/pineapple",
-          "category": "cat-12",
+          "assetKey": "sticker:food/pineapple",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - pineapple",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pineapple.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/pear",
-          "category": "cat-12",
+          "assetKey": "sticker:food/pear",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - pear",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pear.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/mango",
-          "category": "cat-12",
+          "assetKey": "sticker:food/mango",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - mango",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/mango.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/avocado",
-          "category": "cat-12",
+          "assetKey": "sticker:food/avocado",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - avocado",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/avocado.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/kiwi",
-          "category": "cat-12",
+          "assetKey": "sticker:food/kiwi",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - kiwi",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/kiwi.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/durian",
-          "category": "cat-12",
+          "assetKey": "sticker:food/durian",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - durian",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/durian.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/strawberry",
-          "category": "cat-12",
+          "assetKey": "sticker:food/strawberry",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - strawberry",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/strawberry.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/blue_berry",
-          "category": "cat-12",
+          "assetKey": "sticker:food/blue_berry",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - blue berry",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/blue_berry.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/mushroom",
-          "category": "cat-12",
+          "assetKey": "sticker:food/mushroom",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - mushroom",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/mushroom.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/green_pepper",
-          "category": "cat-12",
+          "assetKey": "sticker:food/green_pepper",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - green pepper",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/green_pepper.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/red_pepper",
-          "category": "cat-12",
+          "assetKey": "sticker:food/red_pepper",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - red pepper",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/red_pepper.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/eggplant",
-          "category": "cat-12",
+          "assetKey": "sticker:food/eggplant",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - eggplant",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/eggplant.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/broccoli",
-          "category": "cat-12",
+          "assetKey": "sticker:food/broccoli",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - broccoli",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/broccoli.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/carrot",
-          "category": "cat-12",
+          "assetKey": "sticker:food/carrot",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - carrot",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/carrot.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/instant_noodles",
-          "category": "cat-12",
+          "assetKey": "sticker:food/instant_noodles",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - instant noodles",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/instant_noodles.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/lolipop",
-          "category": "cat-12",
+          "assetKey": "sticker:food/lolipop",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - lolipop",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/lolipop.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/honey",
-          "category": "cat-12",
+          "assetKey": "sticker:food/honey",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - honey",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/honey.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/icecream",
-          "category": "cat-12",
+          "assetKey": "sticker:food/icecream",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - icecream",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/icecream.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/dought",
-          "category": "cat-12",
+          "assetKey": "sticker:food/dought",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - dought",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/dought.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/pancake",
-          "category": "cat-12",
+          "assetKey": "sticker:food/pancake",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - pancake",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pancake.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/bread",
-          "category": "cat-12",
+          "assetKey": "sticker:food/bread",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - bread",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bread.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/croissant",
-          "category": "cat-12",
+          "assetKey": "sticker:food/croissant",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - croissant",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/croissant.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/toast",
-          "category": "cat-12",
+          "assetKey": "sticker:food/toast",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - toast",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/toast.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/cheese",
-          "category": "cat-12",
+          "assetKey": "sticker:food/cheese",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - cheese",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cheese.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/cake1",
-          "category": "cat-12",
+          "assetKey": "sticker:food/cake1",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - cake1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cake1.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/peanut",
-          "category": "cat-12",
+          "assetKey": "sticker:food/peanut",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - peanut",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/peanut.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/cashew_nut",
-          "category": "cat-12",
+          "assetKey": "sticker:food/cashew_nut",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - cashew nut",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cashew_nut.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/almond",
-          "category": "cat-12",
+          "assetKey": "sticker:food/almond",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - almond",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/almond.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/walnut",
-          "category": "cat-12",
+          "assetKey": "sticker:food/walnut",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - walnut",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/walnut.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/hazelnut",
-          "category": "cat-12",
+          "assetKey": "sticker:food/hazelnut",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - hazelnut",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hazelnut.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/taco",
-          "category": "cat-12",
+          "assetKey": "sticker:food/taco",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - taco",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/taco.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/chips",
-          "category": "cat-12",
+          "assetKey": "sticker:food/chips",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - chips",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/chips.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/pizza",
-          "category": "cat-12",
+          "assetKey": "sticker:food/pizza",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - pizza",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pizza.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/rice_roll",
-          "category": "cat-12",
+          "assetKey": "sticker:food/rice_roll",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - rice roll",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rice_roll.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/rice",
-          "category": "cat-12",
+          "assetKey": "sticker:food/rice",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - rice",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rice.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/hamburger",
-          "category": "cat-12",
+          "assetKey": "sticker:food/hamburger",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - hamburger",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hamburger.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/meat",
-          "category": "cat-12",
+          "assetKey": "sticker:food/meat",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - meat",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/meat.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/dumpling",
-          "category": "cat-12",
+          "assetKey": "sticker:food/dumpling",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - dumpling",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/dumpling.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/sushi",
-          "category": "cat-12",
+          "assetKey": "sticker:food/sushi",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - sushi",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/sushi.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/ramen_nooddle",
-          "category": "cat-12",
+          "assetKey": "sticker:food/ramen_nooddle",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - ramen nooddle",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ramen_nooddle.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/salad",
-          "category": "cat-12",
+          "assetKey": "sticker:food/salad",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - salad",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/salad.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/water",
-          "category": "cat-12",
+          "assetKey": "sticker:food/water",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - water",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/water.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/drink",
-          "category": "cat-12",
+          "assetKey": "sticker:food/drink",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - drink",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/drink.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/tea",
-          "category": "cat-12",
+          "assetKey": "sticker:food/tea",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - tea",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/tea.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/beer",
-          "category": "cat-12",
+          "assetKey": "sticker:food/beer",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - beer",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/beer.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/milk",
-          "category": "cat-12",
+          "assetKey": "sticker:food/milk",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - milk",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/milk.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-12/cocktail",
-          "category": "cat-12",
+          "assetKey": "sticker:food/cocktail",
+          "category": "food",
           "categoryLabel": "食物",
           "height": 50,
+          "label": "食物 - cocktail",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/cocktail.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/touch",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/touch",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - touch",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/touch.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/press",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/press",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - press",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/press.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/hold_and_press",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/hold_and_press",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - hold and press",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/hold_and_press.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/touch1",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/touch1",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - touch1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/touch1.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/swipe_right",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/swipe_right",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - swipe right",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/swipe_right.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/swipe_left",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/swipe_left",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - swipe left",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/swipe_left.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/expand",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/expand",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - expand",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/expand.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/pinch",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/pinch",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - pinch",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pinch.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/two.finger",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/two.finger",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - two.finger",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/two.finger.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/three.finger",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/three.finger",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - three.finger",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/three.finger.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/fist",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/fist",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - fist",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fist.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/coorporation",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/coorporation",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - coorporation",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/coorporation.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/thumbs_up",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/thumbs_up",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - thumbs up",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/thumbs_up.svg?v=0.3.7",
           "width": 50
         },
         {
-          "assetKey": "sticker:cat-13/thumbs.down",
-          "category": "cat-13",
+          "assetKey": "sticker:gesture/thumbs.down",
+          "category": "gesture",
           "categoryLabel": "手势",
           "height": 50,
+          "label": "手势 - thumbs.down",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/thumbs.down.svg?v=0.3.7",
           "width": 50
         },
@@ -4030,6 +4520,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - double cube",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/double_cube.svg?v=0.3.7",
           "width": 50
         },
@@ -4038,6 +4529,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - package",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/package.svg?v=0.3.7",
           "width": 50
         },
@@ -4046,6 +4538,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - shopbag",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shopbag.svg?v=0.3.7",
           "width": 50
         },
@@ -4054,6 +4547,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - shield",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shield.svg?v=0.3.7",
           "width": 50
         },
@@ -4062,6 +4556,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - flowchart",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/flowchart.svg?v=0.3.7",
           "width": 50
         },
@@ -4070,6 +4565,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - pacman",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pacman.svg?v=0.3.7",
           "width": 50
         },
@@ -4078,6 +4574,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - bomb",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/bomb.svg?v=0.3.7",
           "width": 50
         },
@@ -4086,6 +4583,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - shopcart",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/shopcart.svg?v=0.3.7",
           "width": 50
         },
@@ -4094,6 +4592,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - gear",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/gear.svg?v=0.3.7",
           "width": 50
         },
@@ -4102,6 +4601,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - delivery1",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/delivery1.svg?v=0.3.7",
           "width": 50
         },
@@ -4110,6 +4610,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - speaker",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/speaker.svg?v=0.3.7",
           "width": 50
         },
@@ -4118,6 +4619,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - rocket",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/rocket.svg?v=0.3.7",
           "width": 50
         },
@@ -4126,6 +4628,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - astronaut",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/astronaut.svg?v=0.3.7",
           "width": 50
         },
@@ -4134,6 +4637,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - space ship",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/space_ship.svg?v=0.3.7",
           "width": 50
         },
@@ -4142,6 +4646,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - ufo",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ufo.svg?v=0.3.7",
           "width": 50
         },
@@ -4150,6 +4655,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - asteroid",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/asteroid.svg?v=0.3.7",
           "width": 50
         },
@@ -4158,6 +4664,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - virus",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/virus.svg?v=0.3.7",
           "width": 50
         },
@@ -4166,6 +4673,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - ear",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/ear.svg?v=0.3.7",
           "width": 50
         },
@@ -4174,6 +4682,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - eye",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/eye.svg?v=0.3.7",
           "width": 50
         },
@@ -4182,6 +4691,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - warning",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/warning.svg?v=0.3.7",
           "width": 50
         },
@@ -4190,6 +4700,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - pill",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/pill.svg?v=0.3.7",
           "width": 50
         },
@@ -4198,6 +4709,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - thermometer",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/thermometer.svg?v=0.3.7",
           "width": 50
         },
@@ -4206,6 +4718,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - fingerprint",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/fingerprint.svg?v=0.3.7",
           "width": 50
         },
@@ -4214,6 +4727,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - neuron",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/neuron.svg?v=0.3.7",
           "width": 50
         },
@@ -4222,6 +4736,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - chain",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/chain.svg?v=0.3.7",
           "width": 50
         },
@@ -4230,6 +4745,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - male",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/male.svg?v=0.3.7",
           "width": 50
         },
@@ -4238,6 +4754,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - female",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/female.svg?v=0.3.7",
           "width": 50
         },
@@ -4246,6 +4763,7 @@
           "category": "other",
           "categoryLabel": "其他",
           "height": 50,
+          "label": "其他 - clip",
           "url": "https://image.zdxblog.cn/mindsvg/stickers/clip.svg?v=0.3.7",
           "width": 50
         }
@@ -4653,7 +5171,7 @@
       }
     ]
   },
-  "sha256": "7e96a8130bba6d8af89f34b2dfc0edbddfb881d098faf634b54fc2818ae18873",
+  "sha256": "12d78351fba659480c88a4c1ae8855d5d21f10ff9cf961db3a6e4d6c4baa2e21",
   "shapes": {
     "flowchart": [
       {
@@ -5793,6 +6311,17 @@
       "straight",
       "zigzag",
       "rounded-zigzag"
+    ],
+    "relationPointShapes": [
+      "arrow-none",
+      "arrow-end-triangle",
+      "arrow-end-dot",
+      "arrow-end-spearhead",
+      "arrow-end-square",
+      "arrow-end-doublearrow",
+      "arrow-end-antiTriangle",
+      "arrow-end-attached",
+      "arrow-end-diamond"
     ],
     "resettableNodeStyleFields": [
       "fontFamily",
