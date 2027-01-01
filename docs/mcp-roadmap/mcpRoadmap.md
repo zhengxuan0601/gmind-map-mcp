@@ -20,7 +20,7 @@
 | V0.4 | [流程分析、布局与架构同步](mcpV04.md) | 解释流程问题，锁定非目标区域，预览布局，把代码变化同步到原图 | 2027-06-18 |
 | V0.5 | [授权、事件与自动化](mcpV05.md) | 在限定范围内订阅变化、追溯写入、跨图关联、持续同步并自动处理事件 | 2027-08-13 |
 
-实施前共同阅读 [跨仓接口与数据一致性约定](mcpContracts.md)。原 [一期设计](../mcpDesign.md)、[测试用例](../mcpTestCases.md) 和 [审查记录](../mcpReview.md) 保留作基线。历史文档标题里的 v2.0 指文档版本。本轮按 npm 包版本 0.1.0 往后排。
+实施前共同阅读 [跨仓接口与数据一致性约定](mcpContracts.md)。原 [一期设计](../mcp-integration/mcpDesign.md)、[测试用例](../mcp-integration/mcpTestCases.md) 和 [审查记录](../mcp-integration/mcpReview.md) 保留作基线。历史文档标题里的 v2.0 指文档版本。本轮按 npm 包版本 0.1.0 往后排。
 
 ## 1. 起点与责任
 

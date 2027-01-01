@@ -15,7 +15,7 @@
 
 ### 1. Official MCP Registry（`server.json`）
 
-已生成根目录 [server.json](../server.json) 并在 `package.json` 中写入 `"mcpName": "io.github.zhengxuan0601/gimimind"`。
+已生成根目录 [server.json](../../server.json) 并在 `package.json` 中写入 `"mcpName": "io.github.zhengxuan0601/gimimind"`。
 
 **发布前步骤**：
 1. 先发布 npm 包：`npm publish --access public`
@@ -28,7 +28,7 @@
 
 ### 2. Smithery（`smithery.yaml`）
 
-已生成根目录 [smithery.yaml](../smithery.yaml)。
+已生成根目录 [smithery.yaml](../../smithery.yaml)。
 
 **上架填报信息**：
 - **Display Name**: `GimiMind`
