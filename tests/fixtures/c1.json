@@ -1,0 +1,107 @@
+{
+  "specSha256": "7e96a8130bba6d8af89f34b2dfc0edbddfb881d098faf634b54fc2818ae18873",
+  "fullStyle": {
+    "backgroundColor": "#3366ff80",
+    "fillPattern": "hachure",
+    "shape": "cloud",
+    "width": 260,
+    "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+    "fontSize": 18,
+    "fontWeight": "bold",
+    "fontStyle": "italic",
+    "textDecoration": "underline",
+    "textColor": "#1f2329ff",
+    "textDirection": "ver",
+    "align": "center",
+    "strokeColor": "#2563ebcc",
+    "strokeStyle": "dashed",
+    "strokeWidth": 3,
+    "lineColor": "#0ea5e980",
+    "dot": "dashed",
+    "lineWidth": 5,
+    "branch": "lineElbow",
+    "lineEndJoin": "arrow-end-triangle",
+    "horizontalOutter": 40
+  },
+  "markersSample": [
+    { "type": "xingqi", "icon": "xmind-week-mon" },
+    { "type": "youxianji", "icon": "icon-number12" },
+    { "type": "renxiang", "icon": "icon-a-user-filling4" }
+  ],
+  "marksPatchRemove": {
+    "removeTypes": ["xingqi"]
+  },
+  "latexValid": "\\frac{a+b}{c}",
+  "latexInvalid": "\\frac{a",
+  "numbering": {
+    "childSerial": "ChineseNumber",
+    "childSerialLevel": 2
+  },
+  "childrenLayout": {
+    "skeleton": "orgChart-defaultSkeleton"
+  },
+  "taskWithNote": {
+    "isTask": true,
+    "taskProgress": 80,
+    "taskNote": "联调通过",
+    "showTaskDetails": true
+  },
+  "tagWithLayout": {
+    "tag": "P0;后端",
+    "tagLayout": "vertical"
+  },
+  "canvasConfigOp": {
+    "type": "canvasConfig",
+    "id": "cfg_1",
+    "direction": "right",
+    "gloabConfig": {
+      "backgroundColor": "#f7f9fc",
+      "backgroundTexture": "papergrain",
+      "compact": true,
+      "aligning": true,
+      "showComments": true,
+      "watermark": { "show": true, "text": "评审稿" },
+      "lengendShow": true
+    },
+    "globalNodeStyle": {
+      "fontFamily": "微软雅黑, 'Microsoft YaHei'",
+      "fontSize": 14,
+      "fontWeight": "normal",
+      "fontStyle": "normal",
+      "textColor": "#1f2329",
+      "backgroundColor": null
+    }
+  },
+  "manageSheetCreate": {
+    "mindId": "mixed",
+    "action": "create",
+    "kind": "mindmap",
+    "name": "矩阵分析",
+    "structure": "matrix-row",
+    "theme": "nordic-0"
+  },
+  "manageSheetDeletePreview": {
+    "mindId": "mixed",
+    "action": "delete",
+    "mapId": "sheet_2",
+    "expectedMetadataRevision": "meta_1",
+    "dryRun": true
+  },
+  "getDiagramIncludeRequest": {
+    "mindId": "mixed",
+    "mapId": "first",
+    "include": ["base", "style", "canvasConfig"]
+  },
+  "invalidEnumCases": {
+    "shape": "cloudx",
+    "theme": "nordic-9",
+    "backgroundTexture": "unknown"
+  },
+  "treeTableForbiddenFields": [
+    "shape",
+    "branch",
+    "fillPattern",
+    "lineColor",
+    "horizontalOutter"
+  ]
+}

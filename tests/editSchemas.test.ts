@@ -1,6 +1,6 @@
 import { FLOWCHART_SHAPES, FLOWCHART_SHAPE_NAMES } from '../src/catalog/defaultCatalog.js'
 import { describe, expect, it } from 'vitest'
-import { AI_MIND_NODE_SHAPES, createFlowchartInputShape, createMindmapInputShape, flowchartOperationSchema, mindMapTreeNodeSchema } from '../src/tools/schemas.js'
+import { createFlowchartInputShape, createMindmapInputShape, flowchartOperationSchema, mindMapTreeNodeSchema } from '../src/tools/schemas.js'
 
 describe('editor input contracts', () => {
 	it('accepts every catalog shape for creation and both node operations', () => {
@@ -27,9 +27,9 @@ describe('editor input contracts', () => {
 			expect(flowchartOperationSchema.safeParse({ type: 'updateNode', ...node }).success).toBe(false)
 		}
 		for (const shape of [...FLOWCHART_SHAPE_NAMES, 'underline']) {
-			expect(mindMapTreeNodeSchema.safeParse({ text: 'Root', customStyle: { shape } }).success)
-				.toBe(AI_MIND_NODE_SHAPES.some(key => key === shape))
+			expect(mindMapTreeNodeSchema.safeParse({ text: 'Root', customStyle: { shape } }).success).toBe(true)
 		}
+		expect(mindMapTreeNodeSchema.safeParse({ text: 'Root', customStyle: { shape: '   ' } }).success).toBe(false)
 	})
 
 	it('retains edge aliases and explicit lane removal', () => {

@@ -98,6 +98,9 @@ export function formatApiErrorForUser(error: unknown): string {
 		if (Array.isArray(error.details?.allowedShapes)) {
 			extraHints.push(`可读取资源 gimimind://catalog/flowchart-shapes 查看 ${error.details.allowedShapes.length} 种可用形状`)
 		}
+		if (Array.isArray(error.details?.suggestions) && error.details.suggestions.length > 0) {
+			extraHints.push(`相近合法值：${error.details.suggestions.join(', ')}`)
+		}
 		const hintSuffix = extraHints.length > 0 ? `\n提示：${extraHints.join('；')}。` : ''
 		const codeLabel = error.errorCode ? `[${error.errorCode}] ` : ''
 		return `请求参数或业务校验失败：${codeLabel}${error.message}${hintSuffix}`

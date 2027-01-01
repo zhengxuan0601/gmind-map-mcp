@@ -1,4 +1,5 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import type { McpServer, ReadResourceCallback } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { ListResourcesRequestSchema } from '@modelcontextprotocol/sdk/types.js'
 import {
 	ALL_THEMES,
 	FLOWCHART_DIRECTIONS,
@@ -7,10 +8,16 @@ import {
 	STRUCTURE_FAMILIES,
 	THEME_FAMILIES
 } from '../catalog/defaultCatalog.js'
-import type { GimiMindApiClient, OpenCatalogResponse } from '../client/apiClient.js'
+import { CANVAS_SPEC } from '../catalog/canvasSpec.js'
+import type { GimiMindApiClient, OpenCatalogResponse, OpenCatalogSectionResponse } from '../client/apiClient.js'
+import { GimiMindApiError } from '../client/errors.js'
 import { logger } from '../utils/logger.js'
 
 const metaByShape = new Map(FLOWCHART_SHAPES.map(item => [item.shape, item]))
+const defaultStructureMeta = new Map(STRUCTURE_FAMILIES.map(item => [item.family, item]))
+const defaultThemeMeta = new Map(THEME_FAMILIES.map(item => [item.family, item]))
+const specStructureMeta = new Map(CANVAS_SPEC.structures.families.map(item => [item.family, item]))
+const specThemeMeta = new Map(CANVAS_SPEC.themes.families.map(item => [item.family, item]))
 
 export interface ResourceRegistryDependencies {
 	getClient: (signal?: AbortSignal) => Promise<GimiMindApiClient | null>
@@ -29,25 +36,105 @@ async function fetchRemoteCatalog(deps: ResourceRegistryDependencies, signal: Ab
 	}
 }
 
+async function fetchRemoteCatalogSection(
+	deps: ResourceRegistryDependencies,
+	section: string,
+	signal: AbortSignal
+): Promise<OpenCatalogSectionResponse | null> {
+	try {
+		const client = await deps.getClient(signal)
+		if (!client) {
+			return null
+		}
+		return await client.getCatalogSection(section)
+	} catch (error) {
+		if (error instanceof GimiMindApiError && error.errorCode === 'FEATURE_UNAVAILABLE') {
+			throw error
+		}
+		logger.warn(`Failed to fetch remote catalog section "${section}", falling back to built-in Canvas Spec`, error)
+		return null
+	}
+}
+
+function buildStructureFamilyEntries(remoteStructures?: string[]) {
+	const familyOrder = remoteStructures
+		? remoteStructures.filter(family => specStructureMeta.has(family) || defaultStructureMeta.has(family))
+		: CANVAS_SPEC.structures.families.map(item => item.family)
+	const useSpecVariants = !remoteStructures || remoteStructures.includes('treeTable') || remoteStructures.includes('matrix')
+	return familyOrder.map(family => {
+		const legacy = defaultStructureMeta.get(family)
+		const spec = specStructureMeta.get(family)
+		const variants = useSpecVariants && spec ? spec.variants : (legacy?.variants ?? spec?.variants ?? [])
+		return {
+			family,
+			label: legacy?.label ?? spec?.label ?? family,
+			description: legacy?.description ?? `${spec?.label ?? family}结构`,
+			recommendedFor: legacy?.recommendedFor ?? '通用场景',
+			variants,
+			directions: spec?.directions ?? [],
+			disabledNodeStyleFields: spec?.disabledNodeStyleFields ?? [],
+			exampleStructures: legacy?.exampleStructures ?? variants.slice(0, 2).map(v => `${family}-${v}`)
+		}
+	})
+}
+
+const C1_RESOURCE_URIS = new Set([
+	'gimimind://catalog/mindmap-shapes',
+	'gimimind://catalog/markers',
+	'gimimind://catalog/styles'
+])
+
+async function isCanvasSpecEnabled(deps: ResourceRegistryDependencies, signal?: AbortSignal): Promise<boolean> {
+	try {
+		const client = await deps.getClient(signal)
+		if (!client) {
+			return true
+		}
+		const caps = await client.getCapabilities()
+		if (caps?.features && typeof caps.features === 'object') {
+			return caps.features.canvasSpec === true
+		}
+		return false
+	} catch (error) {
+		if (error instanceof GimiMindApiError && error.status === 404) {
+			return false
+		}
+		return true
+	}
+}
+
 export function registerResources(server: McpServer, deps: ResourceRegistryDependencies): void {
-	server.registerResource(
+	const registeredList: Array<{ uri: string; name: string; title?: string; description?: string; mimeType?: string }> = []
+	const addResource = (
+		name: string,
+		uri: string,
+		metadata: { title: string; description: string; mimeType: string },
+		callback: ReadResourceCallback
+	) => {
+		registeredList.push({ uri, name, ...metadata })
+		server.registerResource(name, uri, metadata, callback)
+	}
+
+	addResource(
 		'gimimind-catalog-structures',
 		'gimimind://catalog/structures',
 		{
 			title: 'GimiMind 思维导图结构族目录',
-			description: '返回 GimiMind 支持的 7 大思维导图结构族、合法 skeleton 枚举及适用场景建议。',
+			description: '返回 GimiMind 支持的思维导图结构族（含树表格与矩阵图）、合法 skeleton 枚举、方向与子分支局部布局。',
 			mimeType: 'application/json'
 		},
 		async (uri, { signal }) => {
 			const remote = await fetchRemoteCatalog(deps, signal)
-			const families = STRUCTURE_FAMILIES.filter(item => !remote || remote.structures.includes(item.family))
-			const remoteFamilies = families.map(item => item.family)
+			const families = buildStructureFamilyEntries(remote?.structures)
+			const structureFamilies = families.map(item => item.family)
 
 			const payload = {
 				source: remote ? 'server' : 'fallback',
-				structureFamilies: remoteFamilies,
+				specVersion: remote?.specVersion ?? CANVAS_SPEC.specVersion,
+				structureFamilies,
 				families,
-				allowedStructures: families.flatMap(item => item.variants.map(variant => `${item.family}-${variant}`))
+				allowedStructures: families.flatMap(item => item.variants.map(variant => `${item.family}-${variant}`)),
+				childrenLayoutValues: CANVAS_SPEC.structures.childrenLayoutValues
 			}
 
 			return {
@@ -62,17 +149,20 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 		}
 	)
 
-	server.registerResource(
+	addResource(
 		'gimimind-catalog-themes',
 		'gimimind://catalog/themes',
 		{
 			title: 'GimiMind 主题目录',
-			description: '返回 GimiMind 支持的 24 套主题家族及全部合法主题变体标识（如 forest-0、aurora-0）。',
+			description: '返回 GimiMind 支持的全部主题家族及合法主题变体标识（如 forest-0、aurora-0、nordic-0）。',
 			mimeType: 'application/json'
 		},
 		async (uri, { signal }) => {
 			const remote = await fetchRemoteCatalog(deps, signal)
-			const themes = ALL_THEMES.filter(theme => !remote || remote.themes.includes(theme))
+			const knownThemes = new Set([...ALL_THEMES, ...CANVAS_SPEC.themes.all])
+			const themes = remote
+				? remote.themes.filter(theme => knownThemes.has(theme))
+				: CANVAS_SPEC.themes.all
 			const grouped = new Map<string, string[]>()
 			for (const theme of themes) {
 				const [family] = theme.split('-')
@@ -81,20 +171,23 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 				grouped.set(family, list)
 			}
 
-			const familyMetaByKey = new Map(THEME_FAMILIES.map(item => [item.family, item]))
 			const families = Array.from(grouped.entries()).map(([family, variants]) => {
-				const known = familyMetaByKey.get(family)
+				const known = defaultThemeMeta.get(family)
+				const spec = specThemeMeta.get(family)
 				return {
 					family,
-					label: known?.label ?? family,
+					label: known?.label ?? spec?.label ?? family,
 					tone: known?.tone ?? '自定义主题',
 					recommendedFor: known?.recommendedFor ?? '通用场景',
+					legacy: spec?.legacy ?? false,
+					flowchartOnly: spec?.flowchartOnly ?? false,
 					variants
 				}
 			})
 
 			const payload = {
 				source: remote ? 'server' : 'fallback',
+				specVersion: remote?.specVersion ?? CANVAS_SPEC.specVersion,
 				totalFamilies: families.length,
 				totalThemes: themes.length,
 				themes,
@@ -113,7 +206,7 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 		}
 	)
 
-	server.registerResource(
+	addResource(
 		'gimimind-catalog-flowchart-shapes',
 		'gimimind://catalog/flowchart-shapes',
 		{
@@ -147,4 +240,115 @@ export function registerResources(server: McpServer, deps: ResourceRegistryDepen
 			}
 		}
 	)
+
+	addResource(
+		'gimimind-catalog-mindmap-shapes',
+		'gimimind://catalog/mindmap-shapes',
+		{
+			title: 'GimiMind 导图节点形状目录',
+			description: '返回思维导图支持的全部节点形状枚举及概要主题形状列表（Canvas Spec 驱动）。',
+			mimeType: 'application/json'
+		},
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalogSection(deps, 'mindmapShapes', signal)
+			const shapes = Array.isArray(remote?.shapes) ? remote.shapes : CANVAS_SPEC.shapes.mindmap
+			const summaryTopicShapes = Array.isArray(remote?.summaryTopicShapes)
+				? remote.summaryTopicShapes
+				: CANVAS_SPEC.shapes.summaryTopic
+
+			const payload = {
+				source: remote ? 'server' : 'fallback',
+				specVersion: remote?.specVersion ?? CANVAS_SPEC.specVersion,
+				sha256: remote?.sha256 ?? CANVAS_SPEC.sha256,
+				totalShapes: shapes.length,
+				shapes,
+				summaryTopicShapes
+			}
+
+			return {
+				contents: [
+					{
+						uri: uri.href,
+						mimeType: 'application/json',
+						text: JSON.stringify(payload, null, 2)
+					}
+				]
+			}
+		}
+	)
+
+	addResource(
+		'gimimind-catalog-markers',
+		'gimimind://catalog/markers',
+		{
+			title: 'GimiMind 标记图标目录',
+			description: '返回 7 大类共 72 个节点标记（星期、优先级、任务、旗帜、星星、人像、符号），每类互斥且单节点最多 4 个。',
+			mimeType: 'application/json'
+		},
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalogSection(deps, 'markers', signal)
+			const categories = Array.isArray(remote?.categories) ? remote.categories : CANVAS_SPEC.markers.categories
+			const items = Array.isArray(remote?.items) ? remote.items : CANVAS_SPEC.markers.items
+
+			const payload = {
+				source: remote ? 'server' : 'fallback',
+				specVersion: remote?.specVersion ?? CANVAS_SPEC.specVersion,
+				sha256: remote?.sha256 ?? CANVAS_SPEC.sha256,
+				totalCategories: categories.length,
+				totalItems: items.length,
+				categories,
+				items
+			}
+
+			return {
+				contents: [
+					{
+						uri: uri.href,
+						mimeType: 'application/json',
+						text: JSON.stringify(payload, null, 2)
+					}
+				]
+			}
+		}
+	)
+
+	addResource(
+		'gimimind-catalog-styles',
+		'gimimind://catalog/styles',
+		{
+			title: 'GimiMind 节点与画布样式枚举目录',
+			description: '返回字体、字号、填充纹理、边框样式与宽度、分支线型与箭头、编号类型及画布背景纹理等全量样式白名单。',
+			mimeType: 'application/json'
+		},
+		async (uri, { signal }) => {
+			const remote = await fetchRemoteCatalogSection(deps, 'styles', signal)
+			const styles = remote?.styles && typeof remote.styles === 'object' ? remote.styles : CANVAS_SPEC.styles
+
+			const payload = {
+				source: remote ? 'server' : 'fallback',
+				specVersion: remote?.specVersion ?? CANVAS_SPEC.specVersion,
+				sha256: remote?.sha256 ?? CANVAS_SPEC.sha256,
+				styles
+			}
+
+			return {
+				contents: [
+					{
+						uri: uri.href,
+						mimeType: 'application/json',
+						text: JSON.stringify(payload, null, 2)
+					}
+				]
+			}
+		}
+	)
+
+	server.server.setRequestHandler(ListResourcesRequestSchema, async (_request, extra) => {
+		const includeC1 = await isCanvasSpecEnabled(deps, extra?.signal)
+		return {
+			resources: includeC1
+				? registeredList
+				: registeredList.filter(item => !C1_RESOURCE_URIS.has(item.uri))
+		}
+	})
 }

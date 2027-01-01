@@ -33,6 +33,7 @@ export const outputs: Record<Tool, z.AnyZodObject> = {
 	list_folders: z.object({ list: z.array(z.object({ id, name: id, path: z.array(z.string()), metadataRevision: id }).passthrough()), hasMore: z.boolean() }).passthrough(),
 	manage_folder: z.object({ requestId: id, id, metadataRevision: id, path: z.array(z.string()) }).passthrough(),
 	manage_diagram: z.object({ requestId: id, mindId: id, metadataRevision: id }).passthrough(),
+	manage_sheet: z.object({ requestId: id, mindId: id }).passthrough(),
 	list_diagrams: z.object({ list: z.array(z.object({ id, name: z.string(), kind: z.enum(['mindmap', 'flowchart']) }).passthrough()), total: count, page: count.positive(), pageSize: count.positive() }).passthrough(),
 	get_diagram: z.object({ kind: z.enum(['mindmap', 'flowchart']) }).passthrough(),
 	get_share: share, share_diagram: share.extend({ requestId: id }),
@@ -63,5 +64,7 @@ export const descriptions: Record<Tool, string> = {
 	list_maps: '按文档顺序查找画布 ID、名称和类型。',
 	list_folders: '分页查询本人目录，省略 parentId 返回根目录。',
 	manage_folder: '创建、重命名或移动本人目录。移动到根传 parentId=null。',
-	manage_diagram: '重命名、移动或复制本人文档。复制不继承公开链接。', get_share: '查询整份文档的分享权限和版本。仅 includeUrl=true 返回有效链接。'
+	manage_diagram: '重命名、移动或复制本人文档。复制不继承公开链接。',
+	manage_sheet: '在文档内创建、重命名、复制、排序或删除画布（Sheet）。删除须先 dryRun=true 预演并保留至少一张画布。',
+	get_share: '查询整份文档的分享权限和版本。仅 includeUrl=true 返回有效链接。'
 }

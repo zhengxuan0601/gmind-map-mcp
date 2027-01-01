@@ -26,6 +26,7 @@ export function success(tool: Tool, args: Record<string, any>, data: Record<stri
 	if (tool === 'share_diagram') summary = data.shareUrl ? `已生成分享与嵌入链接：\n- 分享链接：${data.shareUrl}\n- 嵌入地址：${data.embedUrl}` : '分享状态：' + data.status
 	if (tool === 'get_diagram') summary = `已读取${data.kind === 'flowchart' ? '流程图' : '思维导图'}大纲（mindId: ${args.mindId}）：`
 	if (tool === 'list_diagrams') summary = `共找到 ${data.total} 个图表（当前第 ${data.page} 页，返回 ${data.list.length} 条）：`
+	if (tool === 'manage_sheet') summary = data.dryRun ? '画布删除预演通过（dryRun=true，未落库），请确认后提交。' : `画布操作（${args.action}）已完成（mindId: ${data.mindId}）。`
 	if (tool === 'export_diagram') {
 		if (args.format === 'png') {
 			const mimeType = 'image/png'

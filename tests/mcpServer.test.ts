@@ -194,11 +194,16 @@ describe('GimiMind MCP Server (MCP-01 ~ MCP-05)', () => {
 			}
 
 			const resourcesResult = await client.listResources()
-			expect(resourcesResult.resources.map(res => res.uri)).toEqual([
+			expect(resourcesResult.resources.map(res => res.uri).slice(0, 3)).toEqual([
 				'gimimind://catalog/structures',
 				'gimimind://catalog/themes',
 				'gimimind://catalog/flowchart-shapes'
 			])
+			expect(resourcesResult.resources.map(res => res.uri)).toEqual(expect.arrayContaining([
+				'gimimind://catalog/mindmap-shapes',
+				'gimimind://catalog/markers',
+				'gimimind://catalog/styles'
+			]))
 
 			const promptsResult = await client.listPrompts()
 			expect(promptsResult.prompts.map(prompt => prompt.name)).toEqual([

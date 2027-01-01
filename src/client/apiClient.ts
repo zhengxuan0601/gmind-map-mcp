@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import type { Tool } from '../tools/schemas.js'
+import { AI_MIND_NODE_SHAPES, type Tool } from '../tools/schemas.js'
 import { outputs } from '../tools/contracts.js'
+import { ALL_THEMES, STRUCTURE_FAMILIES } from '../catalog/defaultCatalog.js'
+import { CANVAS_SPEC } from '../catalog/canvasSpec.js'
 import {
 	DEFAULT_REQUEST_TIMEOUT_MS,
 	OPEN_CONTRACT_VERSION,
@@ -61,10 +63,19 @@ export interface AuthMeResponse {
 }
 
 export interface OpenCatalogResponse {
+	specVersion?: string
+	sha256?: string
 	structures: string[]
 	themes: string[]
 	flowchartShapes: string[]
 	directions: string[]
+}
+
+export interface OpenCatalogSectionResponse {
+	specVersion?: string
+	sha256?: string
+	section?: string
+	[key: string]: unknown
 }
 
 export interface DiagramSummary {
@@ -205,7 +216,7 @@ function extractErrorFields(
 	const details: Record<string, unknown> = {}
 	for (const source of [nestedDataObj, nestedMessageObj, envelope]) {
 		if (!source) continue
-		for (const key of ['fieldPath', 'currentRevision', 'requestId', 'operationIndex', 'allowedStructures', 'allowedShapes', 'requiredScope']) {
+		for (const key of ['fieldPath', 'currentRevision', 'requestId', 'operationIndex', 'allowedStructures', 'allowedShapes', 'requiredScope', 'suggestions']) {
 			if (source[key] !== undefined && details[key] === undefined) {
 				details[key] = source[key]
 			}
@@ -264,6 +275,92 @@ function requireResult(valid: boolean, action: string): void {
 
 function nonEmpty(value: unknown): value is string {
 	return typeof value === 'string' && value.trim().length > 0
+}
+
+const LEGACY_STRUCTURES = new Set(STRUCTURE_FAMILIES.flatMap(item => item.variants.map(variant => `${item.family}-${variant}`)))
+const LEGACY_THEMES = new Set(ALL_THEMES)
+const LEGACY_SHAPES = new Set<string>(AI_MIND_NODE_SHAPES)
+const LEGACY_STYLE_FIELDS = new Set(['fontSize', 'fontWeight', 'textColor', 'backgroundColor', 'strokeColor', 'lineColor', 'lineWidth', 'shape'])
+const LEGACY_MARKER_KEYS = new Set([
+	...[1, 2, 3, 4, 5].map(n => `youxianji:icon-number${n}`),
+	'renwu:icon-weikaishi1', 'renwu:icon-circular-pie-3', 'renwu:icon-wancheng',
+	'qizhi:icon-flag_circle_fill', 'qizhi:icon-a-flag_circle_fill3',
+	'xingxing:icon-star-circle',
+	'fuhao:icon-alert-circle', 'fuhao:icon-wenhao', 'fuhao:icon-dianzan1-mianxing', 'fuhao:icon-pencil-circle'
+])
+const C1_NODE_PROP_KEYS = new Set(['marksPatch', 'childSerial', 'childSerialLevel', 'childrenLayout', 'latex', 'tagLayout', 'showTaskDetails', 'taskNote'])
+const SPEC_STRUCTURES = new Set(CANVAS_SPEC.structures.all)
+const SPEC_THEMES = new Set(CANVAS_SPEC.themes.all)
+const SPEC_SHAPES = new Set(CANVAS_SPEC.shapes.mindmap.map(item => item.key))
+const SPEC_MARKER_KEYS = new Set(CANVAS_SPEC.markers.items.map(item => `${item.type}:${item.icon}`))
+const COLOR_STYLE_FIELDS = new Set(['backgroundColor', 'textColor', 'strokeColor', 'lineColor'])
+
+function hasC1NodeProps(props: Record<string, unknown> | undefined): boolean {
+	if (!props || typeof props !== 'object') return false
+	for (const key of Object.keys(props)) {
+		if (C1_NODE_PROP_KEYS.has(key)) return true
+	}
+	if (Array.isArray(props.marks)) {
+		for (const mark of props.marks as Array<Record<string, unknown>>) {
+			if (mark && typeof mark === 'object') {
+				const key = `${mark.type}:${mark.icon}`
+				if (!LEGACY_MARKER_KEYS.has(key) && SPEC_MARKER_KEYS.has(key)) return true
+			}
+		}
+	}
+	if (props.customStyle && typeof props.customStyle === 'object') {
+		for (const [field, val] of Object.entries(props.customStyle as Record<string, unknown>)) {
+			if (!LEGACY_STYLE_FIELDS.has(field)) return true
+			if (val === null || val === undefined) continue
+			if (COLOR_STYLE_FIELDS.has(field) && typeof val === 'string' && /^#[0-9a-fA-F]{8}$/.test(val)) return true
+			if (field === 'fontSize' && typeof val === 'number' && (val < 10 || val > 48)) return true
+			if (field === 'lineWidth' && (typeof val === 'string' || (typeof val === 'number' && val > 6))) return true
+			if (field === 'shape' && typeof val === 'string' && !LEGACY_SHAPES.has(val) && SPEC_SHAPES.has(val)) return true
+		}
+	}
+	return false
+}
+
+function hasC1TreeProps(node: Record<string, unknown> | undefined): boolean {
+	if (!node || typeof node !== 'object') return false
+	if ('marks' in node) return true
+	if (hasC1NodeProps(node)) return true
+	if (Array.isArray(node.children)) {
+		for (const child of node.children as Array<Record<string, unknown>>) {
+			if (hasC1TreeProps(child)) return true
+		}
+	}
+	return false
+}
+
+function detectClientC1Usage(tool: Tool, args: Record<string, any>): { needsC1Node: boolean; needsC1Canvas: boolean } {
+	let needsC1Node = false
+	let needsC1Canvas = false
+	if (tool === 'create_mindmap') {
+		if (args.structure && !LEGACY_STRUCTURES.has(args.structure) && SPEC_STRUCTURES.has(args.structure)) needsC1Canvas = true
+		if (args.theme && !LEGACY_THEMES.has(args.theme) && SPEC_THEMES.has(args.theme)) needsC1Canvas = true
+		if (hasC1TreeProps(args.tree)) needsC1Node = true
+	} else if (tool === 'create_flowchart') {
+		if (args.theme && !LEGACY_THEMES.has(args.theme) && SPEC_THEMES.has(args.theme)) needsC1Canvas = true
+	} else if (tool === 'manage_sheet' && args.action === 'create') {
+		if (args.structure && !LEGACY_STRUCTURES.has(args.structure) && SPEC_STRUCTURES.has(args.structure)) needsC1Canvas = true
+		if (args.theme && !LEGACY_THEMES.has(args.theme) && SPEC_THEMES.has(args.theme)) needsC1Canvas = true
+		if (args.kind === 'mindmap' && args.direction !== undefined) needsC1Canvas = true
+	} else if (tool === 'edit_mindmap' || tool === 'edit_flowchart') {
+		for (const op of (args.operations || []) as Array<Record<string, any>>) {
+			if (!op || typeof op !== 'object') continue
+			if (op.type === 'canvasConfig') needsC1Canvas = true
+			else if (op.type === 'structure' && op.skeleton && !LEGACY_STRUCTURES.has(op.skeleton) && SPEC_STRUCTURES.has(op.skeleton)) needsC1Canvas = true
+			else if (op.type === 'theme' && op.theme && !LEGACY_THEMES.has(op.theme) && SPEC_THEMES.has(op.theme)) needsC1Canvas = true
+			else if (['duplicate', 'resetStyle', 'copyStyle'].includes(op.type)) needsC1Node = true
+			else if (op.type === 'delete' && op.mode !== undefined) needsC1Node = true
+			else if ((op.type === 'add' || op.type === 'update') && op.properties) {
+				if (hasC1NodeProps(op.properties)) needsC1Node = true
+				if (op.properties.topiclink && args.mapId && op.properties.topiclink.mapId !== args.mapId) needsC1Node = true
+			}
+		}
+	}
+	return { needsC1Node, needsC1Canvas }
 }
 
 function validateCreated(result: CreatedDiagramResponse): CreatedDiagramResponse {
@@ -552,7 +649,7 @@ export class GimiMindApiClient {
 		const binary = tool === 'export_diagram' && ['pdf', 'xmind'].includes(args.format)
 		if (tool === 'export_diagram' && !binary) return this.exportDiagram(mindId, { mapId: args.mapId, format: args.format })
 
-		const partial = ['rootId', 'includeTasks', 'includeRelations', 'historyOffset', 'fields', 'cursor', 'limit', 'nodeIds', 'hops', 'direction'].some(key => key in args) || args.maxDepth > 12
+		const partial = ['rootId', 'includeTasks', 'includeRelations', 'include', 'historyOffset', 'fields', 'cursor', 'limit', 'nodeIds', 'hops', 'direction'].some(key => key in args) || args.maxDepth > 12
 		if (tool === 'get_diagram' && !partial) return this.getDiagramOutline(mindId, body)
 		if (tool === 'list_diagrams' && !('scope' in args || 'matchAnyMap' in args)) return validate(tool, await this.listDiagrams(args))
 
@@ -593,7 +690,13 @@ export class GimiMindApiClient {
 		if (['create_mindmap', 'edit_mindmap', 'get_diagram'].includes(tool) &&
 			(args.includeTasks || args.timeZone || args.tree && /"taskDueAt"\s*:/.test(JSON.stringify(args.tree)) ||
 				args.fields?.some((field: string) => ['taskPriority', 'taskStartAt'].includes(field)) || /"(taskStartAt|taskPriority|taskProgress|taskStatus)"\s*:/.test(JSON.stringify(body))) && !caps.features['03B']) throw unavailable()
-		const feature = route ? route[0] : tool.includes('share') ? '02D' : /^(create|edit)_/.test(tool) ? '02B' : '02C'
+		if (tool === 'get_diagram' && args.include?.length && !(caps.features.canvasSpec || caps.features.canvasC1Node || caps.features.canvasC1Canvas)) throw unavailable()
+		if (['create_mindmap', 'create_flowchart', 'edit_mindmap', 'edit_flowchart', 'manage_sheet'].includes(tool)) {
+			const c1 = detectClientC1Usage(tool, args)
+			if (c1.needsC1Node && !caps.features.canvasC1Node) throw unavailable()
+			if (c1.needsC1Canvas && !caps.features.canvasC1Canvas) throw unavailable()
+		}
+		const feature = route ? route[0] : tool === 'manage_sheet' ? 'canvasC1Sheet' : tool.includes('share') ? '02D' : /^(create|edit)_/.test(tool) ? '02B' : '02C'
 		if (tool.startsWith('edit_') && caps.features.edit !== true) throw unavailable()
 		if (!caps.features[feature] || (args.createPublicShare && !caps.features['02D'])) throw unavailable()
 		const listMaps = async () => {
@@ -614,7 +717,7 @@ export class GimiMindApiClient {
 		if (tool === 'list_folders') return get(tool, 'folders', body)
 		if (tool === 'list_diagrams' || tool === 'get_diagram') {
 			const list = tool === 'list_diagrams'
-			for (const key of ['fields', 'nodeIds']) if (body[key]) body[key] = JSON.stringify(body[key])
+			for (const key of ['fields', 'nodeIds', 'include']) if (body[key]) body[key] = JSON.stringify(body[key])
 			const data = await get(tool, list ? 'minds' : target + '/outline', body)
 			requireResult(list ? data.contractVersion === 2 && data.list.every((item: any) => Array.isArray(item.matchedMaps) && Number.isInteger(item.permission)) :
 				data.mindId === mindId && nonEmpty(data.mapId) && (!body.mapId || data.mapId === body.mapId) &&
@@ -636,6 +739,7 @@ export class GimiMindApiClient {
 		}
 		if (tool === 'share_diagram') path = target + '/share'
 		if (tool === 'manage_diagram') path = target + '/manage'
+		if (tool === 'manage_sheet') path = target + '/sheets'
 		if (tool === 'manage_folder') path = 'folders/operations'
 		if (route) path = route[1]
 		if (tool === 'cancel_job') delete body.jobId
@@ -675,6 +779,16 @@ export class GimiMindApiClient {
 
 	// ---- Diagram Open API endpoints ----
 
+	async getCapabilities(): Promise<{ features?: Record<string, boolean> }> {
+		const result = await this.request<{ features?: Record<string, boolean> }>({
+			method: 'GET',
+			path: '/open/capabilities',
+			auth: true
+		})
+		requireResult(isPlainObject(result), '能力')
+		return result
+	}
+
 	async getCatalog(): Promise<OpenCatalogResponse> {
 		const result = await this.request<OpenCatalogResponse>({
 			method: 'GET',
@@ -683,6 +797,17 @@ export class GimiMindApiClient {
 		})
 		requireResult([result.structures, result.themes, result.flowchartShapes, result.directions]
 			.every(values => Array.isArray(values) && values.length > 0 && values.every(nonEmpty)), '目录')
+		return result
+	}
+
+	async getCatalogSection(section: string): Promise<OpenCatalogSectionResponse> {
+		const result = await this.request<OpenCatalogSectionResponse>({
+			method: 'GET',
+			path: '/open/catalog',
+			query: { section },
+			auth: true
+		})
+		requireResult(isPlainObject(result), '目录分段')
 		return result
 	}
 

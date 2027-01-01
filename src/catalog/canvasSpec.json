@@ -1,0 +1,6565 @@
+{
+  "assets": {
+    "illustrations": {
+      "categories": [
+        {
+          "category": "productivity",
+          "count": 8,
+          "label": "生产力"
+        },
+        {
+          "category": "travel",
+          "count": 10,
+          "label": "旅行"
+        },
+        {
+          "category": "holiday",
+          "count": 9,
+          "label": "假期"
+        },
+        {
+          "category": "food-drink",
+          "count": 8,
+          "label": "食品与饮料"
+        },
+        {
+          "category": "other",
+          "count": 5,
+          "label": "其他"
+        }
+      ],
+      "items": [
+        {
+          "assetKey": "illustration:productivity/calendar_planning",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/calendar_planning.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:productivity/computer",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/computer.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:productivity/presentation",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/presentation.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:productivity/briefcase",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/briefcase.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:productivity/finance",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/finance.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:productivity/inspiration",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/inspiration.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:productivity/painting",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/painting.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:productivity/sketch",
+          "category": "productivity",
+          "categoryLabel": "生产力",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/sketch.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/beach",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/beach.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/forest",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/forest.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/space",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/space.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/travel",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/travel.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/steamship",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/steamship.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/plane",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/plane.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/taxi",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/taxi.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/bus",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/bus.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/hotair_ballon",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/hotair_ballon.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:travel/helicopter",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/helicopter.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/happy_birthday",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/happy_birthday.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/moon",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/moon.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/halloween",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/halloween.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/christmas",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/christmas.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/spring_festival",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/spring_festival.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/confetti",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/confetti.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/magic",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/magic.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/movies",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/movies.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:holiday/open_air",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/open_air.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/fastfood",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/fastfood.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/meat",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/meat.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/dim_sum",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/dim_sum.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/vegetable",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/vegetable.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/fruit",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/fruit.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/dessert",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/dessert.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/coffee",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/coffee.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:food-drink/beers",
+          "category": "food-drink",
+          "categoryLabel": "食品与饮料",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/beers.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:other/social",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/social.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:other/clothes",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/clothes.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:other/yes",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/yes.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:other/boom",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/boom.svg?v=0.3.7",
+          "width": 100
+        },
+        {
+          "assetKey": "illustration:other/wow",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 100,
+          "url": "https://image.zdxblog.cn/mindsvg/illustrations/wow.svg?v=0.3.7",
+          "width": 100
+        }
+      ]
+    },
+    "stickers": {
+      "categories": [
+        {
+          "category": "series",
+          "count": 10,
+          "label": "序号"
+        },
+        {
+          "category": "business",
+          "count": 44,
+          "label": "商务"
+        },
+        {
+          "category": "education",
+          "count": 40,
+          "label": "教育"
+        },
+        {
+          "category": "tech",
+          "count": 56,
+          "label": "科技"
+        },
+        {
+          "category": "cat-5",
+          "count": 33,
+          "label": "情绪"
+        },
+        {
+          "category": "travel",
+          "count": 63,
+          "label": "旅行"
+        },
+        {
+          "category": "holiday",
+          "count": 20,
+          "label": "假期"
+        },
+        {
+          "category": "cat-8",
+          "count": 52,
+          "label": "日常用品"
+        },
+        {
+          "category": "animals",
+          "count": 24,
+          "label": "动物"
+        },
+        {
+          "category": "weather",
+          "count": 22,
+          "label": "天气"
+        },
+        {
+          "category": "sports",
+          "count": 17,
+          "label": "运动"
+        },
+        {
+          "category": "cat-12",
+          "count": 55,
+          "label": "食物"
+        },
+        {
+          "category": "cat-13",
+          "count": 14,
+          "label": "手势"
+        },
+        {
+          "category": "other",
+          "count": 28,
+          "label": "其他"
+        }
+      ],
+      "items": [
+        {
+          "assetKey": "sticker:series/series-1",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-2",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-2.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-3",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-3.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-4",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-4.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-5",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-5.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-6",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-6.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-7",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-7.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-8",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-8.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-9",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-9.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:series/series-10",
+          "category": "series",
+          "categoryLabel": "序号",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/series-10.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/cash",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cash.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/briefcase",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/briefcase.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/calculator",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/calculator.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/discuss",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/discuss.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/coffee",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/coffee.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/contact",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/contact.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/clock",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/clock.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/envelope",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/envelope.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/file_search",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/file_search.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/file",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/file.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/presentation_mindmaps",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/presentation_mindmaps.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/mailbox",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/mailbox.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/newpaper",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/newpaper.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/notebook",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/notebook.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/paper_with_words",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/paper_with_words.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/printer",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/printer.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/todolist",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/todolist.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/file_encrypt",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/file_encrypt.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/memo",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/memo.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/resume",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/resume.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/imgae",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/imgae.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/magnifier",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/magnifier.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/target",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/target.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/coin_dollar",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/coin_dollar.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/microphone",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/microphone.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/work_card",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/work_card.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/approve",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/approve.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/stamp",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/stamp.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/video_meeting",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/video_meeting.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/meeting",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/meeting.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/support",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/support.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/team",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/team.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/phone_call",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/phone_call.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/email",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/email.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/chart_up",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/chart_up.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/chart_down",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/chart_down.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/calendar",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/calendar.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/winner",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/winner.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/faq",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/faq.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/account",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/account.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/infomation",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/infomation.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/question",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/question.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/trash",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/trash.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:business/global",
+          "category": "business",
+          "categoryLabel": "商务",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/global.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/science",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/science.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/law",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/law.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/law1",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/law1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/pendulum",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pendulum.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/blackboard",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/blackboard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/book",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/book.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/biology",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/biology.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/graduate_hat",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/graduate_hat.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/flag",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/flag.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/badge",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/badge.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/hourglass",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hourglass.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/paper_boat",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/paper_boat.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/reading_note",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/reading_note.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/bag",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bag.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/telescope",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/telescope.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/dividers",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/dividers.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/beakerflask",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/beakerflask.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/filter",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/filter.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/fill_color",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fill_color.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/scissors",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/scissors.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/sketch",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sketch.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/semicircle_ruler",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/semicircle_ruler.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/ruler",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ruler.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/triangle_ruler",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/triangle_ruler.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/pen",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pen.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/highlighter",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/highlighter.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/crayon",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/crayon.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/paintbrush",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/paintbrush.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/pencil",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pencil.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/fountain_pen",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fountain_pen.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/eraser",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/eraser.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/colorboard",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/colorboard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/puzzle",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/puzzle.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/teaching",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/teaching.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/translate",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/translate.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/math",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/math.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/lightbulb",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lightbulb.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/yes",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/yes.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/no",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/no.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:education/yes_and_no",
+          "category": "education",
+          "categoryLabel": "教育",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/yes_and_no.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/service",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/service.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/service_inter",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/service_inter.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/processor",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/processor.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/window",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/window.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/code",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/code.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/terminal",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/terminal.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/modem",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/modem.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/click",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/click.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/file_sharing",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/file_sharing.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/adjustment",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/adjustment.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/data_transfer",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/data_transfer.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/cloud_transfer",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cloud_transfer.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/cloud",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cloud.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/rss",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rss.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/message",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/message.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/wireless",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/wireless.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/rounter",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rounter.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/adaptor",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/adaptor.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/internet",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/internet.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/sdcard",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sdcard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/save",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/save.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/ssd",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ssd.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/sim",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sim.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/mobile",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/mobile.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/laptop",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/laptop.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/display_screen",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/display_screen.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/pad",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pad.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/device",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/device.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/mouse",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/mouse.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/keyboard",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/keyboard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/visual_reality",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/visual_reality.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/smart_watch",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/smart_watch.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/headphone",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/headphone.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/online_support",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/online_support.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/earphone",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/earphone.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/louder",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/louder.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/radio",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/radio.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/cd",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cd.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/music_player",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/music_player.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/polaroid",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/polaroid.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/projector",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/projector.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/pc",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pc.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/action_camera",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/action_camera.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/video_camera",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/video_camera.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/cctv_camera",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cctv_camera.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/old_video_camera",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/old_video_camera.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/clapperboard",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/clapperboard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/game",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/game.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/game1",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/game1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/telephone",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/telephone.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/lens",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lens.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/television",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/television.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/tv",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tv.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/battery",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/battery.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/battery1",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/battery1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:tech/gauge",
+          "category": "tech",
+          "categoryLabel": "科技",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/gauge.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/smile_through_tears",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/smile_through_tears.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/awkard",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/awkard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/cool",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cool.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/worried",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/worried.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/like",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/like.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/shy",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shy.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/fall_ill",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fall_ill.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/laugh",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/laugh.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/smile",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/smile.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/sad",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sad.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/kiss",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/kiss.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/rolling_eyes",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rolling_eyes.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/rolling_on_the_floor_laughing",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rolling_on_the_floor_laughing.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/thinking",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/thinking.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/weary",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/weary.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/boring",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/boring.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/angry",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/angry.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/embarrass",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/embarrass.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/o",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/o.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/ooooo",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ooooo.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/speechless",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/speechless.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/piss_off",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/piss_off.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/pleased",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pleased.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/boom",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/boom.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/red_heard",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/red_heard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/blue_heard",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/blue_heard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/purple_heard",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/purple_heard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/brown_heard",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/brown_heard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/two_heards",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/two_heards.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/one_hundred",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/one_hundred.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/pointing_right",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pointing_right.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/fold_hand",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fold_hand.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-5/look",
+          "category": "cat-5",
+          "categoryLabel": "情绪",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/look.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/big_ben",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/big_ben.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/statue_of_liberty",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/statue_of_liberty.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/great_wall",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/great_wall.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/eiffel_tower",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/eiffel_tower.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/opera_house",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/opera_house.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/rome",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rome.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/motel",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/motel.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/enterprise",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/enterprise.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/store",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/store.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/school",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/school.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/building",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/building.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/museum",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/museum.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/bank",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bank.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/park",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/park.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/lighthouse",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lighthouse.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/oil_station",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/oil_station.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/bridge",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bridge.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/tent",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tent.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/mountain",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/mountain.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/desert",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/desert.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/volcano",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/volcano.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/forest",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/forest.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/beach",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/beach.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/map",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/map.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/compass",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/compass.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/hotair_ballon",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hotair_ballon.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/plane",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/plane.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/steamship",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/steamship.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/bus",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bus.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/taxi",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/taxi.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/jeep",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/jeep.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/emergency_car",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/emergency_car.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/delivery",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/delivery.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/camper",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/camper.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/tractor",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tractor.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/uavs",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/uavs.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/helicopter",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/helicopter.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/tank",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tank.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/cablecar",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cablecar.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/subway",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/subway.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/scooter",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/scooter.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/segway",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/segway.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/scooter1",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/scooter1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/passport",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/passport.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/id_card",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/id_card.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/parking",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/parking.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/turn_sign",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/turn_sign.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/traffic_light",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/traffic_light.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/parking1",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/parking1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/barrier",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/barrier.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/traffic_cone",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/traffic_cone.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/credit",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/credit.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/luggage",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/luggage.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/ticket",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ticket.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/wallet",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/wallet.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/umbralla",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/umbralla.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/soap",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/soap.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/toothbrush",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/toothbrush.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/adaptor1",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/adaptor1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/torch",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/torch.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/sign",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sign.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/takeoff",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/takeoff.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:travel/camera",
+          "category": "travel",
+          "categoryLabel": "旅行",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/camera.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/magic",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/magic.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/magic_band",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/magic_band.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/ballon",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ballon.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/confetti",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/confetti.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/framecracker",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/framecracker.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/note",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/note.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/movie_theater",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/movie_theater.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/lantern",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lantern.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/snowman",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/snowman.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/easter_egg",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/easter_egg.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/ghost",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ghost.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/gift",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/gift.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/birthday_card",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/birthday_card.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/cake",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cake.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/porker",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/porker.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/counter",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/counter.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/sing",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sing.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/christmas_sock",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/christmas_sock.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/christmas_trees",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/christmas_trees.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:holiday/christmas_hats",
+          "category": "holiday",
+          "categoryLabel": "假期",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/christmas_hats.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/washing_machine",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/washing_machine.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/hair_dryer",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hair_dryer.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/fans",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fans.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/fridge",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fridge.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/microwave",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/microwave.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/desk",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/desk.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/cabinet",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cabinet.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/chair",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/chair.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/sofa",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sofa.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/bed",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bed.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/shelf",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shelf.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/bathtube",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bathtube.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/frame",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/frame.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/pan",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pan.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/fork",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fork.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/ladder",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ladder.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/besom",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/besom.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/trash1",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/trash1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/plastic_bag",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/plastic_bag.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/weight",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/weight.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/brush",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/brush.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/alarm",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/alarm.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/lock",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lock.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/key",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/key.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/shirts",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shirts.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/tshirts",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tshirts.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/vest",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/vest.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/dress",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/dress.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/skirts",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/skirts.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/pants",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pants.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/glove",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/glove.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/scarf",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/scarf.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/fish_hat",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fish_hat.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/cap",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cap.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/glass",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/glass.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/sleeper",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sleeper.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/sleeper1",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sleeper1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/socks",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/socks.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/shoes",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shoes.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/high_heel_shoe",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/high_heel_shoe.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/watch",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/watch.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/cosmetics",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cosmetics.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/perfume",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/perfume.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/scissor",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/scissor.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/lipstick",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lipstick.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/powder_puff",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/powder_puff.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/razor",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/razor.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/comb",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/comb.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/suncream",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/suncream.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/cosmetics1",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cosmetics1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/cream",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cream.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-8/mask",
+          "category": "cat-8",
+          "categoryLabel": "日常用品",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/mask.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/bird",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bird.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/ladybug",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ladybug.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/butterfly",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/butterfly.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/cat",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cat.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/dog",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/dog.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/lion",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lion.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/monkey",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/monkey.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/cow",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cow.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/sheep",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sheep.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/pig",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pig.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/horse",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/horse.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/camelo",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/camelo.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/hatching_chicken",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hatching_chicken.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/chicken",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/chicken.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/goose",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/goose.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/seagull",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/seagull.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/snake",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/snake.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/bat",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bat.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/bee",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bee.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/dolphin",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/dolphin.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/shark",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shark.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/turtle",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/turtle.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/octpus",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/octpus.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:animals/fish",
+          "category": "animals",
+          "categoryLabel": "动物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fish.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/cloud1",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cloud1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/dust_storms",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/dust_storms.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/fog",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fog.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/tornado",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tornado.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/thunder_and_cloud",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/thunder_and_cloud.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/moon",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/moon.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/raining",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/raining.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/snow",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/snow.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/sun_and_cloud",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sun_and_cloud.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/snow1",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/snow1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/bolt.cloud",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bolt.cloud.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/humidity",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/humidity.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/templature_down",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/templature_down.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/templature_up",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/templature_up.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/templature.cold",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/templature.cold.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/templature.hot",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/templature.hot.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/wind",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/wind.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/sun",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sun.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/thunder",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/thunder.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/moon1",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/moon1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/sunrise",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sunrise.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:weather/sunset",
+          "category": "weather",
+          "categoryLabel": "天气",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sunset.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/barbell",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/barbell.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/muscle",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/muscle.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/basketball",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/basketball.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/football",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/football.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/american_football",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/american_football.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/golf",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/golf.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/badminton",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/badminton.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/volleyball",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/volleyball.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/baseball",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/baseball.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/pingpong",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pingpong.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/tennis",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tennis.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/skateboard",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/skateboard.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/hiking",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hiking.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/running",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/running.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/swimming",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/swimming.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/swimming_pool",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/swimming_pool.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:sports/stopwatch",
+          "category": "sports",
+          "categoryLabel": "运动",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/stopwatch.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/apple",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/apple.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/cheery",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cheery.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/grape",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/grape.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/lemon",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lemon.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/watermelon",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/watermelon.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/orange",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/orange.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/banana",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/banana.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/tomato",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tomato.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/pineapple",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pineapple.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/pear",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pear.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/mango",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/mango.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/avocado",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/avocado.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/kiwi",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/kiwi.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/durian",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/durian.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/strawberry",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/strawberry.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/blue_berry",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/blue_berry.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/mushroom",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/mushroom.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/green_pepper",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/green_pepper.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/red_pepper",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/red_pepper.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/eggplant",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/eggplant.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/broccoli",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/broccoli.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/carrot",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/carrot.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/instant_noodles",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/instant_noodles.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/lolipop",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/lolipop.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/honey",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/honey.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/icecream",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/icecream.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/dought",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/dought.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/pancake",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pancake.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/bread",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bread.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/croissant",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/croissant.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/toast",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/toast.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/cheese",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cheese.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/cake1",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cake1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/peanut",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/peanut.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/cashew_nut",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cashew_nut.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/almond",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/almond.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/walnut",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/walnut.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/hazelnut",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hazelnut.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/taco",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/taco.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/chips",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/chips.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/pizza",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pizza.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/rice_roll",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rice_roll.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/rice",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rice.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/hamburger",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hamburger.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/meat",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/meat.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/dumpling",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/dumpling.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/sushi",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/sushi.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/ramen_nooddle",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ramen_nooddle.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/salad",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/salad.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/water",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/water.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/drink",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/drink.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/tea",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/tea.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/beer",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/beer.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/milk",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/milk.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-12/cocktail",
+          "category": "cat-12",
+          "categoryLabel": "食物",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/cocktail.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/touch",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/touch.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/press",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/press.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/hold_and_press",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/hold_and_press.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/touch1",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/touch1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/swipe_right",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/swipe_right.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/swipe_left",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/swipe_left.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/expand",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/expand.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/pinch",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pinch.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/two.finger",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/two.finger.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/three.finger",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/three.finger.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/fist",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fist.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/coorporation",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/coorporation.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/thumbs_up",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/thumbs_up.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:cat-13/thumbs.down",
+          "category": "cat-13",
+          "categoryLabel": "手势",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/thumbs.down.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/double_cube",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/double_cube.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/package",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/package.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/shopbag",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shopbag.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/shield",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shield.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/flowchart",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/flowchart.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/pacman",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pacman.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/bomb",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/bomb.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/shopcart",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/shopcart.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/gear",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/gear.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/delivery1",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/delivery1.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/speaker",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/speaker.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/rocket",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/rocket.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/astronaut",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/astronaut.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/space_ship",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/space_ship.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/ufo",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ufo.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/asteroid",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/asteroid.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/virus",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/virus.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/ear",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/ear.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/eye",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/eye.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/warning",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/warning.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/pill",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/pill.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/thermometer",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/thermometer.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/fingerprint",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/fingerprint.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/neuron",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/neuron.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/chain",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/chain.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/male",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/male.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/female",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/female.svg?v=0.3.7",
+          "width": 50
+        },
+        {
+          "assetKey": "sticker:other/clip",
+          "category": "other",
+          "categoryLabel": "其他",
+          "height": 50,
+          "url": "https://image.zdxblog.cn/mindsvg/stickers/clip.svg?v=0.3.7",
+          "width": 50
+        }
+      ]
+    }
+  },
+  "markers": {
+    "categories": [
+      {
+        "count": 7,
+        "label": "星期",
+        "type": "xingqi"
+      },
+      {
+        "count": 16,
+        "label": "优先级",
+        "type": "youxianji"
+      },
+      {
+        "count": 8,
+        "label": "任务",
+        "type": "renwu"
+      },
+      {
+        "count": 8,
+        "label": "旗帜",
+        "type": "qizhi"
+      },
+      {
+        "count": 8,
+        "label": "星星",
+        "type": "xingxing"
+      },
+      {
+        "count": 8,
+        "label": "人像",
+        "type": "renxiang"
+      },
+      {
+        "count": 17,
+        "label": "符号",
+        "type": "fuhao"
+      }
+    ],
+    "items": [
+      {
+        "icon": "xmind-week-sun",
+        "name": "Sunday",
+        "type": "xingqi"
+      },
+      {
+        "icon": "xmind-week-mon",
+        "name": "Monday",
+        "type": "xingqi"
+      },
+      {
+        "icon": "xmind-week-tue",
+        "name": "Tuesday",
+        "type": "xingqi"
+      },
+      {
+        "icon": "xmind-week-wed",
+        "name": "Wednesday",
+        "type": "xingqi"
+      },
+      {
+        "icon": "xmind-week-thu",
+        "name": "Thursday",
+        "type": "xingqi"
+      },
+      {
+        "icon": "xmind-week-fri",
+        "name": "Friday",
+        "type": "xingqi"
+      },
+      {
+        "icon": "xmind-week-sat",
+        "name": "Saturday",
+        "type": "xingqi"
+      },
+      {
+        "icon": "icon-number1",
+        "name": "Priority 1",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number2",
+        "name": "Priority 2",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number3",
+        "name": "Priority 3",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number4",
+        "name": "Priority 4",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number5",
+        "name": "Priority 5",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number6",
+        "name": "Priority 6",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number7",
+        "name": "Priority 7",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number8",
+        "name": "Priority 8",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number9",
+        "name": "Priority 9",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number10",
+        "name": "Priority 10",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number11",
+        "name": "Priority 11",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number12",
+        "name": "Priority 12",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number13",
+        "name": "Priority 13",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number14",
+        "name": "Priority 14",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number15",
+        "name": "Priority 15",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-number16",
+        "name": "Priority 16",
+        "type": "youxianji"
+      },
+      {
+        "icon": "icon-weikaishi1",
+        "name": "Task Starting",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-circular-pie-1",
+        "name": "1/8 Done",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-circular-pie-6",
+        "name": "3/8 Done",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-circular-pie-3",
+        "name": "1/2 Done",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-circular-pie-4",
+        "name": "5/8 Done",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-circular-pie-5",
+        "name": "3/4 Done",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-circular-pie-7",
+        "name": "7/8 Done",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-wancheng",
+        "name": "Task Done",
+        "type": "renwu"
+      },
+      {
+        "icon": "icon-flag_circle_fill",
+        "name": "Red Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-a-flag_circle_fill1",
+        "name": "Orange Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-a-flag_circle_fill2",
+        "name": "Yellow Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-a-flag_circle_fill3",
+        "name": "Green Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-a-flag_circle_fill4",
+        "name": "Blue Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-a-flag_circle_fill5",
+        "name": "Indigo Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-a-flag_circle_fill6",
+        "name": "Purple Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-a-flag_circle_fill7",
+        "name": "Grey Flag",
+        "type": "qizhi"
+      },
+      {
+        "icon": "icon-star-circle",
+        "name": "Red Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-a-star-circle1",
+        "name": "Orange Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-a-star-circle2",
+        "name": "Yellow Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-a-star-circle3",
+        "name": "Green Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-a-star-circle4",
+        "name": "Blue Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-a-star-circle5",
+        "name": "Indigo Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-a-star-circle6",
+        "name": "Purple Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-a-star-circle7",
+        "name": "Grey Star",
+        "type": "xingxing"
+      },
+      {
+        "icon": "icon-user-filling",
+        "name": "Red Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-a-user-filling1",
+        "name": "Orange Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-a-user-filling2",
+        "name": "Yellow Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-a-user-filling3",
+        "name": "Green Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-a-user-filling4",
+        "name": "Blue Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-a-user-filling5",
+        "name": "Indigo Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-a-user-filling6",
+        "name": "Purple Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-a-user-filling7",
+        "name": "Grey Avatar",
+        "type": "renxiang"
+      },
+      {
+        "icon": "icon-dianzan1-mianxing",
+        "name": "Like",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-dianzan3-mianxing",
+        "name": "DisLike",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-xing-circle",
+        "name": "Ping",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-tag_circle_fill",
+        "name": "Tag",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-twitter-circle-fill",
+        "name": "Twitter",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-alert-circle",
+        "name": "Alert",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-error",
+        "name": "Error",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-music-circle",
+        "name": "Music",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-pencil-circle",
+        "name": "Pencil",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-cloud-circle",
+        "name": "Cloud",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-heart-circle",
+        "name": "Heart",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-tel-circle",
+        "name": "Phone",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-circle-ing",
+        "name": "More",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-circle_lightning_fill",
+        "name": "Lighting",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-flight_circle",
+        "name": "Flight",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-star-circle1",
+        "name": "Star",
+        "type": "fuhao"
+      },
+      {
+        "icon": "icon-wenhao",
+        "name": "Question",
+        "type": "fuhao"
+      }
+    ]
+  },
+  "sha256": "7e96a8130bba6d8af89f34b2dfc0edbddfb881d098faf634b54fc2818ae18873",
+  "shapes": {
+    "flowchart": [
+      {
+        "key": "rect",
+        "label": "矩形"
+      },
+      {
+        "key": "default",
+        "label": "小圆角矩形"
+      },
+      {
+        "key": "diamond",
+        "label": "菱形"
+      },
+      {
+        "key": "ellipticRect",
+        "label": "椭圆矩形"
+      },
+      {
+        "key": "circleRect",
+        "label": "圆角矩形"
+      },
+      {
+        "key": "parallelogram",
+        "label": "平行四边形"
+      },
+      {
+        "key": "subprocess",
+        "label": "子流程"
+      },
+      {
+        "key": "database",
+        "label": "数据库"
+      },
+      {
+        "key": "documentShape",
+        "label": "文档"
+      },
+      {
+        "key": "circle",
+        "label": "圆形"
+      },
+      {
+        "key": "ellipse",
+        "label": "椭圆"
+      },
+      {
+        "key": "polygonSide6",
+        "label": "外六边形"
+      },
+      {
+        "key": "rightArrow",
+        "label": "向右箭头"
+      },
+      {
+        "key": "shield",
+        "label": "盾形"
+      },
+      {
+        "key": "invertedTrapezoid",
+        "label": "倒梯形"
+      },
+      {
+        "key": "display",
+        "label": "显示"
+      },
+      {
+        "key": "cloud",
+        "label": "云朵"
+      },
+      {
+        "key": "label",
+        "label": "箭头标签"
+      },
+      {
+        "key": "leftRightArrow",
+        "label": "左右双向箭头"
+      },
+      {
+        "key": "summingJunction",
+        "label": "或连接点（Or）"
+      },
+      {
+        "key": "diamondDivider",
+        "label": "分隔菱形"
+      },
+      {
+        "key": "doubleRect",
+        "label": "双矩形"
+      },
+      {
+        "key": "trapezoid",
+        "label": "正梯形"
+      },
+      {
+        "key": "pentagon",
+        "label": "正五边形"
+      },
+      {
+        "key": "rightTriangle",
+        "label": "直角三角形"
+      },
+      {
+        "key": "cross",
+        "label": "十字"
+      },
+      {
+        "key": "doubleCircle",
+        "label": "同心双圆"
+      },
+      {
+        "key": "horizontalCylinder",
+        "label": "横向圆柱体"
+      },
+      {
+        "key": "horizontalDivider",
+        "label": "水平分割线"
+      },
+      {
+        "key": "verticalDivider",
+        "label": "垂直分割线"
+      },
+      {
+        "key": "sequentialData",
+        "label": "顺序数据"
+      },
+      {
+        "key": "collate",
+        "label": "整理"
+      },
+      {
+        "key": "singleCutCard",
+        "label": "单切角卡片"
+      },
+      {
+        "key": "standardDisplay",
+        "label": "标准显示"
+      },
+      {
+        "key": "topRoundedRect",
+        "label": "上圆角矩形"
+      },
+      {
+        "key": "chamferedRect",
+        "label": "四角切角矩形"
+      },
+      {
+        "key": "ring",
+        "label": "圆环"
+      },
+      {
+        "key": "halfCircle",
+        "label": "半圆"
+      },
+      {
+        "key": "frameBox",
+        "label": "标题栏容器框"
+      },
+      {
+        "key": "packageBox",
+        "label": "包容器框"
+      },
+      {
+        "key": "ovalCallout",
+        "label": "椭圆对话气泡"
+      },
+      {
+        "key": "thoughtCloud",
+        "label": "思考气泡"
+      },
+      {
+        "key": "leaderAnnotation",
+        "label": "引导线注释框"
+      },
+      {
+        "key": "banner",
+        "label": "横幅"
+      },
+      {
+        "key": "timer",
+        "label": "定时器"
+      },
+      {
+        "key": "messageEnvelope",
+        "label": "消息信封"
+      },
+      {
+        "key": "lock",
+        "label": "锁"
+      },
+      {
+        "key": "gear",
+        "label": "齿轮"
+      },
+      {
+        "key": "manualInput",
+        "label": "手动输入"
+      },
+      {
+        "key": "delay",
+        "label": "延时等待"
+      },
+      {
+        "key": "multipleDocuments",
+        "label": "多文档"
+      },
+      {
+        "key": "parallelProcess",
+        "label": "并行处理"
+      },
+      {
+        "key": "internalStorage",
+        "label": "内部存储"
+      },
+      {
+        "key": "dataStorage",
+        "label": "数据存储"
+      },
+      {
+        "key": "loopStart",
+        "label": "循环结束（下切角）"
+      },
+      {
+        "key": "merge",
+        "label": "合并"
+      },
+      {
+        "key": "extract",
+        "label": "提取"
+      },
+      {
+        "key": "orJunction",
+        "label": "汇总连接点（Summing Junction）"
+      },
+      {
+        "key": "stickyNote",
+        "label": "便签"
+      },
+      {
+        "key": "speechBubble",
+        "label": "对话气泡"
+      },
+      {
+        "key": "annotation",
+        "label": "注释框"
+      },
+      {
+        "key": "horizontalBrace",
+        "label": "横向大括号"
+      },
+      {
+        "key": "verticalBrace",
+        "label": "纵向大括号"
+      },
+      {
+        "key": "server",
+        "label": "服务器"
+      },
+      {
+        "key": "computer",
+        "label": "电脑"
+      },
+      {
+        "key": "mobilePhone",
+        "label": "手机"
+      },
+      {
+        "key": "user",
+        "label": "用户"
+      },
+      {
+        "key": "folder",
+        "label": "文件夹"
+      },
+      {
+        "key": "isometricCube",
+        "label": "等距立方体"
+      },
+      {
+        "key": "card",
+        "label": "卡片"
+      },
+      {
+        "key": "paperTape",
+        "label": "纸带"
+      },
+      {
+        "key": "triangleRight",
+        "label": "右向三角形"
+      },
+      {
+        "key": "cuboid",
+        "label": "立方体"
+      },
+      {
+        "key": "octagon",
+        "label": "八边形"
+      },
+      {
+        "key": "flowchartTree",
+        "label": "角色（Actor）"
+      },
+      {
+        "key": "upDownArrow",
+        "label": "上下双向箭头"
+      },
+      {
+        "key": "curvedArrow",
+        "label": "弯曲箭头"
+      },
+      {
+        "key": "cycleArrow",
+        "label": "循环箭头"
+      },
+      {
+        "key": "leftArrow",
+        "label": "向左箭头"
+      },
+      {
+        "key": "upArrow",
+        "label": "向上箭头"
+      },
+      {
+        "key": "downArrow",
+        "label": "向下箭头"
+      },
+      {
+        "key": "notchedArrow",
+        "label": "燕尾箭头"
+      },
+      {
+        "key": "slenderArrow",
+        "label": "细长箭头"
+      },
+      {
+        "key": "bendArrow",
+        "label": "直角转弯箭头"
+      },
+      {
+        "key": "roundedBendArrow",
+        "label": "圆角转弯箭头"
+      },
+      {
+        "key": "doubleBendArrow",
+        "label": "双向转弯箭头"
+      },
+      {
+        "key": "uTurnArrow",
+        "label": "U 形回转箭头"
+      },
+      {
+        "key": "jumpInArrow",
+        "label": "弧形箭头"
+      },
+      {
+        "key": "quadArrow",
+        "label": "四向箭头"
+      },
+      {
+        "key": "triadArrow",
+        "label": "三向箭头"
+      },
+      {
+        "key": "arrowCallout",
+        "label": "单向箭头标注框"
+      },
+      {
+        "key": "doubleArrowCallout",
+        "label": "双向箭头标注框"
+      },
+      {
+        "key": "stylisedArrow",
+        "label": "异形箭头"
+      },
+      {
+        "key": "concaveHexagon",
+        "label": "凹六边形"
+      },
+      {
+        "key": "chamferedTopRect",
+        "label": "循环开始（上切角）"
+      },
+      {
+        "key": "diagonalRoundedRect",
+        "label": "斜向圆角矩形"
+      },
+      {
+        "key": "ticket",
+        "label": "票券"
+      },
+      {
+        "key": "sideBorders",
+        "label": "双侧边框"
+      },
+      {
+        "key": "leftBorder",
+        "label": "单侧边框"
+      },
+      {
+        "key": "topLeftCorner",
+        "label": "左上直角框"
+      },
+      {
+        "key": "bottomRightCorner",
+        "label": "右下直角框"
+      },
+      {
+        "key": "openOctagon",
+        "label": "开口八边形"
+      },
+      {
+        "key": "star",
+        "label": "五角星"
+      },
+      {
+        "key": "fourPointStar",
+        "label": "四角星"
+      },
+      {
+        "key": "sixPointStar",
+        "label": "六角星"
+      },
+      {
+        "key": "burst",
+        "label": "爆裂形"
+      },
+      {
+        "key": "heart",
+        "label": "心形"
+      }
+    ],
+    "mindmap": [
+      {
+        "key": "default",
+        "label": "默认图形"
+      },
+      {
+        "key": "circleRect",
+        "label": "圆角矩形"
+      },
+      {
+        "key": "ellipse",
+        "label": "椭圆"
+      },
+      {
+        "key": "ellipticRect",
+        "label": "椭圆矩形"
+      },
+      {
+        "key": "rect",
+        "label": "矩形"
+      },
+      {
+        "key": "database",
+        "label": "数据库"
+      },
+      {
+        "key": "diamond",
+        "label": "菱形"
+      },
+      {
+        "key": "singleBreakangle",
+        "label": "断角矩形"
+      },
+      {
+        "key": "parallelogram",
+        "label": "平行四边形"
+      },
+      {
+        "key": "label",
+        "label": "箭头标签"
+      },
+      {
+        "key": "rightArrow",
+        "label": "向右箭头"
+      },
+      {
+        "key": "polygonSide6",
+        "label": "外六边形"
+      },
+      {
+        "key": "doubleRect",
+        "label": "双矩形"
+      },
+      {
+        "key": "subprocess",
+        "label": "子流程"
+      },
+      {
+        "key": "triangleRight",
+        "label": "右向三角形"
+      },
+      {
+        "key": "documentShape",
+        "label": "文档"
+      },
+      {
+        "key": "display",
+        "label": "显示"
+      },
+      {
+        "key": "card",
+        "label": "卡片"
+      },
+      {
+        "key": "diagonalRoundedRect",
+        "label": "斜向圆角矩形"
+      },
+      {
+        "key": "cuboid",
+        "label": "立方体"
+      },
+      {
+        "key": "concaveHexagon",
+        "label": "凹六边形"
+      },
+      {
+        "key": "paperTape",
+        "label": "纸带"
+      },
+      {
+        "key": "invertedTrapezoid",
+        "label": "倒梯形"
+      },
+      {
+        "key": "ticket",
+        "label": "票券"
+      },
+      {
+        "key": "shield",
+        "label": "盾形"
+      },
+      {
+        "key": "chamferedTopRect",
+        "label": "上切角矩形"
+      },
+      {
+        "key": "octagon",
+        "label": "八边形"
+      },
+      {
+        "key": "burst",
+        "label": "爆裂形"
+      },
+      {
+        "key": "underline",
+        "label": "下划线"
+      },
+      {
+        "key": "doubleUnderline",
+        "label": "双下划线"
+      },
+      {
+        "key": "circle",
+        "label": "圆形"
+      },
+      {
+        "key": "cloud",
+        "label": "云朵"
+      },
+      {
+        "key": "flower",
+        "label": "花瓣"
+      },
+      {
+        "key": "heart",
+        "label": "心形"
+      },
+      {
+        "key": "star",
+        "label": "五角星"
+      },
+      {
+        "key": "doubleQuotes",
+        "label": "双引号"
+      },
+      {
+        "key": "singleBookQuote",
+        "label": "尖括号"
+      },
+      {
+        "key": "squareQuotes",
+        "label": "直角引号"
+      },
+      {
+        "key": "fishHead",
+        "label": "鱼头"
+      },
+      {
+        "key": "boom",
+        "label": "爆炸效果"
+      }
+    ],
+    "summaryTopic": [
+      "default",
+      "circleRect",
+      "rect",
+      "diamond",
+      "circle",
+      "parallelogram",
+      "polygonSide6",
+      "singleBreakangle",
+      "ellipticRect"
+    ]
+  },
+  "specVersion": "1.0.0",
+  "structures": {
+    "all": [
+      "mindMap-defaultSkeleton",
+      "mindMap-underlinePlain",
+      "mindMap-circleRect",
+      "mindMap-boldUnderline",
+      "mindMap-thinUnderline",
+      "mindMap-plainArrow",
+      "mindMap-cuboid",
+      "mindMap-defaultRough",
+      "mindMap-ellipseRough",
+      "mindMap-singleBreakangleRough",
+      "logicChart-defaultSkeleton",
+      "logicChart-fillText",
+      "logicChart-fillUnderlineText",
+      "logicChart-doubleRect",
+      "logicChart-doubleQuotes",
+      "logicChart-cuboid",
+      "logicChart-circleRectUnderlineRough",
+      "logicChart-defaultRough",
+      "orgChart-defaultSkeleton",
+      "orgChart-fillText",
+      "orgChart-underlineText",
+      "orgChart-stackedBranches",
+      "orgChart-cuboid",
+      "orgChart-defaultRough",
+      "fishBone-defaultSkeleton",
+      "fishBone-defaultFill",
+      "fishBone-fishFill",
+      "fishBone-fillUnderline",
+      "fishBone-cuboid",
+      "fishBone-defaultRough",
+      "timeLineMap-defaultSkeleton",
+      "timeLineMap-lineCircle",
+      "timeLineMap-fillPlain",
+      "timeLineMap-stackedBranches",
+      "timeLineMap-cuboid",
+      "braceMap-defaultSkeleton",
+      "braceMap-polygonSide6Dashed",
+      "braceMap-boldUnderline",
+      "braceMap-doubleUnderline",
+      "braceMap-circleRect",
+      "braceMap-cuboid",
+      "braceMap-defaultRough",
+      "treeTable-top",
+      "treeTable-left",
+      "treeTable-cuboidTop",
+      "treeTable-cuboidLeft",
+      "matrix-row",
+      "matrix-column",
+      "matrix-plain",
+      "matrix-cuboidRow",
+      "treeMap-defaultSkeleton",
+      "treeMap-doubleTree",
+      "treeMap-stackedBranches",
+      "treeMap-twoSidedStackedBranches",
+      "treeMap-cuboid"
+    ],
+    "childrenLayoutValues": [
+      "logicChart-defaultSkeleton",
+      "orgChart-defaultSkeleton",
+      "fishBone-defaultSkeleton",
+      "timeLineMap-defaultSkeleton",
+      "braceMap-defaultSkeleton",
+      "treeTable-top",
+      "matrix-row",
+      "treeMap-defaultSkeleton"
+    ],
+    "families": [
+      {
+        "allowedDirections": [],
+        "directions": [],
+        "disabledNodeStyleFields": [],
+        "family": "mindMap",
+        "label": "思维导图",
+        "roughVariants": [
+          "defaultRough",
+          "ellipseRough",
+          "singleBreakangleRough"
+        ],
+        "variants": [
+          "defaultSkeleton",
+          "underlinePlain",
+          "circleRect",
+          "boldUnderline",
+          "thinUnderline",
+          "plainArrow",
+          "cuboid",
+          "defaultRough",
+          "ellipseRough",
+          "singleBreakangleRough"
+        ]
+      },
+      {
+        "allowedDirections": [
+          "right",
+          "left",
+          "bottom",
+          "top"
+        ],
+        "directions": [
+          "right",
+          "left"
+        ],
+        "disabledNodeStyleFields": [],
+        "family": "logicChart",
+        "label": "逻辑结构图",
+        "roughVariants": [
+          "circleRectUnderlineRough",
+          "defaultRough"
+        ],
+        "variants": [
+          "defaultSkeleton",
+          "fillText",
+          "fillUnderlineText",
+          "doubleRect",
+          "doubleQuotes",
+          "cuboid",
+          "circleRectUnderlineRough",
+          "defaultRough"
+        ]
+      },
+      {
+        "allowedDirections": [
+          "bottom",
+          "top"
+        ],
+        "directions": [
+          "bottom",
+          "top"
+        ],
+        "disabledNodeStyleFields": [],
+        "family": "orgChart",
+        "label": "组织架构图",
+        "roughVariants": [
+          "defaultRough"
+        ],
+        "variants": [
+          "defaultSkeleton",
+          "fillText",
+          "underlineText",
+          "stackedBranches",
+          "cuboid",
+          "defaultRough"
+        ]
+      },
+      {
+        "allowedDirections": [
+          "right",
+          "left"
+        ],
+        "directions": [
+          "right",
+          "left"
+        ],
+        "disabledNodeStyleFields": [],
+        "family": "fishBone",
+        "label": "鱼骨图",
+        "roughVariants": [
+          "defaultRough"
+        ],
+        "variants": [
+          "defaultSkeleton",
+          "defaultFill",
+          "fishFill",
+          "fillUnderline",
+          "cuboid",
+          "defaultRough"
+        ]
+      },
+      {
+        "allowedDirections": [
+          "right",
+          "left",
+          "bottom",
+          "top"
+        ],
+        "directions": [
+          "right",
+          "left"
+        ],
+        "disabledNodeStyleFields": [],
+        "family": "timeLineMap",
+        "label": "时间轴",
+        "roughVariants": [],
+        "variants": [
+          "defaultSkeleton",
+          "lineCircle",
+          "fillPlain",
+          "stackedBranches",
+          "cuboid"
+        ]
+      },
+      {
+        "allowedDirections": [
+          "right",
+          "left",
+          "bottom",
+          "top"
+        ],
+        "directions": [
+          "right",
+          "left"
+        ],
+        "disabledNodeStyleFields": [
+          "branch"
+        ],
+        "family": "braceMap",
+        "label": "括号图",
+        "roughVariants": [
+          "defaultRough"
+        ],
+        "variants": [
+          "defaultSkeleton",
+          "polygonSide6Dashed",
+          "boldUnderline",
+          "doubleUnderline",
+          "circleRect",
+          "cuboid",
+          "defaultRough"
+        ]
+      },
+      {
+        "allowedDirections": [],
+        "directions": [],
+        "disabledNodeStyleFields": [
+          "shape",
+          "branch",
+          "dot",
+          "lineColor",
+          "lineWidth",
+          "lineEndJoin",
+          "horizontalOutter",
+          "fillPattern"
+        ],
+        "family": "treeTable",
+        "label": "树表格",
+        "roughVariants": [],
+        "variants": [
+          "top",
+          "left",
+          "cuboidTop",
+          "cuboidLeft"
+        ]
+      },
+      {
+        "allowedDirections": [],
+        "directions": [],
+        "disabledNodeStyleFields": [
+          "shape",
+          "branch",
+          "dot",
+          "lineColor",
+          "lineWidth",
+          "lineEndJoin",
+          "horizontalOutter",
+          "fillPattern"
+        ],
+        "family": "matrix",
+        "label": "矩阵图",
+        "roughVariants": [],
+        "variants": [
+          "row",
+          "column",
+          "plain",
+          "cuboidRow"
+        ]
+      },
+      {
+        "allowedDirections": [],
+        "directions": [],
+        "disabledNodeStyleFields": [],
+        "family": "treeMap",
+        "label": "树形图",
+        "roughVariants": [],
+        "variants": [
+          "defaultSkeleton",
+          "doubleTree",
+          "stackedBranches",
+          "twoSidedStackedBranches",
+          "cuboid"
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "aligns": [
+      "flex-start",
+      "center",
+      "flex-end"
+    ],
+    "backgroundTextures": {
+      "flowchart": [
+        {
+          "label": "无",
+          "value": "none"
+        },
+        {
+          "label": "点阵",
+          "value": "dots"
+        },
+        {
+          "label": "网格",
+          "value": "grid"
+        },
+        {
+          "label": "织格",
+          "value": "arc-wave"
+        },
+        {
+          "label": "六边形",
+          "value": "hexagon"
+        },
+        {
+          "label": "工程网格",
+          "value": "engineering-grid"
+        },
+        {
+          "label": "等距网格",
+          "value": "isometric-grid"
+        },
+        {
+          "label": "十字定位",
+          "value": "crosshair-grid"
+        },
+        {
+          "label": "虚线网格",
+          "value": "dashed-grid"
+        },
+        {
+          "label": "横向导线",
+          "value": "horizontal-guides"
+        }
+      ],
+      "mindmap": [
+        {
+          "label": "无",
+          "value": "none"
+        },
+        {
+          "label": "点阵",
+          "value": "dots"
+        },
+        {
+          "label": "网格",
+          "value": "grid"
+        },
+        {
+          "label": "织格",
+          "value": "arc-wave"
+        },
+        {
+          "label": "六边形",
+          "value": "hexagon"
+        },
+        {
+          "label": "纸纹",
+          "value": "papergrain"
+        },
+        {
+          "label": "斜纹",
+          "value": "diagonal-weave"
+        },
+        {
+          "label": "麻纹",
+          "value": "linen"
+        },
+        {
+          "label": "布纹",
+          "value": "fabric"
+        },
+        {
+          "label": "细砂岩",
+          "value": "sandstone"
+        }
+      ]
+    },
+    "branchShapes": [
+      "lineCurve",
+      "lineRoundedElbow",
+      "lineElbow",
+      "lineBight",
+      "lineStraight",
+      "lineRoundedFold"
+    ],
+    "canvasAreaRadii": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      32
+    ],
+    "edgeLineWidths": [
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "fillPatterns": [
+      "solid",
+      "solid-hand-drawn",
+      "hachure",
+      "hachure-thin",
+      "crossing-thin"
+    ],
+    "fontFamilies": [
+      {
+        "label": "微软雅黑",
+        "value": "微软雅黑, 'Microsoft YaHei'"
+      },
+      {
+        "label": "楷体",
+        "value": "楷体, 楷体_GB2312, SimKai, STKaiti"
+      },
+      {
+        "label": "黑体",
+        "value": "黑体"
+      },
+      {
+        "label": "隶书",
+        "value": "隶书, SimLi"
+      },
+      {
+        "label": "Arial",
+        "value": "arial, helvetica, sans-serif"
+      },
+      {
+        "label": "Verdana",
+        "value": "Verdana"
+      },
+      {
+        "label": "arialBlack",
+        "value": "'arial black', 'avant garde'"
+      },
+      {
+        "label": "Comic Sans Ms",
+        "value": "'comic sans ms'"
+      },
+      {
+        "label": "Impact",
+        "value": "impact, chicago"
+      },
+      {
+        "label": "Times New Roman",
+        "value": "'times new roman'"
+      },
+      {
+        "label": "Sans-Serif",
+        "value": "sans-serif"
+      },
+      {
+        "label": "nevermind",
+        "value": "nevermind"
+      },
+      {
+        "label": "nevermindhand",
+        "value": "nevermindhand"
+      },
+      {
+        "label": "nevermindhand alo",
+        "value": "nevermindhand,allseto"
+      },
+      {
+        "label": "audiowide",
+        "value": "audiowide"
+      },
+      {
+        "label": "Arvo",
+        "value": "Arvo"
+      },
+      {
+        "label": "IBM Plex Sans",
+        "value": "IBM Plex Sans"
+      },
+      {
+        "label": "PangMenZhengDaoBiaoTiTi",
+        "value": "PangMenZhengDaoBiaoTiTi"
+      }
+    ],
+    "fontSizes": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62,
+      64
+    ],
+    "lineEndJoins": [
+      "arrow-none",
+      "arrow-end-triangle",
+      "arrow-end-dot",
+      "arrow-end-spearhead",
+      "arrow-end-square",
+      "arrow-end-doublearrow",
+      "arrow-end-antiTriangle",
+      "arrow-end-herringbone",
+      "arrow-end-attached",
+      "arrow-end-diamond"
+    ],
+    "relationLineShapes": [
+      "curved",
+      "angled",
+      "straight",
+      "zigzag",
+      "rounded-zigzag"
+    ],
+    "resettableNodeStyleFields": [
+      "fontFamily",
+      "fontSize",
+      "fontWeight",
+      "fontStyle",
+      "textDecoration",
+      "textColor",
+      "strokeColor",
+      "strokeStyle",
+      "strokeWidth",
+      "backgroundColor",
+      "lineStyle",
+      "lineWidth",
+      "lineColor",
+      "horizontalOutter",
+      "textDirection",
+      "fillPattern",
+      "shape",
+      "branch",
+      "lineEndJoin",
+      "dot",
+      "align",
+      "width"
+    ],
+    "serialLevels": [
+      1,
+      2,
+      3
+    ],
+    "serialTypes": [
+      "ArabiaNumber",
+      "ArabiaParenthesisNumber",
+      "AlphaNumber-low",
+      "AlphaNumber",
+      "RomanNumber-low",
+      "RomanNumber",
+      "ChineseNumber"
+    ],
+    "strokePatterns": [
+      "dashed",
+      "solid",
+      "dotted",
+      "sparse-dashed",
+      "long-dashed",
+      "dashed-dot",
+      "long-dashed-dot"
+    ],
+    "strokeStyles": [
+      "solid",
+      "dashed"
+    ],
+    "strokeWidths": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "summaryLineShapes": [
+      "elbow",
+      "square",
+      "curve",
+      "straight"
+    ],
+    "taperedLineWidths": [
+      "a-5",
+      "a-10",
+      "a-15",
+      "a-20",
+      "a-25"
+    ],
+    "textDecorations": [
+      "none",
+      "line-through",
+      "underline"
+    ],
+    "textDirections": [
+      "hor",
+      "ver"
+    ]
+  },
+  "themes": {
+    "all": [
+      "rainbow-0",
+      "rainbow-1",
+      "rainbow-2",
+      "rainbow-3",
+      "rainbow-4",
+      "rainbow-5",
+      "energy-0",
+      "energy-1",
+      "energy-2",
+      "energy-3",
+      "energy-4",
+      "energy-5",
+      "cloud-0",
+      "cloud-1",
+      "cloud-2",
+      "cloud-3",
+      "cloud-4",
+      "cloud-5",
+      "graphite-0",
+      "graphite-1",
+      "graphite-2",
+      "graphite-3",
+      "graphite-4",
+      "graphite-5",
+      "aurora-0",
+      "aurora-1",
+      "aurora-2",
+      "aurora-3",
+      "aurora-4",
+      "aurora-5",
+      "nordic-0",
+      "nordic-1",
+      "nordic-2",
+      "nordic-3",
+      "nordic-4",
+      "nordic-5",
+      "midnight-0",
+      "midnight-1",
+      "midnight-2",
+      "midnight-3",
+      "midnight-4",
+      "midnight-5",
+      "obsidian-0",
+      "obsidian-1",
+      "obsidian-2",
+      "obsidian-3",
+      "obsidian-4",
+      "obsidian-5",
+      "vanilla-0",
+      "vanilla-1",
+      "vanilla-2",
+      "vanilla-3",
+      "vanilla-4",
+      "vanilla-5",
+      "ink-0",
+      "ink-1",
+      "ink-2",
+      "ink-3",
+      "ink-4",
+      "ink-5",
+      "dawn-0",
+      "dawn-1",
+      "dawn-2",
+      "dawn-3",
+      "dawn-4",
+      "dawn-5",
+      "morandi-0",
+      "morandi-1",
+      "morandi-2",
+      "morandi-3",
+      "morandi-4",
+      "morandi-5",
+      "forest-0",
+      "forest-1",
+      "forest-2",
+      "forest-3",
+      "forest-4",
+      "forest-5",
+      "matcha-0",
+      "matcha-1",
+      "matcha-2",
+      "matcha-3",
+      "matcha-4",
+      "matcha-5",
+      "paper-0",
+      "paper-1",
+      "paper-2",
+      "paper-3",
+      "paper-4",
+      "paper-5",
+      "ocean-0",
+      "ocean-1",
+      "ocean-2",
+      "ocean-3",
+      "ocean-4",
+      "ocean-5",
+      "sky-0",
+      "sky-1",
+      "sky-2",
+      "sky-3",
+      "sky-4",
+      "sky-5",
+      "sakura-0",
+      "sakura-1",
+      "sakura-2",
+      "sakura-3",
+      "sakura-4",
+      "sakura-5",
+      "sunset-0",
+      "sunset-1",
+      "sunset-2",
+      "sunset-3",
+      "sunset-4",
+      "sunset-5",
+      "mint-0",
+      "mint-1",
+      "mint-2",
+      "mint-3",
+      "mint-4",
+      "mint-5",
+      "wisteria-0",
+      "wisteria-1",
+      "wisteria-2",
+      "wisteria-3",
+      "wisteria-4",
+      "wisteria-5",
+      "dessert-0",
+      "dessert-1",
+      "dessert-2",
+      "dessert-3",
+      "dessert-4",
+      "dessert-5",
+      "hearth-0",
+      "hearth-1",
+      "hearth-2",
+      "hearth-3",
+      "hearth-4",
+      "hearth-5",
+      "retro-0",
+      "retro-1",
+      "retro-2",
+      "retro-3",
+      "retro-4",
+      "retro-5",
+      "kimono-0",
+      "kimono-1",
+      "kimono-2",
+      "kimono-3",
+      "kimono-4",
+      "kimono-5",
+      "code-0",
+      "code-1",
+      "code-2",
+      "code-3",
+      "code-4",
+      "code-5",
+      "dancing-0",
+      "dancing-1",
+      "dancing-2",
+      "dancing-3",
+      "dancing-4",
+      "dancing-5",
+      "candy-0",
+      "candy-1",
+      "candy-2",
+      "candy-3",
+      "candy-4",
+      "candy-5",
+      "innocence-0",
+      "innocence-1",
+      "innocence-2",
+      "innocence-3",
+      "innocence-4",
+      "innocence-5",
+      "neon-0",
+      "neon-1",
+      "neon-2",
+      "neon-3",
+      "neon-4",
+      "neon-5",
+      "iris-0",
+      "iris-1",
+      "iris-2",
+      "iris-3",
+      "iris-4",
+      "iris-5",
+      "terminal-0",
+      "terminal-1",
+      "terminal-2",
+      "terminal-3",
+      "terminal-4",
+      "terminal-5",
+      "classicsPrimary-0",
+      "classicsPrimary-1",
+      "classicsPrimary-2",
+      "classicsPrimary-3",
+      "classicsPrimary-4",
+      "classicsPrimary-5",
+      "flowchartDefault-0",
+      "flowchartDefault-1",
+      "flowchartDefault-2",
+      "flowchartDefault-3",
+      "flowchartDefault-4",
+      "flowchartDefault-5"
+    ],
+    "families": [
+      {
+        "family": "rainbow",
+        "flowchartOnly": false,
+        "label": "彩虹",
+        "legacy": false,
+        "variants": [
+          "rainbow-0",
+          "rainbow-1",
+          "rainbow-2",
+          "rainbow-3",
+          "rainbow-4",
+          "rainbow-5"
+        ]
+      },
+      {
+        "family": "energy",
+        "flowchartOnly": false,
+        "label": "活力",
+        "legacy": false,
+        "variants": [
+          "energy-0",
+          "energy-1",
+          "energy-2",
+          "energy-3",
+          "energy-4",
+          "energy-5"
+        ]
+      },
+      {
+        "family": "cloud",
+        "flowchartOnly": false,
+        "label": "云境",
+        "legacy": false,
+        "variants": [
+          "cloud-0",
+          "cloud-1",
+          "cloud-2",
+          "cloud-3",
+          "cloud-4",
+          "cloud-5"
+        ]
+      },
+      {
+        "family": "graphite",
+        "flowchartOnly": false,
+        "label": "石墨",
+        "legacy": false,
+        "variants": [
+          "graphite-0",
+          "graphite-1",
+          "graphite-2",
+          "graphite-3",
+          "graphite-4",
+          "graphite-5"
+        ]
+      },
+      {
+        "family": "aurora",
+        "flowchartOnly": false,
+        "label": "极光",
+        "legacy": false,
+        "variants": [
+          "aurora-0",
+          "aurora-1",
+          "aurora-2",
+          "aurora-3",
+          "aurora-4",
+          "aurora-5"
+        ]
+      },
+      {
+        "family": "nordic",
+        "flowchartOnly": false,
+        "label": "北欧",
+        "legacy": false,
+        "variants": [
+          "nordic-0",
+          "nordic-1",
+          "nordic-2",
+          "nordic-3",
+          "nordic-4",
+          "nordic-5"
+        ]
+      },
+      {
+        "family": "midnight",
+        "flowchartOnly": false,
+        "label": "霜夜",
+        "legacy": false,
+        "variants": [
+          "midnight-0",
+          "midnight-1",
+          "midnight-2",
+          "midnight-3",
+          "midnight-4",
+          "midnight-5"
+        ]
+      },
+      {
+        "family": "obsidian",
+        "flowchartOnly": false,
+        "label": "黑金",
+        "legacy": false,
+        "variants": [
+          "obsidian-0",
+          "obsidian-1",
+          "obsidian-2",
+          "obsidian-3",
+          "obsidian-4",
+          "obsidian-5"
+        ]
+      },
+      {
+        "family": "vanilla",
+        "flowchartOnly": false,
+        "label": "香草",
+        "legacy": false,
+        "variants": [
+          "vanilla-0",
+          "vanilla-1",
+          "vanilla-2",
+          "vanilla-3",
+          "vanilla-4",
+          "vanilla-5"
+        ]
+      },
+      {
+        "family": "ink",
+        "flowchartOnly": false,
+        "label": "水墨",
+        "legacy": false,
+        "variants": [
+          "ink-0",
+          "ink-1",
+          "ink-2",
+          "ink-3",
+          "ink-4",
+          "ink-5"
+        ]
+      },
+      {
+        "family": "dawn",
+        "flowchartOnly": false,
+        "label": "晨曦",
+        "legacy": true,
+        "variants": [
+          "dawn-0",
+          "dawn-1",
+          "dawn-2",
+          "dawn-3",
+          "dawn-4",
+          "dawn-5"
+        ]
+      },
+      {
+        "family": "morandi",
+        "flowchartOnly": false,
+        "label": "莫兰迪",
+        "legacy": false,
+        "variants": [
+          "morandi-0",
+          "morandi-1",
+          "morandi-2",
+          "morandi-3",
+          "morandi-4",
+          "morandi-5"
+        ]
+      },
+      {
+        "family": "forest",
+        "flowchartOnly": false,
+        "label": "森屿",
+        "legacy": false,
+        "variants": [
+          "forest-0",
+          "forest-1",
+          "forest-2",
+          "forest-3",
+          "forest-4",
+          "forest-5"
+        ]
+      },
+      {
+        "family": "matcha",
+        "flowchartOnly": false,
+        "label": "抹茶",
+        "legacy": false,
+        "variants": [
+          "matcha-0",
+          "matcha-1",
+          "matcha-2",
+          "matcha-3",
+          "matcha-4",
+          "matcha-5"
+        ]
+      },
+      {
+        "family": "paper",
+        "flowchartOnly": false,
+        "label": "纸本",
+        "legacy": false,
+        "variants": [
+          "paper-0",
+          "paper-1",
+          "paper-2",
+          "paper-3",
+          "paper-4",
+          "paper-5"
+        ]
+      },
+      {
+        "family": "ocean",
+        "flowchartOnly": false,
+        "label": "海盐",
+        "legacy": false,
+        "variants": [
+          "ocean-0",
+          "ocean-1",
+          "ocean-2",
+          "ocean-3",
+          "ocean-4",
+          "ocean-5"
+        ]
+      },
+      {
+        "family": "sky",
+        "flowchartOnly": false,
+        "label": "晴空",
+        "legacy": false,
+        "variants": [
+          "sky-0",
+          "sky-1",
+          "sky-2",
+          "sky-3",
+          "sky-4",
+          "sky-5"
+        ]
+      },
+      {
+        "family": "sakura",
+        "flowchartOnly": false,
+        "label": "樱花",
+        "legacy": false,
+        "variants": [
+          "sakura-0",
+          "sakura-1",
+          "sakura-2",
+          "sakura-3",
+          "sakura-4",
+          "sakura-5"
+        ]
+      },
+      {
+        "family": "sunset",
+        "flowchartOnly": false,
+        "label": "落日",
+        "legacy": false,
+        "variants": [
+          "sunset-0",
+          "sunset-1",
+          "sunset-2",
+          "sunset-3",
+          "sunset-4",
+          "sunset-5"
+        ]
+      },
+      {
+        "family": "mint",
+        "flowchartOnly": false,
+        "label": "薄荷",
+        "legacy": true,
+        "variants": [
+          "mint-0",
+          "mint-1",
+          "mint-2",
+          "mint-3",
+          "mint-4",
+          "mint-5"
+        ]
+      },
+      {
+        "family": "wisteria",
+        "flowchartOnly": false,
+        "label": "紫藤",
+        "legacy": false,
+        "variants": [
+          "wisteria-0",
+          "wisteria-1",
+          "wisteria-2",
+          "wisteria-3",
+          "wisteria-4",
+          "wisteria-5"
+        ]
+      },
+      {
+        "family": "dessert",
+        "flowchartOnly": false,
+        "label": "甜点",
+        "legacy": true,
+        "variants": [
+          "dessert-0",
+          "dessert-1",
+          "dessert-2",
+          "dessert-3",
+          "dessert-4",
+          "dessert-5"
+        ]
+      },
+      {
+        "family": "hearth",
+        "flowchartOnly": false,
+        "label": "壁炉",
+        "legacy": false,
+        "variants": [
+          "hearth-0",
+          "hearth-1",
+          "hearth-2",
+          "hearth-3",
+          "hearth-4",
+          "hearth-5"
+        ]
+      },
+      {
+        "family": "retro",
+        "flowchartOnly": false,
+        "label": "复古",
+        "legacy": false,
+        "variants": [
+          "retro-0",
+          "retro-1",
+          "retro-2",
+          "retro-3",
+          "retro-4",
+          "retro-5"
+        ]
+      },
+      {
+        "family": "kimono",
+        "flowchartOnly": false,
+        "label": "和风",
+        "legacy": false,
+        "variants": [
+          "kimono-0",
+          "kimono-1",
+          "kimono-2",
+          "kimono-3",
+          "kimono-4",
+          "kimono-5"
+        ]
+      },
+      {
+        "family": "code",
+        "flowchartOnly": false,
+        "label": "代码",
+        "legacy": false,
+        "variants": [
+          "code-0",
+          "code-1",
+          "code-2",
+          "code-3",
+          "code-4",
+          "code-5"
+        ]
+      },
+      {
+        "family": "dancing",
+        "flowchartOnly": false,
+        "label": "舞动",
+        "legacy": false,
+        "variants": [
+          "dancing-0",
+          "dancing-1",
+          "dancing-2",
+          "dancing-3",
+          "dancing-4",
+          "dancing-5"
+        ]
+      },
+      {
+        "family": "candy",
+        "flowchartOnly": false,
+        "label": "糖果",
+        "legacy": true,
+        "variants": [
+          "candy-0",
+          "candy-1",
+          "candy-2",
+          "candy-3",
+          "candy-4",
+          "candy-5"
+        ]
+      },
+      {
+        "family": "innocence",
+        "flowchartOnly": false,
+        "label": "纯真",
+        "legacy": true,
+        "variants": [
+          "innocence-0",
+          "innocence-1",
+          "innocence-2",
+          "innocence-3",
+          "innocence-4",
+          "innocence-5"
+        ]
+      },
+      {
+        "family": "neon",
+        "flowchartOnly": false,
+        "label": "亮虹",
+        "legacy": false,
+        "variants": [
+          "neon-0",
+          "neon-1",
+          "neon-2",
+          "neon-3",
+          "neon-4",
+          "neon-5"
+        ]
+      },
+      {
+        "family": "iris",
+        "flowchartOnly": false,
+        "label": "魅影",
+        "legacy": true,
+        "variants": [
+          "iris-0",
+          "iris-1",
+          "iris-2",
+          "iris-3",
+          "iris-4",
+          "iris-5"
+        ]
+      },
+      {
+        "family": "terminal",
+        "flowchartOnly": false,
+        "label": "终端",
+        "legacy": false,
+        "variants": [
+          "terminal-0",
+          "terminal-1",
+          "terminal-2",
+          "terminal-3",
+          "terminal-4",
+          "terminal-5"
+        ]
+      },
+      {
+        "family": "classicsPrimary",
+        "flowchartOnly": false,
+        "label": "经典",
+        "legacy": false,
+        "variants": [
+          "classicsPrimary-0",
+          "classicsPrimary-1",
+          "classicsPrimary-2",
+          "classicsPrimary-3",
+          "classicsPrimary-4",
+          "classicsPrimary-5"
+        ]
+      },
+      {
+        "family": "flowchartDefault",
+        "flowchartOnly": true,
+        "label": "默认",
+        "legacy": false,
+        "variants": [
+          "flowchartDefault-0",
+          "flowchartDefault-1",
+          "flowchartDefault-2",
+          "flowchartDefault-3",
+          "flowchartDefault-4",
+          "flowchartDefault-5"
+        ]
+      }
+    ]
+  }
+}

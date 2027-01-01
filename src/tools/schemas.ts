@@ -3,15 +3,56 @@ import { FLOWCHART_DIRECTIONS, FLOWCHART_SHAPE_NAMES } from '../catalog/defaultC
 
 export const AI_MIND_NODE_SHAPES = ['default', 'circleRect', 'ellipse', 'ellipticRect', 'rect', 'diamond', 'underline', 'circle'] as const
 
+const HEX_COLOR_RE = /^#([a-fA-F0-9]{6}|[a-fA-F0-9]{8})$/
+const hexColor = z.string().regex(HEX_COLOR_RE, '颜色须为 6 位或 8 位十六进制，如 #3366ff 或 #3366ff80')
+const nonEmptyShort = z.string().regex(/\S/).min(1).max(128)
+
 const mindNodeStyleSchema = z.strictObject({
-	fontSize: z.number().int().min(10).max(48).nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
 	fontWeight: z.enum(['normal', 'bold']).nullable().optional(),
-	textColor: z.string().regex(/^#[a-fA-F0-9]{6}$/, '颜色须为 6 位十六进制，如 #3366FF').nullable().optional(),
-	backgroundColor: z.string().regex(/^#[a-fA-F0-9]{6}$/, '颜色须为 6 位十六进制').nullable().optional(),
-	strokeColor: z.string().regex(/^#[a-fA-F0-9]{6}$/, '颜色须为 6 位十六进制').nullable().optional(),
-	lineColor: z.string().regex(/^#[a-fA-F0-9]{6}$/, '颜色须为 6 位十六进制').nullable().optional(),
-	lineWidth: z.number().int().min(1).max(6).nullable().optional(),
-	shape: z.enum(AI_MIND_NODE_SHAPES).nullable().optional()
+	fontStyle: z.enum(['normal', 'italic']).nullable().optional(),
+	fontFamily: nonEmptyShort.nullable().optional(),
+	textDecoration: z.enum(['none', 'line-through', 'underline']).nullable().optional(),
+	textDirection: z.enum(['hor', 'ver']).nullable().optional(),
+	align: z.enum(['flex-start', 'center', 'flex-end']).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	backgroundColor: hexColor.nullable().optional(),
+	fillPattern: nonEmptyShort.nullable().optional(),
+	width: z.number().int().min(10).max(1200).nullable().optional(),
+	strokeColor: hexColor.nullable().optional(),
+	strokeStyle: z.enum(['solid', 'dashed']).nullable().optional(),
+	strokeWidth: z.number().int().min(0).max(5).nullable().optional(),
+	lineColor: hexColor.nullable().optional(),
+	dot: z.enum(['solid', 'dashed']).nullable().optional(),
+	lineWidth: z.union([z.number().int().min(1).max(8), z.string().regex(/^a-(5|10|15|20|25)$/)]).nullable().optional(),
+	branch: nonEmptyShort.nullable().optional(),
+	lineEndJoin: nonEmptyShort.nullable().optional(),
+	horizontalOutter: z.number().int().min(15).max(300).nullable().optional(),
+	shape: nonEmptyShort.nullable().optional()
+})
+
+const globalNodeStyleSchema = z.strictObject({
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	fontWeight: z.enum(['normal', 'bold']).nullable().optional(),
+	fontStyle: z.enum(['normal', 'italic']).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	backgroundColor: hexColor.nullable().optional()
+})
+
+const gloabConfigSchema = z.strictObject({
+	backgroundColor: hexColor.nullable().optional(),
+	backgroundTexture: nonEmptyShort.optional(),
+	compact: z.boolean().optional(),
+	aligning: z.boolean().optional(),
+	alignGuide: z.boolean().optional(),
+	showComments: z.boolean().optional(),
+	centerTopicHidden: z.boolean().optional(),
+	watermark: z.strictObject({
+		show: z.boolean().optional(),
+		text: z.string().max(20).optional()
+	}).optional(),
+	lengendShow: z.boolean().optional()
 })
 
 const status = z.enum(['pending', 'active', 'blocked', 'review', 'completed', 'cancelled'])
@@ -21,17 +62,36 @@ const taskFields = {
 	taskStatus: status.optional(), taskPriority: priority.optional(), taskProgress: z.number().int().min(0).max(100).optional(),
 	taskStartAt: timestamp, taskDueAt: timestamp
 }
+const markerRefSchema = z.strictObject({ type: nonEmptyShort, icon: nonEmptyShort })
+const marksPatchSchema = z.strictObject({
+	add: z.array(markerRefSchema).max(4).optional(),
+	removeTypes: z.array(nonEmptyShort).max(7).optional(),
+	removeIcons: z.array(nonEmptyShort).max(16).optional()
+})
+
+const c1NodeFields = {
+	marksPatch: marksPatchSchema.optional(),
+	childSerial: nonEmptyShort.nullable().optional(),
+	childSerialLevel: z.union([z.literal(1), z.literal(2), z.literal(3)]).nullable().optional(),
+	childrenLayout: z.strictObject({ skeleton: nonEmptyShort }).nullable().optional(),
+	latex: z.string().regex(/\S/).min(1).max(1000).nullable().optional(),
+	tagLayout: z.enum(['horizontal', 'vertical']).nullable().optional(),
+	showTaskDetails: z.boolean().nullable().optional(),
+	taskNote: z.string().regex(/\S/).min(1).max(1000).optional()
+}
+
 const mindNodePropertiesSchema = z.strictObject({
 	expand: z.boolean().optional(),
 	annotation: z.strictObject({ text: z.string().regex(/\S/).min(1).max(200) }).nullable().optional(),
 	comment: z.string().regex(/\S/).min(1).max(2000).nullable().optional(),
 	tag: z.string().regex(/\S/).min(1).max(104).nullable().optional().describe('多个标签使用英文分号 `;` 分隔，最多 5 个'),
 	link: z.string().url().nullable().optional().describe('仅支持 http/https 链接'),
-	marks: z.array(z.strictObject({ type: z.string(), icon: z.string() })).max(4).nullable().optional(),
+	marks: z.array(markerRefSchema).max(4).nullable().optional(),
 	customStyle: mindNodeStyleSchema.nullable().optional(),
 	isTask: z.boolean().optional(),
 	taskValue: z.boolean().nullable().optional(),
 	...taskFields,
+	...c1NodeFields,
 	topiclink: z.strictObject({ mapId: z.string().regex(/\S/).min(1), topicId: z.string().regex(/\S/).min(1) }).nullable().optional()
 })
 
@@ -46,10 +106,19 @@ export interface MindMapTreeNodeInput {
 	taskStartAt?: number | null
 	taskDueAt?: number | null
 	tag?: string
+	tagLayout?: 'horizontal' | 'vertical' | null
 	comment?: string
 	annotation?: { text: string }
 	link?: string
+	marks?: Array<{ type: string; icon: string }> | null
+	marksPatch?: z.infer<typeof marksPatchSchema>
 	customStyle?: z.infer<typeof mindNodeStyleSchema>
+	childSerial?: string | null
+	childSerialLevel?: 1 | 2 | 3 | null
+	childrenLayout?: { skeleton: string } | null
+	latex?: string | null
+	showTaskDetails?: boolean | null
+	taskNote?: string
 }
 
 export const mindMapTreeNodeSchema: z.ZodType<MindMapTreeNodeInput> = z.lazy(() =>
@@ -63,7 +132,9 @@ export const mindMapTreeNodeSchema: z.ZodType<MindMapTreeNodeInput> = z.lazy(() 
 		comment: z.string().max(2000).optional().describe('节点详细备注说明'),
 		annotation: z.strictObject({ text: z.string().regex(/\S/).min(1).max(200) }).optional().describe('节点批注'),
 		link: z.string().optional().describe('节点超链接，仅支持 http/https'),
-		customStyle: mindNodeStyleSchema.optional()
+		marks: z.array(markerRefSchema).max(4).nullable().optional(),
+		customStyle: mindNodeStyleSchema.optional(),
+		...c1NodeFields
 	}).strict()
 )
 
@@ -72,8 +143,8 @@ export const createMindmapInputShape = {
 	folderId: z.string().regex(/\S/).min(1).optional().describe('目标文件夹 ID（可选）'),
 	tree: mindMapTreeNodeSchema.optional().describe('结构化树形 JSON（与 markdown 二选一，不能同时传入）'),
 	markdown: z.string().regex(/\S/).min(1).refine(value => Boolean(value.trim()), 'Markdown 不能为空').optional().describe('Markdown 标题/列表/任务文本（与 tree 二选一，不能同时传入）'),
-	structure: z.string().regex(/\S/).min(1).optional().describe('画布结构，如 mindMap-defaultSkeleton、logicChart-defaultSkeleton、fishBone-defaultSkeleton；可读取 gimimind://catalog/structures 查看全量枚举'),
-	theme: z.string().regex(/\S/).min(1).optional().describe('主题标识，如 forest-0、aurora-0、rainbow-0；可读取 gimimind://catalog/themes 查看全量枚举'),
+	structure: z.string().regex(/\S/).min(1).optional().describe('画布结构，如 mindMap-defaultSkeleton、treeTable-top、matrix-row；全量枚举见 gimimind://catalog/structures'),
+	theme: z.string().regex(/\S/).min(1).optional().describe('主题标识，如 forest-0、nordic-0；全量枚举见 gimimind://catalog/themes'),
 	createPublicShare: z.boolean().optional().describe('是否在创建后立即生成公开分享链接与 Embed 嵌入代码（需要 share:write 权限）')
 }
 
@@ -118,58 +189,83 @@ export const createFlowchartInputShape = {
 export const mindmapOperationSchema = z.discriminatedUnion('type', [
 	z.strictObject({
 		type: z.literal('add'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('新增节点临时 ID（如 tmp_1），后续同批操作可引用'),
-		parentId: z.string().regex(/\S/).min(1).max(128).describe('父节点 ID（已有节点 ID 或同批前面 add 的临时 ID）'),
+		id: nonEmptyShort.describe('新增节点临时 ID（如 tmp_1），后续同批操作可引用'),
+		parentId: nonEmptyShort.describe('父节点 ID（已有节点 ID 或同批前面 add 的临时 ID）'),
 		text: z.string().regex(/\S/).min(1).max(200).describe('新节点标题'),
 		index: z.number().int().min(0).describe('插入位置下标（从 0 开始）'),
 		properties: mindNodePropertiesSchema.optional()
 	}),
 	z.strictObject({
 		type: z.literal('rename'),
-		id: z.string().regex(/\S/).min(1).max(128),
+		id: nonEmptyShort,
 		text: z.string().regex(/\S/).min(1).max(200)
 	}),
 	z.strictObject({
 		type: z.literal('move'),
-		id: z.string().regex(/\S/).min(1).max(128),
-		parentId: z.string().regex(/\S/).min(1).max(128),
+		id: nonEmptyShort,
+		parentId: nonEmptyShort,
 		index: z.number().int().min(0)
 	}),
 	z.strictObject({
 		type: z.literal('delete'),
-		id: z.string().regex(/\S/).min(1).max(128)
+		id: nonEmptyShort,
+		mode: z.enum(['subtree', 'onlySelf']).optional()
+	}),
+	z.strictObject({
+		type: z.literal('duplicate'),
+		id: nonEmptyShort,
+		targetParentId: nonEmptyShort.optional(),
+		index: z.number().int().min(0).optional(),
+		newRootId: nonEmptyShort,
+		deep: z.boolean().optional()
+	}),
+	z.strictObject({
+		type: z.literal('resetStyle'),
+		id: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('copyStyle'),
+		sourceId: nonEmptyShort,
+		targetIds: z.array(nonEmptyShort).min(1).max(50)
 	}),
 	z.strictObject({
 		type: z.literal('update'),
-		id: z.string().regex(/\S/).min(1).max(128),
+		id: nonEmptyShort,
 		properties: mindNodePropertiesSchema
 	}),
 	z.strictObject({
 		type: z.literal('theme'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('操作标识（如 theme_1）'),
+		id: nonEmptyShort.describe('操作标识（如 theme_1）'),
 		theme: z.string().regex(/\S/).min(1)
 	}),
 	z.strictObject({
 		type: z.literal('structure'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('操作标识（如 structure_1）'),
+		id: nonEmptyShort.describe('操作标识（如 structure_1）'),
 		skeleton: z.string().regex(/\S/).min(1)
 	}),
 	z.strictObject({
+		type: z.literal('canvasConfig'),
+		id: nonEmptyShort,
+		direction: z.string().regex(/\S/).min(1).max(32).optional(),
+		gloabConfig: gloabConfigSchema.optional(),
+		globalNodeStyle: globalNodeStyleSchema.optional()
+	}),
+	z.strictObject({
 		type: z.literal('summary'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('起始节点 ID'),
-		endTopicId: z.string().regex(/\S/).min(1).max(128).describe('结束节点 ID'),
+		id: nonEmptyShort.describe('起始节点 ID'),
+		endTopicId: nonEmptyShort.describe('结束节点 ID'),
 		text: z.string().regex(/\S/).min(1).max(200).nullable().describe('概要文案，null 表示删除')
 	}),
 	z.strictObject({
 		type: z.literal('outBorder'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('起始节点 ID'),
-		endTopicId: z.string().regex(/\S/).min(1).max(128).describe('结束节点 ID'),
+		id: nonEmptyShort.describe('起始节点 ID'),
+		endTopicId: nonEmptyShort.describe('结束节点 ID'),
 		text: z.string().regex(/\S/).min(1).max(200).nullable().describe('外框文案，null 表示删除')
 	}),
 	z.strictObject({
 		type: z.literal('relate'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('源节点 ID'),
-		targetId: z.string().regex(/\S/).min(1).max(128).describe('目标节点 ID'),
+		id: nonEmptyShort.describe('源节点 ID'),
+		targetId: nonEmptyShort.describe('目标节点 ID'),
 		text: z.string().regex(/\S/).min(1).max(200).nullable().describe('关联线文案，null 表示删除')
 	})
 ])
@@ -184,42 +280,42 @@ export const editMindmapInputShape = {
 export const flowchartOperationSchema = z.discriminatedUnion('type', [
 	z.strictObject({
 		type: z.literal('addNode'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('新增节点临时 ID（如 tmp_retry）'),
+		id: nonEmptyShort.describe('新增节点临时 ID（如 tmp_retry）'),
 		text: z.string().regex(/\S/).min(1).max(200).describe('节点文案'),
 		shape: flowchartShapeEnum.optional().describe('节点形状，默认 rect'),
 		laneId: z.string().regex(/\S/).min(1).optional().describe('所属泳道 ID')
 	}),
 	z.strictObject({
 		type: z.literal('updateNode'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('节点 ID'),
+		id: nonEmptyShort.describe('节点 ID'),
 		text: z.string().regex(/\S/).min(1).max(200).optional(),
 		shape: flowchartShapeEnum.optional(),
 		laneId: z.string().regex(/\S/).min(1).nullable().optional().describe('传 null 解除泳道关联')
 	}),
 	z.strictObject({
 		type: z.literal('deleteNode'),
-		id: z.string().regex(/\S/).min(1).max(128).describe('待删除节点 ID（将自动级联清理相关连线）')
+		id: nonEmptyShort.describe('待删除节点 ID（将自动级联清理相关连线）')
 	}),
 	z.strictObject({
 		type: z.literal('addEdge'),
-		id: z.string().regex(/\S/).min(1).max(128).optional().describe('临时连线 ID，同批可通过 edgeId 引用'),
-		from: z.string().regex(/\S/).min(1).max(128).describe('起点节点 ID（支持同批 addNode 的临时 ID）'),
-		to: z.string().regex(/\S/).min(1).max(128).describe('终点节点 ID（支持同批 addNode 的临时 ID）'),
+		id: nonEmptyShort.optional().describe('临时连线 ID，同批可通过 edgeId 引用'),
+		from: nonEmptyShort.describe('起点节点 ID（支持同批 addNode 的临时 ID）'),
+		to: nonEmptyShort.describe('终点节点 ID（支持同批 addNode 的临时 ID）'),
 		label: z.string().max(120).optional(),
 		lineStyle: z.enum(['solid', 'dashed']).optional()
 	}),
 	z.strictObject({
 		type: z.literal('updateEdge'),
-		edgeId: z.string().regex(/\S/).min(1).max(128).describe('连线 ID'),
-		from: z.string().regex(/\S/).min(1).max(128).describe('起点节点 ID'),
-		to: z.string().regex(/\S/).min(1).max(128).optional().describe('终点节点 ID'),
+		edgeId: nonEmptyShort.describe('连线 ID'),
+		from: nonEmptyShort.describe('起点节点 ID'),
+		to: nonEmptyShort.optional().describe('终点节点 ID'),
 		label: z.string().max(120).optional(),
 		lineStyle: z.enum(['solid', 'dashed']).optional()
 	}),
 	z.strictObject({
 		type: z.literal('deleteEdge'),
-		edgeId: z.string().regex(/\S/).min(1).max(128).describe('连线 ID'),
-		from: z.string().regex(/\S/).min(1).max(128).describe('起点节点 ID')
+		edgeId: nonEmptyShort.describe('连线 ID'),
+		from: nonEmptyShort.describe('起点节点 ID')
 	}),
 	z.strictObject({
 		type: z.literal('addLane'),
@@ -254,6 +350,13 @@ export const flowchartOperationSchema = z.discriminatedUnion('type', [
 	z.strictObject({
 		type: z.literal('relayout'),
 		direction: flowchartDirectionEnum.optional()
+	}),
+	z.strictObject({
+		type: z.literal('canvasConfig'),
+		id: nonEmptyShort,
+		direction: z.string().regex(/\S/).min(1).max(32).optional(),
+		gloabConfig: gloabConfigSchema.optional(),
+		globalNodeStyle: globalNodeStyleSchema.optional()
 	})
 ])
 
@@ -326,6 +429,7 @@ export const toolInputs = {
 	edit_flowchart: z.strictObject({ ...editFlowchartInputShape, ...edit }),
 	get_diagram: z.strictObject({
 		...getDiagramInputShape, includeTasks: z.boolean().optional(), includeRelations: z.boolean().optional(),
+		include: z.array(z.enum(['base', 'style', 'canvasConfig'])).min(1).max(3).optional(),
 		historyOffset: z.number().int().nonnegative().optional(), rootId: id.optional(), cursor: z.string().max(2048).optional(),
 		fields: z.array(z.enum(['text', 'comment', 'annotation', 'tag', 'isTask', 'taskValue', 'taskProgress', 'taskStatus', 'taskPriority', 'taskStartAt', 'taskDueAt', 'link', 'shape', 'laneId', 'customStyle'])).min(1).optional(),
 		limit: z.number().int().min(1).max(200).optional(), nodeIds: z.array(id).min(1).max(200).optional(),
@@ -340,6 +444,23 @@ export const toolInputs = {
 	list_folders: z.strictObject({ parentId: id.optional(), cursor: z.string().max(2048).optional(), limit: z.number().int().min(1).max(100).optional() }),
 	manage_folder: z.strictObject({ ...manage, name: manage.name.unwrap().max(24).optional(), action: z.enum(['create', 'rename', 'move']), folderId: id.optional() }),
 	manage_diagram: z.strictObject({ ...manage, action: z.enum(['rename', 'move', 'copy']), mindId: id }),
+	manage_sheet: z.strictObject({
+		...write,
+		mindId: id,
+		action: z.enum(['create', 'rename', 'copy', 'reorder', 'delete']),
+		kind: z.enum(['mindmap', 'flowchart']).optional(),
+		name: z.string().trim().min(1).max(64).optional(),
+		structure: nonEmptyShort.optional(),
+		theme: nonEmptyShort.optional(),
+		direction: z.string().regex(/\S/).min(1).max(32).optional(),
+		index: z.number().int().min(0).max(4).optional(),
+		mapId: id.optional(),
+		sourceMapId: id.optional(),
+		mapIds: z.array(id).min(1).max(5).optional(),
+		expectedMetadataRevision: id.optional(),
+		dryRun: z.boolean().optional(),
+		planId: id.optional()
+	}),
 	get_share: z.strictObject({ mindId: id, includeUrl: z.boolean().optional() }),
 	search_nodes: z.strictObject(search),
 	query_tasks: z.strictObject({ ...search, mode: z.enum(['list', 'stats']).optional(), groupBy: z.enum(['status', 'priority', 'mindId']).optional() }),
@@ -393,7 +514,17 @@ export function validateIntent(tool: Tool, input: Record<string, any>) {
 	input.operations?.forEach((op: any, i: number) => {
 		const fields: Record<string, string[]> = { updateNode: ['text', 'shape', 'laneId'], updateEdge: ['to', 'label', 'lineStyle'], updateGroup: ['title', 'nodeIds'] }
 		if (fields[op.type]?.every(key => op[key] === undefined) ||
-			(op.properties && !Object.keys(op.properties).length) || (op.properties?.customStyle && !Object.keys(op.properties.customStyle).length)) fail('operations.' + i, '更新内容不能为空')
+			(op.properties && !Object.keys(op.properties).length) ||
+			(op.properties?.customStyle && !Object.keys(op.properties.customStyle).length)) fail('operations.' + i, '更新内容不能为空')
+		if (op.type === 'canvasConfig') {
+			const hasDirection = op.direction !== undefined
+			const hasGloab = op.gloabConfig && Object.keys(op.gloabConfig).length > 0
+			const hasGlobalStyle = op.globalNodeStyle && Object.keys(op.globalNodeStyle).length > 0
+			if (!hasDirection && !hasGloab && !hasGlobalStyle) fail('operations.' + i, 'canvasConfig 更新内容不能为空')
+		}
+		if (op.properties?.marks !== undefined && op.properties?.marksPatch !== undefined) {
+			fail(`operations.${i}.properties.marksPatch`, 'marks 与 marksPatch 互斥')
+		}
 	})
 	if (tool === 'search_nodes' && !['q', 'mindIds', 'mapIds', 'tags', 'folderId', 'kind', 'task'].some(k => input[k])) fail('q', '请指定检索条件')
 	if (input.live && (input.mindIds?.length !== 1 || input.mapIds?.length !== 1)) fail('live', '实时检索须指定单一画布')
@@ -438,5 +569,33 @@ export function validateIntent(tool: Tool, input: Record<string, any>) {
 		}
 		if (action !== 'create' && !input[target]) fail(target, '缺少目标')
 		if (['create', 'rename'].includes(action) && !input.name) fail('name', '缺少名称')
+	}
+	if (tool === 'manage_sheet') {
+		const { action } = input
+		if (action === 'create') {
+			only('mindId', 'kind', 'name', 'structure', 'theme', 'direction', 'index')
+			if (!input.kind) fail('kind', '创建画布须指定 kind')
+			if (!input.name) fail('name', '创建画布须指定名称')
+			if (input.kind === 'flowchart' && input.structure !== undefined) fail('structure', '流程图画布不支持设置 structure')
+		} else if (action === 'rename') {
+			only('mindId', 'mapId', 'name', 'expectedMetadataRevision')
+			if (!input.mapId) fail('mapId', '重命名画布须指定 mapId')
+			if (!input.name) fail('name', '重命名画布须指定名称')
+			if (!input.expectedMetadataRevision) fail('expectedMetadataRevision', '需要元数据版本')
+		} else if (action === 'copy') {
+			only('mindId', 'sourceMapId', 'name', 'index')
+			if (!input.sourceMapId) fail('sourceMapId', '复制画布须指定 sourceMapId')
+		} else if (action === 'reorder') {
+			only('mindId', 'mapIds', 'expectedMetadataRevision')
+			if (!input.mapIds?.length) fail('mapIds', '排序画布须指定 mapIds')
+			if (new Set(input.mapIds).size !== input.mapIds.length) fail('mapIds', 'mapIds 包含重复项')
+			if (!input.expectedMetadataRevision) fail('expectedMetadataRevision', '需要元数据版本')
+		} else if (action === 'delete') {
+			only('mindId', 'mapId', 'expectedMetadataRevision', 'dryRun', 'planId')
+			if (!input.mapId) fail('mapId', '删除画布须指定 mapId')
+			if (!input.expectedMetadataRevision) fail('expectedMetadataRevision', '需要元数据版本')
+			if (typeof input.dryRun !== 'boolean') fail('dryRun', '删除画布须显式指定 dryRun')
+			if (!!input.planId === input.dryRun) fail('planId', '删除画布须先预演，提交携带 planId')
+		}
 	}
 }
