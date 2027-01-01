@@ -103,4 +103,4 @@ GimiMind 提供 24 套主题家族（每套含 `0`~`5` 六个配色变体，完�
 
 ### V0.3
 
-升级本地包到 0.3.0，按能力开关选择工具。用 gimimind_query_tasks 或 gimimind_search_nodes 定位，在指定画布用 gimimind_get_diagram 复核后再编辑。统计须说明条件、时区、分母和 complete 状态。单次误改先比较 changeId，预演 undoChange。恢复快照或拆分合并仅创建副本。用户确认影响与损失清单后再提交计划。文件只用 fileId，上传下载在账号页完成。用 gimimind_get_job 轮询，扫描件需要 OCR，禁止承诺恢复 PDF 原图。
+升级本地包到 0.3.1，按能力开关选择工具。用 gimimind_query_tasks 或 gimimind_search_nodes 定位，在指定画布用 gimimind_get_diagram 复核后再编辑。统计须说明条件、时区、分母和 complete 状态。单次误改先比较 changeId，预演 undoChange。恢复快照或拆分合并仅创建副本。用户确认影响与损失清单后再提交计划。文件只用 fileId，上传下载在账号页完成。用 gimimind_get_job 轮询，扫描件需要 OCR，禁止承诺恢复 PDF 原图。

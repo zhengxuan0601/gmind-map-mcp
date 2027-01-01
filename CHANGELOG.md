@@ -5,7 +5,11 @@ All notable changes to `@gimimind/mcp-server` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.0] - Unreleased
+## [0.3.1] - 2027-01-01
+
+- Includes the previously unreleased V0.3 implementation and independent review, plus C1 and C2 canvas capabilities.
+- Added capability-discovered canvas specifications, rich-text runs, safe Markdown comments, validated node media, and individually editable annotations, summaries, boundaries and relationships.
+- Added isolated two-instance and browser validation for feature-gated C1/C2 operations, authorization, reversible edits, and backward compatibility. New capabilities remain opt-in.
 
 - Added permission-filtered node search, task filters, statistics and task-aware outlines.
 - Added change and snapshot comparison, conditional undo and previewed composition into new documents.
