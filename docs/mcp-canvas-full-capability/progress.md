@@ -1,9 +1,18 @@
-# GimiMind MCP 画布全能力覆盖 — 实施进展与验收报告（第一期 C1 / 第二期 C2）
+# GimiMind MCP 画布全能力覆盖 — 实施进展与验收报告（第一期 C1 / 第二期 C2 / 第三期 C3）
 
-- **最新更新日期**：2027-01-01
-- **当前实施范围**：第一期（C1，已完成） + **第二期（C2，涵盖 C2A ～ C2F 跨 `gmind-map-front` / `gmind-map-server` / `gmind-map-mcp` 三仓开发、单测与隔离联调）**
-- **当前状态**：**Phase 1（C1）与 Phase 2（C2）全部完成，G-C1 / G-C2 门禁全部通过（已停止于第二期，未启动第三期 C3）**
+- **最新更新日期**：2027-01-02
+- **当前实施范围**：第一期（C1，G-C1 PASS） + 第二期（C2，G-C2 PASS） + **第三期（C3，涵盖 C3A ～ C3F 跨 `gmind-map-front` / `gmind-map-server` / `gmind-map-mcp` 三仓开发、单测与隔离联调）**
+- **当前状态**　G-C1、G-C2、G-C3 均已通过独立审查。三期联合回归已执行完毕，所有者确认个人预上传契约，TC-REG-10 补充真实回归通过；纳入旧泳道生产热修复，445 项标准测试通过，准备补丁版发布。详见[发版前检查](releaseReview.md)与[联合运行证据](evidence/releaseLab.txt)。
 - **生产 / 发布 / Git 状态**：未操作生产环境、未发布包、未提交或推送 Git
+
+---
+
+## 2027-01-02 联合回归与发版前检查
+
+- 三仓标准命令退出 0，M 96/96、S 156/156、F 192/192。打包预览、SSR、ESLint 及六组三仓文件哈希通过。V0.1 原标签、V0.2、V0.3、C1、C2、C3 六次隔离运行末次均通过。一次 PDF 导入预演超时，原时限下随后三次通过，根因未定。
+- 执行 8 种分期组合与 10 个独立开关，130 次禁用探针零业务写入。TC-REG-01 至 09 通过。TC-REG-10 的 45 个文档拒写断言通过。个人令牌有写权限的 Viewer、Outsider 创建自己的图片会话返回 200，与规格列出的 403、404 不同，跨账号完成和引用均被拒。发版前需明确账号与文档权限的验收边界。
+- 修复 S 对 C1/C2 新写操作误报 Viewer 404，以及 F 侧水印初始化回写、图例丢失和切换水印夹带节点色号。补充浏览器、Yjs、旧数据深比较及权限回归。三期 36 项功能用例、同文档导图/行矩阵/列矩阵/流程图、媒体与字段撤销、撤销冲突和双向实时协作通过，Chrome 页面及控制台错误均为 0。
+- tools/list 111,088 B，Catalog 4,057 B。375 节点每批改 10 个节点，20 批中位数 38.32 ms、P95 98.17 ms。混合文档协同新增 42 ms，PNG 153,588 B。变更文件、复跑方式、各投影字节数与限制见[联合报告](releaseReview.md)。
 
 ---
 
@@ -338,4 +347,153 @@
   - F：`eslint` + `exportCanvasSpec.mjs --sync --check` + `node --test`（186/186 通过）+ `npm run build:ssr`（已还原 `src/components.d.ts`）均退出 `0`；
   - 隔离双实例 + 真实 Chrome 实测：`isolatedV02.mjs`（C1/C2 全关，1m16s，exit `0`）、`isolatedCanvasLab.mjs`（C1 开 / C2 关，19s，exit `0`）与升级后 `isolatedCanvasC2Lab.mjs`（C1/C2 全开 + 运行时全关回退，19s，exit `0`，`syncElapsedMs: 42, assetImageResponses: 1, pageErrors: 0, consoleErrors: 0`）全部通过。
 - **G-C2 结论**：**通过（PASS）**。
-- **状态说明**：第二期（C2A ～ C2F）通过独立审查与关口验收，准予封板第二期，已停止于第二期，**未启动第三期（C3）**，未操作生产环境、未发布包、未提交或推送 Git。
+- **状态说明**：第二期（C2A ～ C2F）通过独立审查与关口验收，作为第三期（C3）前置基准。
+
+---
+
+# 第三期（C3）实施进展与验收报告（2027-01-01 · G-C3 PASS）
+
+> 第一至六节保留开发自验的历史记录。区块迁移、校验边界、Viewer 权限和大画布计数以第七节及[独立审查报告](phase3Review.md)为准。
+
+- **实施日期**：2027-01-01
+- **前置门禁核验**：已核对 `progress.md` 与 `phase2Review.md` 中第一期（G-C1）与第二期（G-C2）均为 **PASS** 后再推进第三期（C3A ～ C3F）。
+- **范围与红线边界**：仅实施 C3A ～ C3F；完成后停在第三期，未执行文档中其他独立审查/联合评审提示词；未操作生产环境、未发布包、未提交或推送 Git。
+
+---
+
+## 一、核心红线核查结果（C3）
+
+| 红线要求 | 验证结果 | 证据 |
+| --- | --- | --- |
+| 1. 独立开关（`canvasC3FreeTopic`、`canvasC3Container`、`canvasC3FlowchartFull`）默认全 `false`，开关关闭时 V0.1/V0.2/V0.3、C1、C2 行为零变化 | **通过** | `S/src/environments/index.ts` 与 `open-contract.ts` 新增三组独立开关且默认全 `false`；`M/src/client/apiClient.ts` 对齐客户端 fail-closed 校验。开关全关时 `isolatedV02.mjs`（exit `0`，1m17s）、`isolatedCanvasLab.mjs`（exit `0`，22s）、`isolatedCanvasC2Lab.mjs`（exit `0`，21s）全部零回归通过；`isolatedCanvasC3Lab.mjs` 验证开关关闭及运行时回滚后所有 C3 操作与 `include=['geometry'|'containers']` 均返回 `400 FEATURE_UNAVAILABLE` 且零写入。 |
+| 2. 既有流程图操作 100% 向后兼容 | **通过** | `TC-REG-09`（含单测与 C3 关闭/开启双阶段隔离实测）验证既有 13 项流程图操作（`addNode`/`updateNode`/`deleteNode`/`addEdge`/`updateEdge`/`deleteEdge`/`addLane`/`renameLane`/`deleteLane`/`addGroup`/`updateGroup`/`deleteGroup`/`relayout`）保持原协议与单泳池无 `poolId` 兼容语义不变。 |
+| 3. 几何数值严格有限数与合理范围校验，禁止 `NaN`/`Infinity` 或超大尺寸破坏 SVG 渲染 | **通过** | `S/src/module/open/spec/canvas-c3-validator.ts` 实现统一 `validateFiniteNumber`、`validatePos`（`[-50000, 50000]`）、`validateBounds`（宽/高 `[8, 10000]`）与 `normalizeRotation360`（归一化 `[0, 360)`，角度超范围/非有限数均拒）；M/S 双向拦截 `NaN`、`Infinity`、负宽/负高、超大坐标（返回 `400 INVALID_ARGUMENT` / `ZodError`）。 |
+| 4. 不污染网页端 AI 聊天契约；Tool Input Schema 体积继续严控在 120 KiB 内 | **通过** | `git diff` 核验 `S/src/module/ai/ai-editor-contract.ts` 与 `F/src/pages/mind-map/utils/ai/aiEditorContract.ts` 零改动；通过复用共享 Zod 对象定义，实跑 `tools/list`（26 个工具）序列化体积为 **111,088 bytes（< 120 KiB）**。 |
+
+---
+
+## 二、模块实施状态（C3A ～ C3F）
+
+| 模块 | 状态 | 核心实现摘要 |
+| --- | --- | --- |
+| **C3A** 自由主题完整生命周期与 `childrenLayout` ↔ `skeleton` 互转 | **完成** | 在 `S/src/module/open/engines/server-mind-op.engine.ts` 与 `canvas-c3-validator.ts` 实现 `addFreeTopic`、`updateFreeTopic`、`detachToFreeTopic`、`attachFreeTopic`；严格对齐前端 `F/src/pages/mind-map/config/layout/structureOptions.js` 的局部 `childrenLayout` 与自由主题 `skeleton` 互转规则（支持 `direction`、绝对坐标 `pos` 与全量 `properties`）；支持 `dryRun + planId` 预演及 `restore_history` 无损撤销。 |
+| **C3B** 导图/流程图统一 `CanvasArea` 与矩阵图 `matrixHeader` | **完成** | 在 `server-mind-op.engine.ts` 与 `server-flowchart.engine.ts` 统一实现 `addCanvasArea`、`updateCanvasArea`、`deleteCanvasArea`（含 `title`/`bounds`/`nodeIds`/`zIndex`/`layerAction` 与 6 项区域样式，圆角对齐 `canvasSpec.json` 含 `24`，层级重排完全对齐前端 `canvasArea.js` `reorderLayerItems`）；实现矩阵图 `matrixHeader`（`insertBefore`/`insertAfter`/`rename`/`movePrev`/`moveNext`/`delete`），对非矩阵导图或删除最后一行/列返回 `400 INVALID_MATRIX_OPERATION`，删除强制 `dryRun + planId` 并可无损撤销。 |
+| **C3C** 流程图全量节点几何/样式/富内容与连线高级操作 | **完成** | 扩展 `edit_flowchart` 的 `addNode`/`updateNode` 支持 `pos`/`width`/`height`/`rotation`（归一化 `[0, 360)` 写入 `customStyle.flowchartRotation`）/`zIndex`/`layerAction`、17 项全量流程图节点样式、`'text'`/`'title'` 预设，以及复用 `applyNodeProperties` 的 C1/C2 富内容（`textRuns`/`comment`/`commentMarkdown`/`annotation`/`tag`/`tagLayout`/`link`/`topiclink`/`marks`/`isTask` 任务字段/`latex`/`image`）；新增 `duplicateNode` 与 `copyNodeStyle`；扩展 `addEdge`/`updateEdge` 支持全量连线样式、显式 `sourcePort`/`targetPort` 与控制点 `sourceController`/`targetController`，新增 `reverseEdge`、`resetEdgeRoute`、`deleteStepAndReconnect`（强制预演且保留/合并两端标签）。 |
+| **C3D** 流程图区块节点 `compartmentBlock` | **完成** | 在 `server-flowchart.engine.ts` 实现 `addCompartmentNode`（支持 `sysmlBlock`/`default` 预设、构造型 `stereotype` 与分组/行结构）与 `updateCompartment`（`addSection`/`updateSection`/`moveSection`/`deleteSection`、行高 `height`、局部 `textRuns` 及严格对齐前端 `compartmentBlock.js` 的 13 项 `compartmentRowStyleFields` 行样式）；对非区块节点调用返回 `400 INVALID_COMPARTMENT_OPERATION`；实测 Chrome 加载后由前端 `migrateCompartmentBlocks` 无错渲染。 |
+| **C3E** 多泳池与泳道完整编辑 | **完成** | 实现 `addPool`（自动错位防重叠、支持 `vertical`/`horizontal` 方向与 `compartmentPool` 类型映射、18 项泳池样式）、`updatePool`、`deletePool`（强制预演，解绑成员 `swimlaneId` 而不删节点）、`updateLane`（支持 `size`/`collapsed` 与严格对齐前端 `SwimlaneStyle.vue`/`drawSwimlanes.js` 扁平存储于泳道对象的 10 项泳道样式）、`reorderLanes`（联动计算并重排成员节点坐标）；扩展兼容旧 `addLane` 支持 `poolId`/`index`/`size`，多泳池场景省略 `poolId` 明确报错。 |
+| **C3F** 分组投影、差异摘要、精确撤销与 `largeEdit` 分级放开 | **完成** | 扩展 `get_diagram(include=['geometry', 'containers'])` 输出节点几何/旋转/`zIndex`/`compartmentBlock` 与顶层 `containers`（`canvasAreas`、`swimlanes`、`matrix`），默认不传 `include` 时与旧输出 100% 兼容，超 126 KiB 自动分页且计入 `extraTopLevel` 字节预算；扩展 `compareMaps` 覆盖容器/泳池/几何/区块差异；补齐 `open-patch` 对 `swimlanes`/`matrix` 撤销的引用完整性校验；落地 `largeEdit` 分级策略（`largeEdit && (flow ? canvasC3FlowchartFull : canvasC1Node)` 时超限画布允许单批 ≤50 操作、净增节点 ≤20、流程图净增连线 ≤40、禁用全图重排/结构切换；C1/C3 开关均关时保持旧 V0.2/V0.3 行为不变）。 |
+
+---
+
+## 三、变更与新增文件清单（C3）
+
+### 1. 前端仓 `D:\projects\gmind-map-front`（F）
+- 新增：`tests/c3.json`
+- 新增：`tests/canvasC3Containers.test.mjs`
+- 说明：前端既有画布引擎（`yjsSheet.js`、`canvasArea.js`、`matrix.js`、`compartmentBlock.js`、`compartmentPool.js`、`swimlane.js`、`flowchartRotation.js`、`structureOptions.js`）已原生完整支持本期持久结构，生产代码零改动。
+- 核对零改动：`src/pages/mind-map/utils/ai/aiEditorContract.ts`、`src/components.d.ts`
+
+### 2. 服务端仓 `D:\projects\gmind-map-server`（S）
+- 新增：`src/module/open/spec/canvas-c3-validator.ts`
+- 新增：`test/open/c3.json`
+- 新增：`test/open/canvas-c3.spec.ts`
+- 修改：`src/environments/index.ts`
+- 修改：`src/module/open/dto/tool-inputs.ts`
+- 修改：`src/module/open/engines/server-flowchart.engine.ts`
+- 修改：`src/module/open/engines/server-mind-op.engine.ts`
+- 修改：`src/module/open/open-content.ts`
+- 修改：`src/module/open/open-contract.ts`
+- 修改：`src/module/open/open-edit.service.ts`
+- 修改：`src/module/open/open-patch.ts`
+- 修改：`src/module/open/open-workspace.service.ts`
+- 修改：`src/module/open/spec/canvas-c1-validator.ts`
+- 修改：`src/module/open/spec/canvas-c2-validator.ts`
+- 修改：`src/module/open/spec/canvas-spec.service.ts`
+- 修改：`test/open/v02Lab.ts`
+- 核对零改动：`src/module/ai/ai-editor-contract.ts`
+
+### 3. MCP 仓 `D:\projects\gmind-map-mcp`（M）
+- 新增：`tests/fixtures/c3.json`
+- 新增：`tests/canvasC3.test.ts`
+- 新增：`tests/isolatedCanvasC3Lab.mjs`
+- 修改：`src/client/apiClient.ts`
+- 修改：`src/tools/schemas.ts`
+- 修改：`docs/mcp-canvas-full-capability/progress.md`
+
+---
+
+## 四、三仓产物一致性哈希证据（C3）
+
+| 产物 | SHA-256 校验值 | 涉及路径 |
+| --- | --- | --- |
+| `canvasSpec.json`（文件 SHA-256） | `9BDDBDBAD628D416FFE80CD9FB2A9743F7F966BA6C4ED3626526F66CEAD99521` | F `src/pages/mind-map/config/canvasSpec.json`、S `src/module/open/spec/canvasSpec.json`、M `src/catalog/canvasSpec.json`（三仓完全一致） |
+| `c1.json`（三仓测试夹具 SHA-256） | `AE681711B8A999B350A5EAB4FAEA5A7CF6557C3263A6CE49ADC22AB33FE7A387` | M `tests/fixtures/c1.json`、S `test/open/c1.json`、F `tests/c1.json`（三仓完全一致） |
+| `c2.json`（三仓测试夹具 SHA-256） | `8C90770EF23359319A74D3F65431F7399A99F2C991A142745D6410BDA63CDDA7` | M `tests/fixtures/c2.json`、S `test/open/c2.json`、F `tests/c2.json`（三仓完全一致） |
+| `c3.json`（三仓测试夹具 SHA-256） | `2AC0F5EDD83E6260B575D72830205271B927A0AFBC1AA4853A314A59571285F3` | M `tests/fixtures/c3.json`、S `test/open/c3.json`、F `tests/c3.json`（三仓完全一致） |
+
+---
+
+## 五、执行命令与实测结果（C3）
+
+### 1. 三仓回归与构建（`contracts.md` §7）
+
+| 仓库 | 执行命令 | 退出码 | 实际结果 |
+| --- | --- | --- | --- |
+| **M** | `npm run check`（`tsc --noEmit` + `vitest run` + `tsup`） | `0` | 11 个测试文件、**96/96 用例通过**；`dist/index.js`（455.34 KB）、`dist/server/http.js`（392.91 KB）构建成功 |
+| **M** | `npm pack --dry-run` | `0` | 打包校验通过（12 个文件，压缩包 155.0 kB） |
+| **S** | `node node_modules/typescript/bin/tsc --noEmit --incremental false` | `0` | 零类型错误 |
+| **S** | `node node_modules/jest/bin/jest.js --runInBand` | `0` | 17 个测试套件、**155/155 用例通过**（17.51 s） |
+| **F** | `node .\node_modules\eslint\bin\eslint.js src --ext .vue` | `0` | 零错误、零告警 |
+| **F** | `node scripts/exportCanvasSpec.mjs --sync --check` | `0` | `canvasSpec.json verified (3 files, sha256=12d78351fba659480c88a4c1ae8855d5d21f10ff9cf961db3a6e4d6c4baa2e21)` |
+| **F** | `node --test --test-concurrency=1 (Get-ChildItem tests/*.test.mjs).FullName` | `0` | **191/191 用例通过**（0 fail，含新增 `canvasC3Containers.test.mjs` 5 项 Vite SSR 对齐单测） |
+| **F** | `npm run build:ssr` | `0` | `dist/client` 与 `dist/server` 构建成功（已还原 Vite 自动改动的 `src/components.d.ts` 至零 diff） |
+| **三仓** | UTF-8 无 BOM / LF / `git diff --check` / `docs/` 根目录核查 | `0` | 三仓所有变更文件均 `badEncoding: NONE`、`docs/` 根目录仅含 `README.md`、`git diff --check` 无输出 |
+
+### 2. 三仓隔离环境 E2E 与 L3 浏览器实测
+
+| 套件 | 执行命令 | 退出码 | 实际结果摘要 |
+| --- | --- | --- | --- |
+| **V0.1/V0.2 既有全量回归（C1/C2/C3 全关）** | `node tests/isolatedV02.mjs <lab> D:\projects\gmind-map-server D:\projects\gmind-map-front\dist\client <mysqld> <redis> <chrome>` | `0`（1m17s） | 双 Nest 实例 + Stdio/HTTP MCP + 旧版 0.1.0 客户端 + Chrome 实时协作 + PNG 导出 + 回滚校验 **全部通过** |
+| **C1 全能力隔离回归（C1 开 / C2/C3 关）** | `node tests/isolatedCanvasLab.mjs <lab> D:\projects\gmind-map-server D:\projects\gmind-map-front\dist\client <mysqld> <redis> <chrome>` | `0`（22s） | `TC-REG-01` ～ `TC-REG-05`、`TC-REG-10`、`TC-C1-01` ～ `TC-C1-12` 及 L3 真实 Chrome 渲染（`pageErrors: 0, consoleErrors: 0`）**全部通过** |
+| **C2 全能力隔离回归（C1/C2 开 / C3 关）** | `node tests/isolatedCanvasC2Lab.mjs <lab> D:\projects\gmind-map-server D:\projects\gmind-map-front\dist\client <mysqld> <redis> <chrome>` | `0`（21s） | `TC-REG-01` ～ `TC-REG-03`、`TC-REG-05` ～ `TC-REG-08`、`TC-REG-10`、`TC-C2-01` ～ `TC-C2-12` 及 L3 浏览器渲染（`syncElapsedMs: 41, pageErrors: 0, consoleErrors: 0`）**全部通过** |
+| **C3 全能力隔离联调 + L3 三画布 Chrome 渲染 + PNG 导出 + 运行时回滚** | `node tests/isolatedCanvasC3Lab.mjs <lab> D:\projects\gmind-map-server D:\projects\gmind-map-front\dist\client <mysqld> <redis> <chrome>` | `0`（23s） | `TC-REG-01` ～ `TC-REG-03`、`TC-REG-05`、`TC-REG-09`、`TC-REG-10`、`TC-C3-01` ～ `TC-C3-12`、三画布（导图/矩阵/流程图）L3 真实 Chrome 渲染（`liveSyncMs: 70, assetImg200: 1, pngBytes: 144664, pageErrors: 0, consoleErrors: 0`）与运行时关闭 C3 开关回滚 **全部通过** |
+
+---
+
+## 六、第三期验收用例追踪矩阵（`TC-C3-01` ～ `TC-C3-12` & `TC-REG`）
+
+| 用例编号 | 覆盖层级 | 结果 | 实测证据 |
+| --- | --- | --- | --- |
+| `TC-REG-01` | L1 / L2 | **PASS** | `capabilities.features` 三个 C3 开关默认均为 `false`；`isolatedV02.mjs`、`isolatedCanvasLab.mjs`、`isolatedCanvasC2Lab.mjs` 全量零回归通过 |
+| `TC-REG-02` | L1 / L2 | **PASS** | C3 开关关闭及运行时回滚后，`include=['geometry'|'containers']`、`addFreeTopic`、`addCanvasArea`、`matrixHeader`、`addCompartmentNode`、`addPool`、流程图几何/旋转/连线路由等全部返回 `400 FEATURE_UNAVAILABLE` 且零写入 |
+| `TC-REG-03` | L2 | **PASS** | 旧路径 `/api/v1/open/*` 拦截 C3 操作并返回 `FEATURE_UNAVAILABLE`，既有接口零变化 |
+| `TC-REG-04` | L1 | **PASS** | `S/src/module/ai/ai-editor-contract.ts` 与 `F/src/pages/mind-map/utils/ai/aiEditorContract.ts` `git diff` 为空 |
+| `TC-REG-05` | L1 / L2 | **PASS** | 实跑 `tools/list`（26 个工具）JSON Schema 体积 **111,088 bytes（< 120 KiB）** |
+| `TC-REG-09` | L1 / L2 | **PASS** | C3 开关关闭与开启双阶段均验证 13 项既有流程图操作（`addNode`/`updateNode`/`deleteNode`/`addEdge`/`updateEdge`/`deleteEdge`/`addLane`/`renameLane`/`deleteLane`/`addGroup`/`updateGroup`/`deleteGroup`/`relayout`）100% 向后兼容 |
+| `TC-REG-10` | L2 | **PASS** | C3 权限矩阵与跨实例协作实测：ReadOnlyToken `200` 读 / `403` 写、Viewer `200` 读 / `404` 写、Outsider `404`、Revoked `401`、ShareOnly `403`、Editor 经 HTTP MCP（实例 B）写 `200` |
+| `TC-C3-01` | L1 / L2 / L3 | **PASS** | `addFreeTopic` 创建自由主题并添加子主题、`updateFreeTopic` 修改坐标/局部骨架/方向，经 `include=['geometry']` 完整读回；非法 `NaN`/超范围坐标返回 `ZodError`/`400 INVALID_ARGUMENT` |
+| `TC-C3-02` | L1 / L2 | **PASS** | `detachToFreeTopic` 按前端 `structureOptions.js` 规则将局部 `childrenLayout` 转为自由主题 `skeleton`，`attachFreeTopic` 逆向挂回主树并恢复 `childrenLayout`；单步 `restore_history(undoChange)` 精确撤销 |
+| `TC-C3-03` | L1 / L2 / L3 | **PASS** | 导图与流程图统一 `addCanvasArea`/`updateCanvasArea`（含 6 项区域样式、`strokeStyle: 'dashed-dot'`、`isAnimated: true`、圆角 `24`、`layerAction` 重排），`deleteCanvasArea` 强制 `409 PREVIEW_REQUIRED` 并经预演提交后由 `undoChange` 完整恢复 |
+| `TC-C3-04` | L1 / L2 / L3 | **PASS** | 矩阵图 `matrixHeader` 全套 `insertBefore`/`insertAfter`/`rename`/`movePrev`/`moveNext`/`delete`（强制预演与无损撤销）通过；非矩阵导图调用及删除最后一个表头均返回 `400 INVALID_MATRIX_OPERATION` |
+| `TC-C3-05` | L1 / L2 / L3 | **PASS** | 流程图单节点 `pos`/`width`/`height`/`rotation`（`-315` 归一化为 `45°`，`405` 拒绝）、`zIndex`/`layerAction`、17 项完整样式、`'text'`/`'title'` 预设、`duplicateNode` 与 `copyNodeStyle` 全部通过；超限几何与非法角度被拦 |
+| `TC-C3-06` | L1 / L2 / L3 | **PASS** | 流程图节点复用 C1/C2 富内容（`textRuns`、`commentMarkdown`、`annotation`、`tag`/`tagLayout`、`marks`、任务、`latex`、本地上传 PNG `image`），浏览器加载资产返回 HTTP `200` 且 KaTeX/图片正常渲染 |
+| `TC-C3-07` | L1 / L2 / L3 | **PASS** | 流程图连线全样式、显式端口（`sourcePort`/`targetPort`）、控制点（`sourceController`/`targetController`）、`reverseEdge`、`resetEdgeRoute` 与 `deleteStepAndReconnect`（强制预演、合并上下游标签与单步撤销恢复）全部通过 |
+| `TC-C3-08` | L1 / L2 / L3 | **PASS** | `addCompartmentNode(preset='sysmlBlock')` 与 `updateCompartment` 分组/行增删改排、行高与 13 项 `compartmentRowStyleFields` 样式持久化；对非区块节点调用返回 `400 INVALID_COMPARTMENT_OPERATION`；Chrome 渲染无报错 |
+| `TC-C3-09` | L1 / L2 / L3 | **PASS** | 多泳池 `addPool`/`updatePool`/`deletePool`（强制预演，解绑成员不删节点且无损撤销）、`updateLane`（扁平存储 10 项泳道样式 + `collapsed`）、`reorderLanes`（重排泳道与成员坐标）及扩展 `addLane(poolId/index/size)` 全部通过；多泳池省略 `poolId` 明确拒错 |
+| `TC-C3-10` | L1 / L2 | **PASS** | `get_diagram(include=['geometry', 'containers'])` 精确投影容器与几何且默认不传 `include` 零冗余；密集多泳池+多区域+25 节点长备注文档触发 126 KiB 自适应分页（`page1Nodes: 6, page2Nodes: 9`，单页 ≤ 131,072 bytes） |
+| `TC-C3-11` | L1 / L2 | **PASS** | 350 个子节点的超限导图（含根 351）允许 10 条样式/备注 + 5 条增量新增（`nodeCount: 356`）；单批 51 操作拒 `413 RESULT_TOO_LARGE`；单批净增 21 节点拒 `422 UNSUPPORTED_CONTENT`；150 节点超限流程图 `autoRelayout=true` 拒 `413 RESULT_TOO_LARGE` |
+| `TC-C3-12` | L2 / L3 | **PASS** | 真实 Chrome 依次渲染 Sheet 1（自由主题 + 动画区域 + 富文本）、Sheet 2（矩阵表头变更）、Sheet 3（双泳池 + 区块池 `pools: 3` + `areas: 1` + 旋转 `rotate(45, 400, 148)` + LaTeX + 上传图片 `assetImg200: 1` + 动画连线）；实时 Yjs 协同同步耗时 **70ms**；Sheet 3 PNG 导出 **144,664 bytes**；全程 **`pageErrors: 0, consoleErrors: 0`** |
+
+---
+
+## 七、独立审查与 G-C3 结论
+
+**2027-01-01 · G-C3 PASS**。复现与变更位置见[审查报告](phase3Review.md)，末次独立运行的[证据摘录](evidence/phase3Lab.txt)已归档。
+
+- 修复复制、泳池自动定位和成员位移、表头局部更新、区域自动外扩产生的非法几何。非法输入均被拒绝，拒绝前后业务数据、Yjs、变更、补丁、回执、历史与广播计数一致。
+- 修复单独反转后版本冲突。反转和删步接回分别预演、提交、撤销，恢复完整节点树、连线及容器。区块保留稳定 ID，Chrome 拖拽后仍可按原行 ID 协同编辑。
+- 三个 C3 开关初始关闭及运行时回退，各 28 组调用返回 `FEATURE_UNAVAILABLE`。新写操作对可读的 Viewer 返回 403，旧写操作保留 404。单泳池无 `poolId` 新增泳道在开关两态均通过。
+- 350 节点含根，先改 10 个节点并新增 5 个，再以 50 个操作净增 20 个，读回 375。51 个操作、净增 21、整图结构切换及超限流程图全图重排均拒绝。
+- Chrome 复测两个泳池、独立区块 2 组 3 行、折叠泳道宽 36、45° 图片任务节点及带箭头的动画虚线。协同新增 42 ms，PNG 153,618 字节，页面与控制台错误各 0。自由主题实时挂回后 3 个节点坐标偏差均小于 1 px。
+- 三仓标准回归全部退出 0，M 96/96、S 156/156、F 191/191。V0.1/V0.2、V0.3、C1、C2、C3 隔离套件均通过。V0.3 使用临时 PDF 解析依赖，修复了 Chrome 拆字造成的中文导入回归。
+- **操作边界确认**：未操作生产环境、未发布任何 npm 包、未执行任何 `git commit` 或 `git push`。

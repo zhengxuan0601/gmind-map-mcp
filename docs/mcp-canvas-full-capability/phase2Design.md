@@ -74,6 +74,7 @@
   - 沿用现有账号页上传与授权宿主分块 `PUT /files/:id/parts/:part` + `POST /files/:id/finish`。
   - `finish` 校验文件魔数（Magic Bytes）与声明 `format` 一致，使用无外部执行的轻量头解析读取真实像素 `naturalWidth / naturalHeight`（上限 `4096×4096`），转存至项目既有受控对象存储/图片服务并返回稳定 `assetId`（与上传用户绑定）。
 - 权限隔离：引用 `assetId` 时校验该资产归属当前操作者（或已挂在当前画布中），防止跨账号枚举窃取他人图片。
+- 2027-01-02 所有者确认：保持个人账号级预上传，目标导图的写权限在绑定图片时校验；非文档绑定的上传会话仍须有效令牌、mind:write 和资产归属。
 
 ### 3. 节点图片写入契约（`properties.image`）
 

@@ -1,0 +1,58 @@
+20261230_open_v02.sql migration ms 27
+20261230_open_v02_map_ids.sql migration ms 43
+20261231_open_v03.sql migration ms 59
+C3 disabled, no persisted changes or broadcasts: 28
+TC-REG-01, TC-REG-02, TC-REG-03, TC-REG-09 (C3 OFF) PASS
+THREE-REPO SHA256 VERIFIED: {
+  canvasSpec: '9bddbdbad628d416ffe80cd9fb2a9743f7f966ba6c4ed3626526f66cead99521',
+  c3Fixture: '2ac0f5edd83e6260b575d72830205271b927a0afbc1aa4853a314a59571285f3'
+}
+TC-REG-09: legacy addLane without poolId, C3 on, one pool / two lanes
+TC-REG-05 PASS: { toolCount: 26, schemaBytes: 111088 }
+TC-C3-01 & TC-C3-02 PASS
+TC-C3-03 PASS
+TC-C3-04 PASS
+Invalid geometry/matrix/compartment: DB, Yjs, logs, receipts, patches and broadcasts unchanged
+Yjs preview and undo exact: reverseEdge, deleteStepAndReconnect
+TC-C3-05, TC-C3-06, TC-C3-07, TC-C3-08, TC-C3-09 PASS
+TC-C3-10 PASS: { page1Nodes: 6, page2Nodes: 9 }
+TC-REG-10 PASS (cross-instance HTTP MCP Editor=200, ReadOnly=403/200, Viewer=403/200, legacy Viewer=404, Outsider=404, Revoked=401, ShareOnly=403)
+TC-C3-11 PASS: 350 -> 355 -> 375; rejected structure, 51, +21, autoRelayout
+Reattached branch and children bounds [
+  [ 873.99853515625, 373.20001220703125, 130, 63.399993896484375 ],
+  [
+    844.8427734375,
+    440.6000061035156,
+    85.537109375,
+    34.199981689453125
+  ],
+  [
+    946.3798828125,
+    440.6000061035156,
+    88.01171875,
+    34.199981689453125
+  ]
+]
+Live detach/attach: three SVG positions restored within 1px
+Chrome matrix-row and single-header matrix-column rendered
+SVG details {
+  collapsedWidth: '36',
+  laneFill: '#eff6ff',
+  header: true,
+  sections: 5,
+  styledRow: true,
+  task: true,
+  image: true,
+  animated: true,
+  dash: '10, 5',
+  arrow: true
+}
+Chrome drag persisted 流程启动 { x: 90, y: 155 }
+Chrome drag persisted OrderEntity { x: 52, y: 400 }
+Chrome drag -> conflict -> reread -> row edit -> replay PASS
+Large mindmap in Chrome: styled node and both batches visible
+TC-C3-12 & L3 CHROME + PNG EXPORT PASS: {"s1Metrics":{"hasCanvasAreas":true,"hasFreeTopicText":true,"hasFreeChildText":true,"hasOutBorder":true},"s2Metrics":{"hasRenamedHeader":true,"hasRowCell":true},"s3Metrics":{"pools":2,"areas":1,"hasRotated45":true,"hasCompText":true,"hasLatex":true,"hasRelations":true,"transform":"rotate(45, 400, 148)"},"liveSyncMs":42,"assetImg200":1,"pngBytes":153618,"pageErrors":0,"consoleErrors":0}
+C3 disabled, no persisted changes or broadcasts: 28
+RUNTIME C3 SWITCH-OFF ROLLBACK PASS
+ALL C3 ISOLATED LAB CHECKS PASSED (TC-REG-01..03, 05, 09, 10, TC-C3-01..12, L3 Chrome + PNG)
+2027-01-01T13:56:41.948001Z 0 [System] [MY-010910] [Server] D:/development_tools/mysql/bin/mysqld.exe: Shutdown complete (mysqld 8.0.41)  MySQL Community Server - GPL.

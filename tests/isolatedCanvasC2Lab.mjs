@@ -180,18 +180,18 @@ async function uploadImageBytes (inst, token, format, bytes, expectFinishStatus 
 }
 
 async function run () {
-	if (existsSync(lab)) rmSync(lab, { recursive: true, force: true })
-	mkdirSync(lab, { recursive: true })
 	const initProc = start(mysqlBin, ['--no-defaults', '--initialize-insecure', '--datadir=' + directory])
 	assert.equal((await once(initProc, 'exit'))[0], 0)
 	start(redisBin, ['--bind', host, '--port', String(port + 1), '--requirepass', secret, '--save', '', '--appendonly', 'no'])
-	const sqlProc = start(mysqlBin, ['--no-defaults', '--console', '--datadir=' + directory, '--bind-address=' + host, '--mysqlx=0', '--port=' + port])
+	sqlProc = start(mysqlBin, ['--no-defaults', '--console', '--datadir=' + directory, '--bind-address=' + host, '--mysqlx=0', '--port=' + port])
 	for (let i = 0; i < 60; i++) {
 		await delay(250)
 		if (sqlProc.exitCode !== null) throw Error('mysqld failed to start')
 		try { conn = await mysql.createConnection({ host, port, user: 'root' }); break } catch {}
 	}
 	assert.ok(conn, 'Failed to connect to isolated MySQL')
+	assert.equal(resolve((await conn.query('SELECT @@datadir AS dir'))[0][0].dir).toLowerCase(), directory.toLowerCase())
+	verifiedDatabase = true
 	redis = new Redis({ host, port: port + 1, password: secret })
 	const query = async (sql, args) => (await conn.query(sql, args))[0]
 	await query(`CREATE DATABASE ${database} CHARACTER SET utf8mb4`)
@@ -713,6 +713,10 @@ async function run () {
 	assert.equal(legRename.changes.updatedNodes, 1)
 	assert.equal(legRename.changes.items.length, 1)
 	assert.equal(legRename.changes.items[0].id, 'leg_c')
+	const [{ legacyNode }] = await query("SELECT JSON_EXTRACT(mind_json, '$[0].rootTopic.children[0]') AS legacyNode FROM mind WHERE id='legacyc2'")
+	for (const key of ['comment', 'targetSummarys', 'outBorder']) {
+		assert.deepEqual(legacyNode[key], legacyMindJson[0].rootTopic.children[0][key])
+	}
 	// Upgrade legacy summary & outBorder via legacy: IDs and confirm undo restores original legacy overlays
 	const legUpgrade = await own('edit_mindmap', {
 		mindId: 'legacyc2', mapId: 'legacy_map', expectedRevision: legRename.revision,
@@ -749,13 +753,13 @@ async function run () {
 	assert.equal(legacyOv.overlays.outBorders[0].outBorderId, 'legacy:task')
 	console.log('TC-REG-06 & TC-REG-07 PASS: historical WangEditor/legacy-id document lossless edit & legacy summary/outBorder syntax verified')
 
-	// TC-REG-10: Role permission matrix on C2 endpoints (Outsider 404, Viewer 404, ReadOnlyToken 403, ShareOnly 403, Revoked 401, Editor 200 via HTTP MCP on instance B)
+	// TC-REG-10: Role permission matrix on C2 endpoints (Outsider 404, Viewer 403, ReadOnlyToken 403, ShareOnly 403, Revoked 401, Editor 200 via HTTP MCP on instance B)
 	const c2EditPayload = {
 		contractVersion: 2, requestId: randomUUID(), mapId: 'first', expectedRevision: oldRelDone.revision,
 		operations: [{ type: 'updateAnnotation', id: 'task', text: '协作者标注', style: c2.annotationStyle }]
 	}
 	await api(a, other, 'v2/minds/mixed/operations', { ...c2EditPayload, requestId: randomUUID() }, 404)
-	await api(a, reader, 'v2/minds/mixed/operations', { ...c2EditPayload, requestId: randomUUID() }, 404)
+	await api(a, reader, 'v2/minds/mixed/operations', { ...c2EditPayload, requestId: randomUUID() }, 403)
 	await api(a, readOnly, 'v2/minds/mixed/operations', { ...c2EditPayload, requestId: randomUUID() }, 403)
 	await api(a, readOnly, 'v2/files', { contractVersion: 2, requestId: randomUUID(), purpose: 'image', format: 'png', size: 128 }, 403)
 	const roRead = await api(a, readOnly, `minds/${mindId}/outline?mapId=${mapId}&include=${encodeURIComponent(JSON.stringify(['richText', 'media', 'overlays']))}`, null, 200)
@@ -1003,13 +1007,25 @@ async function run () {
 	console.log('ALL C2 ISOLATED LAB CHECKS PASSED (TC-REG-01..03, 05..08, 10, TC-C2-01..12, L3 Chrome)')
 }
 
+let sqlProc, verifiedDatabase = false
+mkdirSync(lab)
 try {
 	await run()
 } finally {
 	await browser?.close().catch(() => undefined)
 	for (const client of clients) await client.close().catch(() => undefined)
 	await new Promise(resolveClose => httpServer ? httpServer.close(() => resolveClose()) : resolveClose())
+	await Promise.all(processes.filter(proc => proc.connected).map(async proc => {
+		const exited = once(proc, 'exit')
+		proc.send('close')
+		await Promise.race([exited, delay(3000, undefined, { ref: false })])
+	}))
 	await redis?.quit().catch(() => undefined)
+	if (verifiedDatabase) {
+		// On Windows the launcher may own a separate mysqld process.
+		await conn.query('SHUTDOWN').catch(() => undefined)
+		if (sqlProc.exitCode === null) await Promise.race([once(sqlProc, 'exit'), delay(5000, undefined, { ref: false })])
+	}
 	await conn?.end().catch(() => undefined)
 	for (const proc of processes) {
 		try { proc.kill() } catch {}

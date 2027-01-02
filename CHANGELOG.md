@@ -5,6 +5,12 @@ All notable changes to `@gimimind/mcp-server` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2] - 2027-01-02
+
+- Added C3 free topics, canvas areas, matrix and flowchart containers, full geometry and line editing with capability discovery.
+- Verified C1–C3 compatibility, collaboration, exact undo, and disabled-feature rollback. Preserved account-scoped image upload while enforcing target-document write permission and asset ownership.
+- Preserved the legacy flat swimlane indexing hotfix. Large edits and PDF instability remain separate deployment risks.
+
 ## [0.3.1] - 2027-01-01
 
 - Includes the previously unreleased V0.3 implementation and independent review, plus C1 and C2 canvas capabilities.

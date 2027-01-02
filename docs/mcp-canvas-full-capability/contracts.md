@@ -135,6 +135,7 @@
 3. **媒体资产边界（C2）**：
    - 内置贴纸/插画：只接受 `assetKey`（例如 `sticker:business/target`、`illustration:productivity/computer`），服务端查 Spec 映射白名单 URL 与默认宽高。
    - 本地上传图片：复用 V0.3 `open_file` + `prepare_file(purpose: 'image')`，支持 `png / jpeg / webp / gif`，单图上限 5 MiB；上传完成校验魔数（Magic Bytes）与真实像素宽高，返回 `assetId`，严禁接受外部任意 URL 或大段 base64。
+   - 图片预上传是账号级操作（不接收 mindId/mapId），需要有效令牌及 mind:write；目标导图的 Viewer/Outsider 仍可为个人上传。绑定图片时必须校验目标导图写权限（Viewer 403、Outsider 404）、资产归属及令牌权限。跨账号完成或引用拒绝，ReadOnlyToken 403、Revoked 401。
 
 ---
 

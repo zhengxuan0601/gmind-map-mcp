@@ -3,9 +3,25 @@ import { FLOWCHART_DIRECTIONS, FLOWCHART_SHAPE_NAMES } from '../catalog/defaultC
 
 export const AI_MIND_NODE_SHAPES = ['default', 'circleRect', 'ellipse', 'ellipticRect', 'rect', 'diamond', 'underline', 'circle'] as const
 
+const FLOWCHART_PORTS = ['top', 'right', 'bottom', 'left'] as const
+const LAYER_ACTIONS = ['top', 'bottom', 'up', 'down'] as const
 const HEX_COLOR_RE = /^#([a-fA-F0-9]{6}|[a-fA-F0-9]{8})$/
 const hexColor = z.string().regex(HEX_COLOR_RE, '颜色须为 6 位或 8 位十六进制，如 #3366ff 或 #3366ff80')
 const nonEmptyShort = z.string().regex(/\S/).min(1).max(128)
+const coordSchema = z.number().finite().min(-50000).max(50000)
+const posSchema = z.strictObject({ x: coordSchema, y: coordSchema })
+const controllerSchema = z.strictObject({
+	x: z.number().finite().min(-5000).max(5000),
+	y: z.number().finite().min(-5000).max(5000)
+})
+const boundsSchema = z.strictObject({
+	x: coordSchema,
+	y: coordSchema,
+	width: z.number().finite().min(8).max(10000),
+	height: z.number().finite().min(8).max(10000)
+})
+const flowchartPortEnum = z.enum(FLOWCHART_PORTS)
+const layerActionEnum = z.enum(LAYER_ACTIONS)
 
 const mindNodeStyleSchema = z.strictObject({
 	fontSize: z.number().int().min(8).max(64).nullable().optional(),
@@ -174,6 +190,190 @@ const relationStyleSchema = z.strictObject({
 	textColor: hexColor.nullable().optional()
 })
 
+const canvasAreaStyleSchema = z.strictObject({
+	stroke: hexColor.nullable().optional(),
+	strokeWidth: z.number().int().min(1).max(8).nullable().optional(),
+	strokeStyle: nonEmptyShort.nullable().optional(),
+	fill: hexColor.nullable().optional(),
+	radius: z.number().int().min(0).max(32).nullable().optional(),
+	isAnimated: z.boolean().nullable().optional()
+})
+
+const flowchartNodeStyleSchema = z.strictObject({
+	backgroundColor: hexColor.nullable().optional(),
+	fillPattern: nonEmptyShort.nullable().optional(),
+	shape: nonEmptyShort.nullable().optional(),
+	width: z.number().finite().min(1).max(4000).nullable().optional(),
+	flowchartHeight: z.number().finite().min(1).max(4000).nullable().optional(),
+	flowchartRotation: z.number().finite().min(-360).max(360).nullable().optional(),
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	fontWeight: z.enum(['normal', 'bold']).nullable().optional(),
+	fontStyle: z.enum(['normal', 'italic']).nullable().optional(),
+	textDecoration: z.enum(['none', 'line-through', 'underline']).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	textDirection: z.enum(['hor', 'ver']).nullable().optional(),
+	align: z.enum(['flex-start', 'center', 'flex-end']).nullable().optional(),
+	strokeColor: hexColor.nullable().optional(),
+	strokeStyle: z.enum(['solid', 'dashed']).nullable().optional(),
+	strokeWidth: z.number().int().min(0).max(5).nullable().optional()
+})
+
+const compartmentRowStyleSchema = z.strictObject({
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	fontWeight: z.enum(['normal', 'bold']).nullable().optional(),
+	fontStyle: z.enum(['normal', 'italic']).nullable().optional(),
+	textDecoration: z.enum(['none', 'line-through', 'underline']).nullable().optional(),
+	textDirection: z.enum(['hor', 'ver']).nullable().optional(),
+	align: z.enum(['flex-start', 'center', 'flex-end']).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	backgroundColor: hexColor.nullable().optional(),
+	fillPattern: nonEmptyShort.nullable().optional(),
+	strokeColor: hexColor.nullable().optional(),
+	strokeStyle: z.enum(['solid', 'dashed']).nullable().optional(),
+	strokeWidth: z.number().int().min(0).max(5).nullable().optional()
+})
+
+const compartmentSectionInputSchema = z.strictObject({
+	id: nonEmptyShort.optional(),
+	type: z.enum(['group', 'row']),
+	text: z.string().max(200),
+	title: z.string().max(200).optional(),
+	textRuns: z.array(textRunSchema).min(1).max(64).optional(),
+	height: z.number().finite().min(16).max(1000).optional(),
+	customStyle: compartmentRowStyleSchema.optional()
+})
+
+const compartmentSectionOpSchema = z.discriminatedUnion('op', [
+	z.strictObject({
+		op: z.literal('addSection'),
+		id: nonEmptyShort.optional(),
+		type: z.enum(['group', 'row']),
+		text: z.string().max(200),
+		title: z.string().max(200).optional(),
+		textRuns: z.array(textRunSchema).min(1).max(64).optional(),
+		height: z.number().finite().min(16).max(1000).optional(),
+		customStyle: compartmentRowStyleSchema.optional(),
+		index: z.number().int().min(0).optional()
+	}),
+	z.strictObject({
+		op: z.literal('updateSection'),
+		sectionId: nonEmptyShort,
+		text: z.string().max(200).optional(),
+		title: z.string().max(200).nullable().optional(),
+		textRuns: z.array(textRunSchema).min(1).max(64).nullable().optional(),
+		height: z.number().finite().min(16).max(1000).nullable().optional(),
+		customStyle: compartmentRowStyleSchema.nullable().optional(),
+		resetStyle: z.boolean().optional()
+	}),
+	z.strictObject({
+		op: z.literal('moveSection'),
+		sectionId: nonEmptyShort,
+		index: z.number().int().min(0)
+	}),
+	z.strictObject({
+		op: z.literal('deleteSection'),
+		sectionId: nonEmptyShort
+	})
+])
+
+const poolStyleSchema = z.strictObject({
+	headerFill: hexColor.nullable().optional(),
+	fill: hexColor.nullable().optional(),
+	striped: z.boolean().nullable().optional(),
+	stroke: hexColor.nullable().optional(),
+	strokeWidth: z.number().int().min(0).max(8).nullable().optional(),
+	lineStyle: nonEmptyShort.nullable().optional(),
+	radius: z.number().int().min(0).max(32).nullable().optional(),
+	divider: hexColor.nullable().optional(),
+	dividerWidth: z.number().int().min(0).max(8).nullable().optional(),
+	dividerStyle: nonEmptyShort.nullable().optional(),
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	text: hexColor.nullable().optional(),
+	bold: z.boolean().nullable().optional(),
+	italic: z.boolean().nullable().optional(),
+	strikethrough: z.boolean().nullable().optional(),
+	align: z.enum(['flex-start', 'center', 'flex-end']).nullable().optional(),
+	textDirection: z.enum(['hor', 'ver']).nullable().optional()
+})
+
+const laneStyleSchema = z.strictObject({
+	fontFamily: nonEmptyShort.nullable().optional(),
+	fontSize: z.number().int().min(8).max(64).nullable().optional(),
+	textColor: hexColor.nullable().optional(),
+	fill: hexColor.nullable().optional(),
+	headerFill: hexColor.nullable().optional(),
+	bold: z.boolean().nullable().optional(),
+	italic: z.boolean().nullable().optional(),
+	strikethrough: z.boolean().nullable().optional(),
+	align: z.enum(['flex-start', 'center', 'flex-end']).nullable().optional(),
+	textDirection: z.enum(['hor', 'ver']).nullable().optional()
+})
+
+const addCanvasAreaOpSchema = z.strictObject({
+	type: z.literal('addCanvasArea'),
+	id: nonEmptyShort.optional(),
+	title: z.string().max(100).optional(),
+	bounds: boundsSchema.optional(),
+	nodeIds: z.array(nonEmptyShort).min(1).max(200).optional(),
+	style: canvasAreaStyleSchema.optional(),
+	zIndex: z.number().int().min(-1000).max(1000).optional()
+})
+
+const updateCanvasAreaOpSchema = z.strictObject({
+	type: z.literal('updateCanvasArea'),
+	id: nonEmptyShort,
+	title: z.string().max(100).nullable().optional(),
+	bounds: boundsSchema.optional(),
+	nodeIds: z.array(nonEmptyShort).min(1).max(200).nullable().optional(),
+	style: canvasAreaStyleSchema.optional(),
+	resetStyle: z.boolean().optional(),
+	layerAction: layerActionEnum.optional()
+})
+
+const deleteCanvasAreaOpSchema = z.strictObject({
+	type: z.literal('deleteCanvasArea'),
+	id: nonEmptyShort
+})
+
+const flowchartNodeAnnotationSchema = z.strictObject({
+	text: z.string().regex(/\S/).min(1).max(200),
+	customStyle: annotationStyleSchema.optional()
+})
+
+const flowchartNodeTopicLinkSchema = z.strictObject({
+	mapId: z.string().regex(/\S/).min(1),
+	topicId: z.string().regex(/\S/).min(1)
+})
+
+const flowchartNodeRichFields = {
+	pos: posSchema.optional(),
+	width: z.number().finite().min(1).max(4000).optional(),
+	height: z.number().finite().min(1).max(4000).nullable().optional(),
+	rotation: z.number().finite().min(-360).max(360).nullable().optional(),
+	zIndex: z.number().int().min(-10000).max(10000).optional(),
+	layerAction: layerActionEnum.optional(),
+	customStyle: flowchartNodeStyleSchema.nullable().optional(),
+	resetStyle: z.boolean().optional(),
+	annotation: flowchartNodeAnnotationSchema.nullable().optional(),
+	comment: z.string().regex(/\S/).min(1).max(2000).nullable().optional(),
+	tag: z.string().regex(/\S/).min(1).max(104).nullable().optional(),
+	link: z.string().url().nullable().optional(),
+	marks: z.array(markerRefSchema).max(4).nullable().optional(),
+	marksPatch: marksPatchSchema.optional(),
+	isTask: z.boolean().optional(),
+	taskValue: z.boolean().nullable().optional(),
+	...taskFields,
+	tagLayout: z.enum(['horizontal', 'vertical']).nullable().optional(),
+	showTaskDetails: z.boolean().nullable().optional(),
+	taskNote: z.string().regex(/\S/).min(1).max(1000).optional(),
+	latex: z.string().regex(/\S/).min(1).max(1000).nullable().optional(),
+	...c2NodeFields,
+	topiclink: flowchartNodeTopicLinkSchema.nullable().optional()
+}
+
 const mindNodePropertiesSchema = z.strictObject({
 	expand: z.boolean().optional(),
 	annotation: z.strictObject({ text: z.string().regex(/\S/).min(1).max(200) }).nullable().optional(),
@@ -248,6 +448,7 @@ export const createMindmapInputShape = {
 }
 
 const flowchartShapeEnum = z.enum(FLOWCHART_SHAPE_NAMES as [string, ...string[]])
+const flowchartNodeShapeEnum = z.enum(['text', 'title', ...FLOWCHART_SHAPE_NAMES] as [string, ...string[]])
 const flowchartDirectionEnum = z.enum(FLOWCHART_DIRECTIONS)
 
 export const createFlowchartInputShape = {
@@ -418,6 +619,45 @@ export const mindmapOperationSchema = z.discriminatedUnion('type', [
 	z.strictObject({
 		type: z.literal('deleteRelation'),
 		relationId: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('addFreeTopic'),
+		id: nonEmptyShort,
+		text: z.string().regex(/\S/).min(1).max(200),
+		pos: posSchema,
+		skeleton: nonEmptyShort.optional(),
+		direction: z.string().regex(/\S/).min(1).max(32).optional(),
+		properties: mindNodePropertiesSchema.optional()
+	}),
+	z.strictObject({
+		type: z.literal('updateFreeTopic'),
+		id: nonEmptyShort,
+		pos: posSchema.optional(),
+		skeleton: nonEmptyShort.nullable().optional(),
+		direction: z.string().regex(/\S/).min(1).max(32).nullable().optional()
+	}),
+	z.strictObject({
+		type: z.literal('detachToFreeTopic'),
+		id: nonEmptyShort,
+		pos: posSchema,
+		rangePolicy: z.enum(['reject', 'adjust']).optional()
+	}),
+	z.strictObject({
+		type: z.literal('attachFreeTopic'),
+		id: nonEmptyShort,
+		parentId: nonEmptyShort,
+		index: z.number().int().min(0)
+	}),
+	addCanvasAreaOpSchema,
+	updateCanvasAreaOpSchema,
+	deleteCanvasAreaOpSchema,
+	z.strictObject({
+		type: z.literal('matrixHeader'),
+		id: nonEmptyShort,
+		action: z.enum(['insertBefore', 'insertAfter', 'rename', 'movePrev', 'moveNext', 'delete']),
+		headerIndex: z.number().int().min(0).optional(),
+		headerId: nonEmptyShort.optional(),
+		title: z.string().max(100).optional()
 	})
 ])
 
@@ -431,47 +671,140 @@ export const editMindmapInputShape = {
 export const flowchartOperationSchema = z.discriminatedUnion('type', [
 	z.strictObject({
 		type: z.literal('addNode'),
-		id: nonEmptyShort.describe('新增节点临时 ID（如 tmp_retry）'),
-		text: z.string().regex(/\S/).min(1).max(200).describe('节点文案'),
-		shape: flowchartShapeEnum.optional().describe('节点形状，默认 rect'),
-		laneId: z.string().regex(/\S/).min(1).optional().describe('所属泳道 ID')
+		id: nonEmptyShort,
+		text: z.string().regex(/\S/).min(1).max(200),
+		shape: flowchartNodeShapeEnum.optional(),
+		laneId: z.string().regex(/\S/).min(1).optional(),
+		...flowchartNodeRichFields
 	}),
 	z.strictObject({
 		type: z.literal('updateNode'),
-		id: nonEmptyShort.describe('节点 ID'),
+		id: nonEmptyShort,
 		text: z.string().regex(/\S/).min(1).max(200).optional(),
-		shape: flowchartShapeEnum.optional(),
-		laneId: z.string().regex(/\S/).min(1).nullable().optional().describe('传 null 解除泳道关联')
+		shape: flowchartNodeShapeEnum.optional(),
+		laneId: z.string().regex(/\S/).min(1).nullable().optional(),
+		...flowchartNodeRichFields
 	}),
 	z.strictObject({
 		type: z.literal('deleteNode'),
-		id: nonEmptyShort.describe('待删除节点 ID（将自动级联清理相关连线）')
+		id: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('duplicateNode'),
+		id: nonEmptyShort.optional(),
+		newId: nonEmptyShort.optional(),
+		ids: z.array(nonEmptyShort).min(1).max(50).optional(),
+		newIds: z.array(nonEmptyShort).min(1).max(50).optional(),
+		pos: posSchema.optional(),
+		offset: posSchema.optional(),
+		laneId: z.string().regex(/\S/).min(1).nullable().optional()
+	}),
+	z.strictObject({
+		type: z.literal('copyNodeStyle'),
+		sourceId: nonEmptyShort,
+		targetIds: z.array(nonEmptyShort).min(1).max(50)
 	}),
 	z.strictObject({
 		type: z.literal('addEdge'),
-		id: nonEmptyShort.optional().describe('临时连线 ID，同批可通过 edgeId 引用'),
-		from: nonEmptyShort.describe('起点节点 ID（支持同批 addNode 的临时 ID）'),
-		to: nonEmptyShort.describe('终点节点 ID（支持同批 addNode 的临时 ID）'),
+		id: nonEmptyShort.optional(),
+		from: nonEmptyShort,
+		to: nonEmptyShort,
 		label: z.string().max(120).optional(),
-		lineStyle: z.enum(['solid', 'dashed']).optional()
+		lineStyle: nonEmptyShort.optional(),
+		style: relationStyleSchema.optional(),
+		sourcePort: flowchartPortEnum.optional(),
+		targetPort: flowchartPortEnum.optional(),
+		sourceController: controllerSchema.optional(),
+		targetController: controllerSchema.optional()
 	}),
 	z.strictObject({
 		type: z.literal('updateEdge'),
-		edgeId: nonEmptyShort.describe('连线 ID'),
-		from: nonEmptyShort.describe('起点节点 ID'),
-		to: nonEmptyShort.optional().describe('终点节点 ID'),
+		edgeId: nonEmptyShort,
+		from: nonEmptyShort,
+		to: nonEmptyShort.optional(),
 		label: z.string().max(120).optional(),
-		lineStyle: z.enum(['solid', 'dashed']).optional()
+		lineStyle: nonEmptyShort.optional(),
+		style: relationStyleSchema.optional(),
+		resetStyle: z.boolean().optional(),
+		sourcePort: flowchartPortEnum.optional(),
+		targetPort: flowchartPortEnum.optional(),
+		sourceController: controllerSchema.optional(),
+		targetController: controllerSchema.optional()
 	}),
 	z.strictObject({
 		type: z.literal('deleteEdge'),
-		edgeId: nonEmptyShort.describe('连线 ID'),
-		from: nonEmptyShort.describe('起点节点 ID')
+		edgeId: nonEmptyShort,
+		from: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('reverseEdge'),
+		edgeId: nonEmptyShort,
+		from: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('resetEdgeRoute'),
+		edgeId: nonEmptyShort,
+		from: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('deleteStepAndReconnect'),
+		id: nonEmptyShort
+	}),
+	z.strictObject({
+		type: z.literal('addCompartmentNode'),
+		id: nonEmptyShort,
+		text: z.string().regex(/\S/).min(1).max(200),
+		preset: z.enum(['default', 'sysmlBlock']).optional(),
+		stereotype: z.string().max(200).optional(),
+		pos: posSchema.optional(),
+		laneId: z.string().regex(/\S/).min(1).optional(),
+		width: z.number().finite().min(100).max(4000).optional(),
+		sections: z.array(compartmentSectionInputSchema).max(100).optional()
+	}),
+	z.strictObject({
+		type: z.literal('updateCompartment'),
+		nodeId: nonEmptyShort,
+		stereotype: z.string().max(200).nullable().optional(),
+		sectionOps: z.array(compartmentSectionOpSchema).min(1).max(100).optional()
+	}),
+	z.strictObject({
+		type: z.literal('addPool'),
+		id: nonEmptyShort,
+		title: z.string().regex(/\S/).min(1).max(100),
+		orientation: z.enum(['vertical', 'horizontal']),
+		kind: z.enum(['swimlane', 'compartmentPool']).optional(),
+		pos: posSchema.optional(),
+		length: z.number().finite().min(192).max(10000).optional(),
+		header: z.number().finite().min(0).max(400).optional(),
+		lanes: z.array(z.strictObject({
+			id: nonEmptyShort,
+			title: z.string().max(80),
+			size: z.number().finite().min(26).max(1200).optional()
+		})).min(1).max(10),
+		style: poolStyleSchema.optional()
+	}),
+	z.strictObject({
+		type: z.literal('updatePool'),
+		poolId: nonEmptyShort,
+		title: z.string().regex(/\S/).min(1).max(100).optional(),
+		vertical: z.boolean().optional(),
+		pos: posSchema.optional(),
+		length: z.number().finite().min(192).max(10000).optional(),
+		header: z.number().finite().min(0).max(400).optional(),
+		style: poolStyleSchema.optional(),
+		resetStyle: z.boolean().optional()
+	}),
+	z.strictObject({
+		type: z.literal('deletePool'),
+		poolId: nonEmptyShort
 	}),
 	z.strictObject({
 		type: z.literal('addLane'),
 		id: z.string().regex(/\S/).min(1).max(64),
-		title: z.string().regex(/\S/).min(1).max(80)
+		title: z.string().regex(/\S/).min(1).max(80),
+		poolId: nonEmptyShort.optional(),
+		index: z.number().int().min(0).max(9).optional(),
+		size: z.number().finite().min(80).max(1200).optional()
 	}),
 	z.strictObject({
 		type: z.literal('renameLane'),
@@ -479,8 +812,22 @@ export const flowchartOperationSchema = z.discriminatedUnion('type', [
 		title: z.string().regex(/\S/).min(1).max(80)
 	}),
 	z.strictObject({
+		type: z.literal('updateLane'),
+		laneId: nonEmptyShort,
+		title: z.string().regex(/\S/).min(1).max(80).optional(),
+		size: z.number().finite().min(80).max(1200).optional(),
+		collapsed: z.boolean().optional(),
+		style: laneStyleSchema.optional(),
+		resetStyle: z.boolean().optional()
+	}),
+	z.strictObject({
 		type: z.literal('deleteLane'),
 		id: z.string().regex(/\S/).min(1).max(64)
+	}),
+	z.strictObject({
+		type: z.literal('reorderLanes'),
+		poolId: nonEmptyShort,
+		laneIds: z.array(nonEmptyShort).min(1).max(10)
 	}),
 	z.strictObject({
 		type: z.literal('addGroup'),
@@ -498,6 +845,9 @@ export const flowchartOperationSchema = z.discriminatedUnion('type', [
 		type: z.literal('deleteGroup'),
 		id: z.string().regex(/\S/).min(1).max(64)
 	}),
+	addCanvasAreaOpSchema,
+	updateCanvasAreaOpSchema,
+	deleteCanvasAreaOpSchema,
 	z.strictObject({
 		type: z.literal('relayout'),
 		direction: flowchartDirectionEnum.optional()
@@ -578,10 +928,10 @@ export const toolInputs = {
 	create_mindmap: z.strictObject({ ...createMindmapInputShape, ...write, timeZone }),
 	create_flowchart: z.strictObject({ ...createFlowchartInputShape, ...write }),
 	edit_mindmap: z.strictObject({ ...editMindmapInputShape, ...edit, timeZone }),
-	edit_flowchart: z.strictObject({ ...editFlowchartInputShape, ...edit }),
+	edit_flowchart: z.strictObject({ ...editFlowchartInputShape, ...edit, timeZone }),
 	get_diagram: z.strictObject({
 		...getDiagramInputShape, includeTasks: z.boolean().optional(), includeRelations: z.boolean().optional(),
-		include: z.array(z.enum(['base', 'style', 'canvasConfig', 'richText', 'media', 'overlays'])).min(1).max(6).optional(),
+		include: z.array(z.enum(['base', 'style', 'canvasConfig', 'richText', 'media', 'overlays', 'geometry', 'containers'])).min(1).max(8).optional(),
 		historyOffset: z.number().int().nonnegative().optional(), rootId: id.optional(), cursor: z.string().max(2048).optional(),
 		fields: z.array(z.enum(['text', 'comment', 'annotation', 'tag', 'isTask', 'taskValue', 'taskProgress', 'taskStatus', 'taskPriority', 'taskStartAt', 'taskDueAt', 'link', 'shape', 'laneId', 'customStyle'])).min(1).optional(),
 		limit: z.number().int().min(1).max(200).optional(), nodeIds: z.array(id).min(1).max(200).optional(),
@@ -676,10 +1026,68 @@ export function validateIntent(tool: Tool, input: Record<string, any>) {
 		})
 	}
 	input.operations?.forEach((op: any, i: number) => {
-		const fields: Record<string, string[]> = { updateNode: ['text', 'shape', 'laneId'], updateEdge: ['to', 'label', 'lineStyle'], updateGroup: ['title', 'nodeIds'] }
+		const updateNodeFields = ['text', 'shape', 'laneId', 'pos', 'width', 'height', 'rotation', 'zIndex', 'layerAction', 'customStyle', 'resetStyle',
+			'textRuns', 'comment', 'commentMarkdown', 'annotation', 'tag', 'tagLayout', 'link', 'marks', 'marksPatch',
+			'isTask', 'taskValue', 'taskStatus', 'taskPriority', 'taskProgress', 'taskStartAt', 'taskDueAt', 'showTaskDetails', 'taskNote', 'latex', 'image', 'topiclink']
+		const updateEdgeFields = ['to', 'label', 'lineStyle', 'style', 'resetStyle', 'sourcePort', 'targetPort', 'sourceController', 'targetController']
+		const fields: Record<string, string[]> = {
+			updateNode: updateNodeFields,
+			updateEdge: updateEdgeFields,
+			updateGroup: ['title', 'nodeIds'],
+			updateFreeTopic: ['pos', 'skeleton', 'direction'],
+			updateCanvasArea: ['title', 'bounds', 'nodeIds', 'style', 'resetStyle', 'layerAction'],
+			updatePool: ['title', 'vertical', 'pos', 'length', 'header', 'style', 'resetStyle'],
+			updateLane: ['title', 'size', 'collapsed', 'style', 'resetStyle']
+		}
 		if (fields[op.type]?.every(key => op[key] === undefined) ||
 			(op.properties && !Object.keys(op.properties).length) ||
-			(op.properties?.customStyle && !Object.keys(op.properties.customStyle).length)) fail('operations.' + i, '更新内容不能为空')
+			(op.properties?.customStyle && !Object.keys(op.properties.customStyle).length) ||
+			((op.type === 'addNode' || op.type === 'updateNode') && op.customStyle && !Object.keys(op.customStyle).length)) fail('operations.' + i, '更新内容不能为空')
+		if ((op.type === 'addNode' || op.type === 'updateNode')) {
+			if (op.marks !== undefined && op.marksPatch !== undefined) fail(`operations.${i}.marksPatch`, 'marks 与 marksPatch 互斥')
+			if (op.comment !== undefined && op.commentMarkdown !== undefined) fail(`operations.${i}.commentMarkdown`, 'comment 与 commentMarkdown 互斥')
+			if (op.zIndex !== undefined && op.layerAction !== undefined) fail(`operations.${i}.layerAction`, 'zIndex 与 layerAction 不能同时指定')
+		}
+		if ((op.type === 'addEdge' || op.type === 'updateEdge') && op.style && !Object.keys(op.style).length) {
+			fail(`operations.${i}.style`, 'style 不能为空')
+		}
+		if (op.type === 'addCanvasArea') {
+			if (!op.bounds && !op.nodeIds?.length) fail(`operations.${i}`, 'addCanvasArea 须提供 bounds 或 nodeIds')
+			if (op.style && !Object.keys(op.style).length) fail(`operations.${i}.style`, 'style 不能为空')
+		}
+		if (op.type === 'updateCanvasArea' && op.style && !Object.keys(op.style).length) {
+			fail(`operations.${i}.style`, 'style 不能为空')
+		}
+		if (op.type === 'matrixHeader') {
+			if (op.headerIndex === undefined && !op.headerId) fail(`operations.${i}.headerIndex`, 'matrixHeader 须提供 headerIndex 或 headerId')
+			if (op.action === 'rename' && (!op.title || !op.title.trim())) fail(`operations.${i}.title`, '重命名矩阵表头须提供非空 title')
+		}
+		if (op.type === 'duplicateNode') {
+			const single = op.id !== undefined || op.newId !== undefined
+			const multi = op.ids !== undefined || op.newIds !== undefined
+			if (single === multi) fail(`operations.${i}`, 'duplicateNode 须二选一提供 (id + newId) 或 (ids + newIds)')
+			if (single && (!op.id || !op.newId)) fail(`operations.${i}`, '单节点复制须同时提供 id 与 newId')
+			if (multi && (!op.ids?.length || !op.newIds?.length || op.ids.length !== op.newIds.length)) fail(`operations.${i}`, '多节点复制须提供等长的 ids 与 newIds')
+		}
+		if (op.type === 'updateCompartment') {
+			if (op.stereotype === undefined && !op.sectionOps?.length) fail(`operations.${i}`, 'updateCompartment 须提供 stereotype 或 sectionOps')
+			op.sectionOps?.forEach((secOp: any, sIdx: number) => {
+				if (secOp.op === 'updateSection') {
+					const hasAny = ['text', 'title', 'textRuns', 'height', 'customStyle', 'resetStyle'].some(k => secOp[k] !== undefined)
+					if (!hasAny) fail(`operations.${i}.sectionOps.${sIdx}`, 'updateSection 更新内容不能为空')
+					if (secOp.customStyle && !Object.keys(secOp.customStyle).length) fail(`operations.${i}.sectionOps.${sIdx}.customStyle`, 'customStyle 不能为空')
+				}
+			})
+		}
+		if ((op.type === 'addPool' || op.type === 'updatePool') && op.style && !Object.keys(op.style).length) {
+			fail(`operations.${i}.style`, 'style 不能为空')
+		}
+		if (op.type === 'updateLane' && op.style && !Object.keys(op.style).length) {
+			fail(`operations.${i}.style`, 'style 不能为空')
+		}
+		if (op.type === 'reorderLanes' && new Set(op.laneIds).size !== op.laneIds.length) {
+			fail(`operations.${i}.laneIds`, 'laneIds 不能包含重复项')
+		}
 		if (op.type === 'canvasConfig') {
 			const hasDirection = op.direction !== undefined
 			const hasGloab = op.gloabConfig && Object.keys(op.gloabConfig).length > 0

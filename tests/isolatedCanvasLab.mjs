@@ -103,18 +103,18 @@ const api = async (inst, token, path, body, expected = 200) => {
 }
 
 async function run () {
-	if (existsSync(lab)) rmSync(lab, { recursive: true, force: true })
-	mkdirSync(lab, { recursive: true })
 	const initProc = start(mysqlBin, ['--no-defaults', '--initialize-insecure', '--datadir=' + directory])
 	assert.equal((await once(initProc, 'exit'))[0], 0)
 	start(redisBin, ['--bind', host, '--port', String(port + 1), '--requirepass', secret, '--save', '', '--appendonly', 'no'])
-	const sqlProc = start(mysqlBin, ['--no-defaults', '--console', '--datadir=' + directory, '--bind-address=' + host, '--mysqlx=0', '--port=' + port])
+	sqlProc = start(mysqlBin, ['--no-defaults', '--console', '--datadir=' + directory, '--bind-address=' + host, '--mysqlx=0', '--port=' + port])
 	for (let i = 0; i < 60; i++) {
 		await delay(250)
 		if (sqlProc.exitCode !== null) throw Error('mysqld failed to start')
 		try { conn = await mysql.createConnection({ host, port, user: 'root' }); break } catch {}
 	}
 	assert.ok(conn, 'Failed to connect to isolated MySQL')
+	assert.equal(resolve((await conn.query('SELECT @@datadir AS dir'))[0][0].dir).toLowerCase(), directory.toLowerCase())
+	verifiedDatabase = true
 	redis = new Redis({ host, port: port + 1, password: secret })
 	const query = async (sql, args) => (await conn.query(sql, args))[0]
 	await query(`CREATE DATABASE ${database} CHARACTER SET utf8mb4`)
@@ -648,13 +648,25 @@ async function run () {
 	console.log('ALL C1 ISOLATED LAB CHECKS PASSED (TC-REG-01..05, TC-REG-10, TC-C1-01..12, L3 Chrome)')
 }
 
+let sqlProc, verifiedDatabase = false
+mkdirSync(lab)
 try {
 	await run()
 } finally {
 	await browser?.close().catch(() => undefined)
 	for (const client of clients) await client.close().catch(() => undefined)
 	await new Promise(resolveClose => httpServer ? httpServer.close(() => resolveClose()) : resolveClose())
+	await Promise.all(processes.filter(proc => proc.connected).map(async proc => {
+		const exited = once(proc, 'exit')
+		proc.send('close')
+		await Promise.race([exited, delay(3000, undefined, { ref: false })])
+	}))
 	await redis?.quit().catch(() => undefined)
+	if (verifiedDatabase) {
+		// On Windows the launcher may own a separate mysqld process.
+		await conn.query('SHUTDOWN').catch(() => undefined)
+		if (sqlProc.exitCode === null) await Promise.race([once(sqlProc, 'exit'), delay(5000, undefined, { ref: false })])
+	}
 	await conn?.end().catch(() => undefined)
 	for (const proc of processes) {
 		try { proc.kill() } catch {}

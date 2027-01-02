@@ -31,7 +31,7 @@
 | **TC-REG-07** | C2 | P0 | 既有 `summary` / `outBorder` / `relate` 与 `comment` 旧语法兼容 | 使用 V0.2 原参数格式调用 `summary`、`outBorder`、`relate` 与纯文本 `comment` | 完全按原语义生效，与 C2 新一等覆盖物操作可混用 | L1 / L2 |
 | **TC-REG-08** | C2 | P0 | 关闭 C2 开关恢复含媒体节点删除保护 | 将 `canvasC2Media` 切回 `false`，对含图片节点调用 `delete` 与 `move` | 恢复返回原有 `422` / `400` 保护拦截 | L2 |
 | **TC-REG-09** | C3 | P0 | 既有流程图单泳池旧操作 100% 兼容 | 在单泳池流程图不传 `poolId` 调用旧 `addLane / renameLane / deleteLane / addGroup / updateGroup / deleteGroup` | 全部按既有逻辑通过，无破坏性必填项 | L1 / L2 |
-| **TC-REG-10** | C1/C2/C3 | P0 | 跨角色越权统一拦截 | 使用 Viewer、Outsider、Revoked、ReadOnlyToken 分别调用 `manage_sheet`、`prepare_file(image)`、C1–C3 各类写操作 | Outsider 404，Viewer/ReadOnlyToken 403，Revoked 401；零数据泄露与写入 | L2 |
+| **TC-REG-10** | C1/C2/C3 | P0 | 跨角色越权统一拦截 | 对目标导图使用 Viewer、Outsider、Revoked、ReadOnlyToken 调用 manage_sheet、C1–C3 各类写操作及已上传图片绑定；另测个人 prepare_file(image) / finish、文件归属 | 目标导图 Outsider 404，Viewer / ReadOnlyToken 403，Revoked 401；拒绝操作零数据泄露与写入。个人预上传仅凭账号和 mind:write，允许 Viewer / Outsider 为自己上传并绑定自己的导图；跨账号完成或引用拒绝，ReadOnlyToken 403、Revoked 401 | L2 |
 
 ---
 

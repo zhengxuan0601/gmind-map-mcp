@@ -354,7 +354,7 @@ function detectClientC1Usage(tool: Tool, args: Record<string, any>): { needsC1No
 			else if (op.type === 'theme' && op.theme && !LEGACY_THEMES.has(op.theme) && SPEC_THEMES.has(op.theme)) needsC1Canvas = true
 			else if (['duplicate', 'resetStyle', 'copyStyle'].includes(op.type)) needsC1Node = true
 			else if (op.type === 'delete' && op.mode !== undefined) needsC1Node = true
-			else if ((op.type === 'add' || op.type === 'update') && op.properties) {
+			else if ((op.type === 'add' || op.type === 'update' || op.type === 'addFreeTopic') && op.properties) {
 				if (hasC1NodeProps(op.properties)) needsC1Node = true
 				if (op.properties.topiclink && args.mapId && op.properties.topiclink.mapId !== args.mapId) needsC1Node = true
 			}
@@ -419,7 +419,7 @@ function detectClientC2Usage(tool: Tool, args: Record<string, any>): { needsC2Ri
 			if (!op || typeof op !== 'object') continue
 			if (C2_OVERLAY_OPS.has(op.type)) needsC2Overlay = true
 			if ((op.type === 'move' || op.type === 'delete') && op.rangePolicy !== undefined) needsC2Media = true
-			if ((op.type === 'add' || op.type === 'update') && op.properties) {
+			if ((op.type === 'add' || op.type === 'update' || op.type === 'addFreeTopic') && op.properties) {
 				const hit = inspectC2Props(op.properties)
 				needsC2RichText ||= hit.needsC2RichText
 				needsC2Media ||= hit.needsC2Media
@@ -427,6 +427,60 @@ function detectClientC2Usage(tool: Tool, args: Record<string, any>): { needsC2Ri
 		}
 	}
 	return { needsC2RichText, needsC2Media, needsC2Overlay }
+}
+
+const C3_FREE_TOPIC_OPS = new Set(['addFreeTopic', 'updateFreeTopic', 'detachToFreeTopic', 'attachFreeTopic'])
+const C3_CONTAINER_OPS = new Set(['addCanvasArea', 'updateCanvasArea', 'deleteCanvasArea', 'matrixHeader'])
+const C3_FLOWCHART_OPS = new Set([
+	'duplicateNode', 'copyNodeStyle', 'reverseEdge', 'resetEdgeRoute', 'deleteStepAndReconnect',
+	'addCompartmentNode', 'updateCompartment', 'addPool', 'updatePool', 'deletePool', 'updateLane', 'reorderLanes'
+])
+const C3_FLOWCHART_NODE_KEYS = new Set([
+	'pos', 'width', 'height', 'rotation', 'zIndex', 'layerAction', 'customStyle', 'resetStyle',
+	'textRuns', 'comment', 'commentMarkdown', 'annotation', 'tag', 'tagLayout', 'link',
+	'marks', 'marksPatch', 'isTask', 'taskValue', 'taskStatus', 'taskPriority',
+	'taskProgress', 'taskStartAt', 'taskDueAt', 'showTaskDetails', 'taskNote', 'latex', 'image', 'topiclink'
+])
+const C3_FLOWCHART_EDGE_KEYS = new Set(['style', 'resetStyle', 'sourcePort', 'targetPort', 'sourceController', 'targetController'])
+const C3_ADD_LANE_KEYS = new Set(['poolId', 'index', 'size'])
+
+function detectClientC3Usage(tool: Tool, args: Record<string, any>): {
+	needsC3FreeTopic: boolean
+	needsC3Container: boolean
+	needsC3FlowchartFull: boolean
+} {
+	let needsC3FreeTopic = false
+	let needsC3Container = false
+	let needsC3FlowchartFull = false
+	if (tool !== 'edit_mindmap' && tool !== 'edit_flowchart') {
+		return { needsC3FreeTopic, needsC3Container, needsC3FlowchartFull }
+	}
+	for (const op of (args.operations || []) as Array<Record<string, any>>) {
+		if (!op || typeof op !== 'object') continue
+		if (C3_FREE_TOPIC_OPS.has(op.type)) needsC3FreeTopic = true
+		if (C3_CONTAINER_OPS.has(op.type)) needsC3Container = true
+		if (tool === 'edit_flowchart') {
+			if (C3_FLOWCHART_OPS.has(op.type)) needsC3FlowchartFull = true
+			if (op.type === 'addNode' || op.type === 'updateNode') {
+				if (op.shape === 'text' || op.shape === 'title') needsC3FlowchartFull = true
+				for (const key of Object.keys(op)) {
+					if (C3_FLOWCHART_NODE_KEYS.has(key)) needsC3FlowchartFull = true
+				}
+			}
+			if (op.type === 'addEdge' || op.type === 'updateEdge') {
+				if (op.lineStyle !== undefined && op.lineStyle !== 'solid' && op.lineStyle !== 'dashed') needsC3FlowchartFull = true
+				for (const key of Object.keys(op)) {
+					if (C3_FLOWCHART_EDGE_KEYS.has(key)) needsC3FlowchartFull = true
+				}
+			}
+			if (op.type === 'addLane') {
+				for (const key of Object.keys(op)) {
+					if (C3_ADD_LANE_KEYS.has(key)) needsC3FlowchartFull = true
+				}
+			}
+		}
+	}
+	return { needsC3FreeTopic, needsC3Container, needsC3FlowchartFull }
 }
 
 function validateCreated(result: CreatedDiagramResponse): CreatedDiagramResponse {
@@ -760,12 +814,16 @@ export class GimiMindApiClient {
 				args.fields?.some((field: string) => ['taskPriority', 'taskStartAt'].includes(field)) || /"(taskStartAt|taskPriority|taskProgress|taskStatus)"\s*:/.test(JSON.stringify(body))) && !caps.features['03B']) throw unavailable()
 		if (tool === 'get_diagram' && args.include?.length) {
 			const c1Enabled = Boolean(caps.features.canvasSpec || caps.features.canvasC1Node || caps.features.canvasC1Canvas)
-			const anyProj = c1Enabled || Boolean(caps.features.canvasC2RichText || caps.features.canvasC2Media || caps.features.canvasC2Overlay)
+			const c3GeoEnabled = Boolean(caps.features.canvasC3FreeTopic || caps.features.canvasC3FlowchartFull)
+			const c3ContEnabled = Boolean(caps.features.canvasC3Container || caps.features.canvasC3FlowchartFull)
+			const anyProj = c1Enabled || Boolean(caps.features.canvasC2RichText || caps.features.canvasC2Media || caps.features.canvasC2Overlay) || c3GeoEnabled || c3ContEnabled
 			if (args.include.includes('base') && !anyProj) throw unavailable()
 			if ((args.include.includes('style') || args.include.includes('canvasConfig')) && !c1Enabled) throw unavailable()
 			if (args.include.includes('richText') && !caps.features.canvasC2RichText) throw unavailable()
 			if (args.include.includes('media') && !caps.features.canvasC2Media) throw unavailable()
 			if (args.include.includes('overlays') && !caps.features.canvasC2Overlay) throw unavailable()
+			if (args.include.includes('geometry') && !c3GeoEnabled) throw unavailable()
+			if (args.include.includes('containers') && !c3ContEnabled) throw unavailable()
 		}
 		if (['create_mindmap', 'create_flowchart', 'edit_mindmap', 'edit_flowchart', 'manage_sheet'].includes(tool)) {
 			const c1 = detectClientC1Usage(tool, args)
@@ -777,6 +835,12 @@ export class GimiMindApiClient {
 			if (c2.needsC2RichText && !caps.features.canvasC2RichText) throw unavailable()
 			if (c2.needsC2Media && !caps.features.canvasC2Media) throw unavailable()
 			if (c2.needsC2Overlay && !caps.features.canvasC2Overlay) throw unavailable()
+		}
+		if (tool === 'edit_mindmap' || tool === 'edit_flowchart') {
+			const c3 = detectClientC3Usage(tool, args)
+			if (c3.needsC3FreeTopic && !caps.features.canvasC3FreeTopic) throw unavailable()
+			if (c3.needsC3Container && !caps.features.canvasC3Container) throw unavailable()
+			if (c3.needsC3FlowchartFull && !caps.features.canvasC3FlowchartFull) throw unavailable()
 		}
 		const feature = route ? route[0] : tool === 'manage_sheet' ? 'canvasC1Sheet' : tool.includes('share') ? '02D' : /^(create|edit)_/.test(tool) ? '02B' : '02C'
 		if (tool.startsWith('edit_') && caps.features.edit !== true) throw unavailable()

@@ -1,0 +1,188 @@
+2027-01-02 | Windows | Node 22.12.0 | Chrome 159.0.8154.113 | MySQL 8.0.41 | Redis 3.0.504
+三仓标准检查与六次末轮隔离运行摘录。省略请求、身份、临时路径与预期拒绝日志。权限例外见 releaseReview.md TC-REG-10。
+
+[m exit 0]
+ Test Files  11 passed (11)
+      Tests  96 passed (96)
+DTS ⚡️ Build success in 2194ms
+
+[pack exit 0]
+npm notice package size: 155.0 kB
+npm notice total files: 12
+
+[jest exit 0]
+Test Suites: 17 passed, 17 total
+Tests:       156 passed, 156 total
+Time:        10.132 s
+
+[f exit 0]
+ok 23 - watermark changes preserve the legend and do not persist layout-generated topic colors
+# tests 192
+# pass 192
+# fail 0
+# skipped 0
+
+[build exit 0]
+✓ built in 10.56s
+✓ built in 4.66s
+
+[v01 exit 0 | v0.1.0 tag]
+G2 browser 02-03 conflict, reread, confirmed and live collaboration
+PNG first 644 230
+PNG refund 1124 136
+Original M 0.1.0 eight calls, resources and prompts via old and new clients
+02-04 post-commit loss, access revoked, flags off, legacy mutation, migration checks
+
+[v02 exit 0]
+02-01 input and authorization
+02-02 cold previews: snapshots, sequences, generations, history, receipts, changes, content, covers and broadcasts unchanged
+02-02 mind preview and 02-07 no-op
+02-02 flow preview, 02-03 reset, 02-04 race
+02-05 mixed, BFS, depth and large edit
+02-07 folder, copy, create
+02-06 expiry, password, rotate, revoke, cross-instance session
+G2 browser 02-03 conflict, reread, confirmed and live collaboration
+PNG first 644 230
+PNG refund 1124 136
+02-04 relay loss: authorized socket rejoined on peer, exactly one committed node
+02-04 async relay failure recorded against committed change
+Independent switches and permanent removal of isolated copy
+Original M 0.1.0 eight calls, resources and prompts via old and new clients
+02-04 failed log insert rolled back receipt, change, generation and content before same-key retry
+02-03/04/05 exact map IDs and request keys: first and FIRST isolated across instances
+02-06 web JWT change invalidated earlier Open API share revision
+02-04 post-commit loss, access revoked, flags off, legacy mutation, migration checks
+
+[v03 exit 0]
+03-01 exact Chinese and multiword tags, partial tag rejected, plain comment verified
+03-02 task refresh OK
+03-03 task undo verified
+03-04 split and replay verified
+03-05 roundtrip xmind
+03-05 roundtrip pdf
+G3 task search, edit, undo, loss review and both formats
+03-05 browser locate and authenticated upload
+03-05 multi-sheet image and comment verified
+03-05 OCR, corrupt input, cancel OK
+03-03 independent priority and append-only history preserved, second undo refused
+03-03 Yjs relation removal and restoration, exact revisions on both instances
+03-02 exact calendar boundaries, all priorities, statuses, summary vs list
+03-03 preserved comment, refused conflict, retained patches past 11 snapshots
+03-04 merge rollback, retry, source stale rejection and isolation
+03-06 revoked task list/stats 1 -> 0, job and export receipt denied
+03-01 / 06 revoked before download, recycle bin and restore
+03-06 fresh worker reclaimed expired lease, exactly one commit
+03-06 recovery and backfill ms 4567
+03-06 rebuild checkpoint { sheets: 69, dirty: '0', retrying: '0' }
+03-06 history readable during rollback, restore disabled
+03-06 all V0.3 gates off, V0.2 document remains writable
+
+[c1 exit 0]
+TC-REG-01 PASS: capabilities reports all C1 flags false by default
+TC-REG-02 PASS: all C1 operations/sections rejected with FEATURE_UNAVAILABLE when flags false
+TC-REG-03 PASS: legacy /api/v1/open/* works unchanged and blocks C1 ops
+TC-REG-05 PASS: live tools/list schema bytes = 111088
+TC-C1-01 PASS: 3-repo canvasSpec SHA-256 identical, 6 MCP Resources & /catalog?section=markers verified
+TC-C1-02 PASS: INVALID_ENUM + fieldPath + suggestions verified
+TC-C1-03 PASS: 21 customStyle fields, 8-digit hex, copyStyle & resetStyle verified
+TC-C1-04 PASS: treeTable/matrix STYLE_FIELD_FORBIDDEN, illegal color, and non-root tapered lineWidth blocked
+TC-C1-05 PASS: 72 markers and marksPatch single removal verified
+TC-C1-06 PASS: child-serial numbering and childrenLayout verified
+TC-C1-08 PASS: KaTeX LaTeX validation verified
+TC-C1-09 PASS: tagLayout, showTaskDetails, taskNote & cross-map topiclink verified
+TC-C1-10 PASS: treeTable/matrix creation and canvasConfig verified
+TC-C1-07 PASS: duplicate & delete(mode=onlySelf) verified
+TC-C1-12 PASS: get_diagram projection, exact undo (onlySelf/duplicate/canvasConfig) & UNDO_CONFLICT verified
+TC-C1-11 PASS: manage_sheet create/rename/copy/reorder/delete, 409 conflicts & DB cleanup verified
+TC-REG-10 PASS: role matrix (Outsider 404, Viewer 403, ShareOnly 403, Revoked 401, Editor create/copy 200 via HTTP MCP on instance B)
+L3 BROWSER RENDER PASS: {"mainMap":{"svgCount":92,"hasMathOrLatex":true,"hasMarkers":true,"textFound":true},"liveYjsEditAndUndoVerified":true,"matrixSheetRendered":true,"treeTableRendered":true,"pageErrors":0,"consoleErrors":0}
+ALL C1 ISOLATED LAB CHECKS PASSED (TC-REG-01..05, TC-REG-10, TC-C1-01..12, L3 Chrome)
+
+[c2 exit 0]
+TC-REG-01 PASS: capabilities reports all C2 flags false by default
+TC-REG-02 PASS: all C2 capabilities fail closed with FEATURE_UNAVAILABLE when switches are false
+TC-REG-03 PASS: legacy /api/v1/open/* rejects C2 fields
+TC-REG-05 PASS: live tools/list schema bytes = 111088
+TC-C2-01 & TC-C2-02 PASS: textRuns normalization, projection, rename reconcile & clear verified
+TC-C2-03 & TC-C2-04 PASS: commentMarkdown roundtrip, plain-text search & XSS blocking (zero persistence) verified
+TC-C2-05 PASS: assets catalog template, sticker/illustration write & external URL block verified
+TC-C2-06 & TC-C2-07 PASS: local image chunk upload, serving, magic-byte/size/ownership security verified
+TC-C2-08 PASS: media branch (sticker + uploaded image + formula) move, preview-gated delete & lossless undo verified
+TC-C2-09 PASS: rangePolicy reject/adjust preview + commit + lossless undo verified
+TC-C2-10 & TC-C2-11 PASS: first-class overlays, full styles, multi-relation reverse/delete & undo verified
+TC-REG-06 & TC-REG-07 PASS: historical WangEditor/legacy-id document lossless edit & legacy summary/outBorder syntax verified
+TC-REG-10 PASS: C2 role matrix (incl. ReadOnlyToken 403 write / 200 read) & cross-instance HTTP MCP Editor write verified
+TC-C2-12 & L3 BROWSER RENDER PASS: {"svgCount":103,"hasStyledRuns":true,"hasUploadedImageEl":true,"hasAnnotationBubble":true,"hasSummaryPath":true,"hasOutBorder":true,"hasRelations":true,"hasLatex":true,"commentDom":{"hasStrong":true,"hasEm":true,"hasU":true,"hasBulletList":true,"hasNumberedList":true},"syncElapsedMs":51,"assetImageResponses":1,"pageErrors":0,"consoleErrors":0}
+TC-REG-08 PASS: toggling all C2 flags=false restores media move/delete protection & blocks in-flight image finish / richText / overlays
+ALL C2 ISOLATED LAB CHECKS PASSED (TC-REG-01..03, 05..08, 10, TC-C2-01..12, L3 Chrome)
+
+[c3 exit 0]
+C3 disabled, no persisted changes or broadcasts: 28
+TC-REG-01, TC-REG-02, TC-REG-03, TC-REG-09 (C3 OFF) PASS
+Release legacy Stdio create/read/edit/reread mindmap + flowchart PASS v0.2.0 15
+Release legacy Stdio create/read/edit/reread mindmap + flowchart PASS cd747b7 25
+Release legacy Stdio create/read/edit/reread mindmap + flowchart PASS fb303db 26
+Release legacy Stdio create/read/edit/reread mindmap + flowchart PASS v0.3.1 26
+Release historical tools bytes {"v0.2.0":37775,"cd747b7":53191,"fb303db":66115,"v0.3.1":79373}
+Release switches PASS {
+  combinations: 8,
+  individual: 10,
+  blocked: 130,
+  offToolsBytes: 111088
+}
+Release roles PASS 9 writes x 5 roles, no side effects. Account-scoped prepare_file reader/other=200 readOnly/shareOnly=403 revoked=401
+TC-REG-09: legacy addLane without poolId, C3 on, one pool / two lanes
+TC-REG-05 PASS: { toolCount: 26, schemaBytes: 111088 }
+TC-C3-01 & TC-C3-02 PASS
+TC-C3-03 PASS
+Release mixed PASS full style, numbering, layout, config, runs, markdown, formula, sticker, upload, 4 overlays, reverse, media/onlySelf undo, field undo and conflict
+Release matrix-column insert/move/delete PASS
+TC-C3-04 PASS
+Invalid geometry/matrix/compartment: DB, Yjs, logs, receipts, patches and broadcasts unchanged
+Yjs preview and undo exact: reverseEdge, deleteStepAndReconnect
+TC-C3-05, TC-C3-06, TC-C3-07, TC-C3-08, TC-C3-09 PASS
+Release bytes {"tools":111088,"inputs":93130,"catalog":4057,"resources":{"structures":7719,"themes":15460,"flowchart-shapes":18158,"mindmap-shapes":3030,"markers":7876,"styles":6384,"assets":2163},"diagrams":{"mind":{"default":1572,"full":9286,"nodes":[10,10]},"row":{"default":568,"full":3126,"nodes":[4,4]},"flow":{"default":1678,"full":9681,"nodes":[5,5]},"column":{"default":358,"full":1171,"nodes":[1,1]}}}
+TC-C3-10 PASS: { page1Nodes: 6, page2Nodes: 9 }
+TC-REG-10 PASS (cross-instance HTTP MCP Editor=200, ReadOnly=403/200, Viewer=403/200, legacy Viewer=404, Outsider=404, Revoked=401, ShareOnly=403)
+Release 15/50 ops ms 42.08 44.92
+Release timing ms {"samples":[37.79,38.84,35.71,36.38,37.2,43.69,98.17,36.41,35.15,36.47,38.91,90.7,76.18,73.82,84.3,103.56,37.8,45.79,37.64,36.83],"min":35.15,"median":38.32,"mean":53.07,"p95":98.17,"max":103.56}
+TC-C3-11 PASS: 350 -> 355 -> 375; rejected structure, 51, +21, autoRelayout
+Live detach/attach: three SVG positions restored within 1px
+Release Chrome hydration unchanged, watermark off/on preserves legend, layout and revision PASS
+Chrome matrix-row and single-header matrix-column rendered
+SVG details {
+  collapsedWidth: '36',
+  laneFill: '#eff6ff',
+  header: true,
+  sections: 5,
+  styledRow: true,
+  task: true,
+  image: true,
+  animated: true,
+  dash: '10, 5',
+  arrow: true
+}
+Chrome drag persisted 流程启动 { x: 90, y: 155 }
+Chrome drag persisted OrderEntity { x: 52, y: 400 }
+Chrome drag -> conflict -> reread -> row edit -> replay PASS
+Large mindmap in Chrome: styled node and both batches visible
+TC-C3-12 & L3 CHROME + PNG EXPORT PASS: {"s1Metrics":{"hasCanvasAreas":true,"hasFreeTopicText":true,"hasFreeChildText":true,"hasSummary":true,"hasAnnotation":true,"hasFormula":true,"hasRelation":true,"hasOutBorder":true},"s2Metrics":{"hasRenamedHeader":true,"hasRowCell":true},"s3Metrics":{"pools":2,"areas":1,"hasRotated45":true,"hasCompText":true,"hasLatex":true,"hasRelations":true,"transform":"rotate(45, 400, 148)"},"liveSyncMs":42,"assetImg200":1,"pngBytes":153588,"pageErrors":0,"consoleErrors":0}
+C3 disabled, no persisted changes or broadcasts: 28
+RUNTIME C3 SWITCH-OFF ROLLBACK PASS
+ALL C3 ISOLATED LAB CHECKS PASSED (TC-REG-01..03, 05, 09, 10, TC-C3-01..12, L3 Chrome + PNG)
+
+[修复前的两次 Chrome 深比较差异摘录，先加载水印，再手动切换]
++     alignGuide: false,
+-     lengendShow: true,
++         themeColorIndex: 0
++         themeColorIndex: 1
++         themeColorIndex: 2
++         themeColorIndex: 1
++         themeColorIndex: 3
+
+2027-01-02 11:15 account-upload contract rerun (isolated C3; historical snapshot clients were not rerun)
+Server 157/157, MCP 96/96, Front 192/192; type/build/ESLint/SSR/npm pack preflight exit 0.
+Release switches PASS { combinations: 8, individual: 10, blocked: 130, offToolsBytes: 111088 }
+Release roles PASS 9 writes x 5 roles, account image upload & own-document binding allowed, restricted binding/cross-account asset denied without side effects.
+TC-REG-10 PASS; C3-01..12 PASS; L3 CHROME + PNG EXPORT PASS: liveSyncMs=48, pngBytes=153592, pageErrors=0, consoleErrors=0.
+Release timing 375 nodes P95=98.88 ms; C3 runtime switch-off rollback PASS. MySQL shutdown complete; command exit 0.
